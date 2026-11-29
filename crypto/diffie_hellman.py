@@ -9,6 +9,15 @@ from Crypto.Util.number import getPrime, isPrime
 # 'GENERAL' MODULE (Choosing between Classic Diffie-Hellman and Elliptic Curve Diffie-Hellman)
 
 def choosing_dh_algorithm() -> str:
+    """Отображает консольное меню для интерактивного выбора алгоритма обмена ключами.
+
+    Запрашивает пользовательский ввод в цикле до тех пор, пока не будет выбран
+    один из поддерживаемых протоколов (классический DH или ECDH) либо команда выхода.
+
+    :return: Идентификатор выбранного алгоритма (``'CLASSIC'`` или ``'ECDH'``),
+        либо ``None``, если пользователь выбрал выход (``'0'``).
+    :rtype: str | None
+    """
     while True:
         print('1. Chose Classic Diffie-Hellman Algorithm')
         print('2. Chose Elliptic Curve Diffie-Hellman Algorithm (ECDH)')
@@ -38,7 +47,26 @@ RFC_3526_primes = {
 }
 
 # Creating the main public parameters for Diffie-Hellman algorithm (GENERATOR and PRIME)
-def generate_diffie_hellman_params(RFC_flag: bool, bit_length=1024) -> tuple[int, int]:
+def generate_diffie_hellman_params(RFC_flag: bool = True, bit_length=1024) -> tuple[int, int]:
+    """Генерирует публичные параметры (простое число и генератор) для классического DH.
+
+    При ``RFC_flag=True`` выбирает случайное безопасное простое число из
+    стандартизированных групп MODP согласно RFC 3526 (от 1536 до 6144 бит).
+    При ``RFC_flag=False`` генерирует новое случайное простое число заданной разрядности.
+    В обоих случаях используется стандартный генератор ``g = 2``.
+
+    :param RFC_flag: Использовать ли предустановленные группы RFC 3526.
+        По умолчанию ``True``.
+    :type RFC_flag: bool
+    :param bit_length: Битовая длина генерируемого простого числа (используется
+        только при ``RFC_flag=False``). Должна быть не меньше 1024. По умолчанию ``1024``.
+    :type bit_length: int
+    :raises ValueError: Если при ``RFC_flag=False`` разрядность сгенерированного
+        простого числа меньше 1024 бит.
+    :return: Кортеж ``(prime, generator)``, где ``prime`` — модуль группы,
+        а ``generator`` — генератор ``2``.
+    :rtype: tuple[int, int]
+    """
     # Standardized strong generator
     generator = 2
 
@@ -57,6 +85,19 @@ def generate_diffie_hellman_params(RFC_flag: bool, bit_length=1024) -> tuple[int
 
 # Creating the public key that will be shared with another user
 def generate_public_key(prime: int, generator: int) -> tuple[int, int]:
+    """Генерирует пару ключей (секретную экспоненту и открытый ключ) для классического DH.
+
+    Создаёт криптографически стойкое случайное 256-битное число в качестве
+    закрытого ключа и вычисляет публичный ключ по формуле :math:`A = g^a \\bmod p`.
+
+    :param prime: Простое число (модуль группы).
+    :type prime: int
+    :param generator: Генератор мультипликативной группы.
+    :type generator: int
+    :return: Кортеж ``(own_exp, public_key)``, где ``own_exp`` — закрытый ключ
+        (секретная экспонента), а ``public_key`` — публичный ключ.
+    :rtype: tuple[int, int]
+    """
     own_exp = secrets.randbits(256)
     public_key = pow(generator, own_exp, prime)
     return own_exp, public_key
@@ -64,6 +105,20 @@ def generate_public_key(prime: int, generator: int) -> tuple[int, int]:
 
 # Creating the private key that will become the key for AES cipher
 def generate_shared_key(prime: int, own_exp: int, shared_public_key: int) -> int:
+    """Вычисляет общий секретный ключ в классическом протоколе Диффи — Хеллмана.
+
+    Возводит публичный ключ собеседника в степень собственной секретной
+    экспоненты по модулю простого числа ``prime`` (:math:`S = B^a \\bmod p`).
+
+    :param prime: Простое число (модуль группы).
+    :type prime: int
+    :param own_exp: Собственный закрытый ключ (секретная экспонента).
+    :type own_exp: int
+    :param shared_public_key: Публичный ключ второй стороны.
+    :type shared_public_key: int
+    :return: Общее секретное число.
+    :rtype: int
+    """
     shared_key = pow(shared_public_key, own_exp, prime)
     return shared_key
 
@@ -71,6 +126,19 @@ def generate_shared_key(prime: int, own_exp: int, shared_public_key: int) -> int
 # 'ELLIPTIC CURVE DIFFIE-HELLMAN' MATH MODULE
 
 def inverse_mod(inverse_coef, prime):
+    """Вычисляет мультипликативное обратное числа по модулю простого числа.
+
+    Находит такое целое число ``x`` в диапазоне ``[0, prime - 1]``, что
+    ``(inverse_coef * x) ≡ 1 (mod prime)``, используя расширенный алгоритм Евклида.
+
+    :param inverse_coef: Число, для которого вычисляется обратный элемент.
+    :type inverse_coef: int
+    :param prime: Простое число (модуль).
+    :type prime: int
+    :raises ZeroDivisionError: Если ``inverse_coef`` равен нулю.
+    :return: Мультипликативное обратное по модулю ``prime``.
+    :rtype: int
+    """
     if inverse_coef == 0:
         raise ZeroDivisionError('Обратное число не может равняться нулю.')
     if inverse_coef < 0:
@@ -85,6 +153,23 @@ def inverse_mod(inverse_coef, prime):
 
 
 def point_add(point_1, point_2, a, prime):
+    """Выполняет операцию сложения двух точек на эллиптической кривой.
+
+    Поддерживает сложение различных точек, удвоение точки (при ``point_1 == point_2``)
+    и обработку нейтрального элемента — точки на бесконечности (``None``).
+
+    :param point_1: Координаты первой точки ``(x1, y1)`` или ``None``.
+    :type point_1: tuple[int, int] | None
+    :param point_2: Координаты второй точки ``(x2, y2)`` или ``None``.
+    :type point_2: tuple[int, int] | None
+    :param a: Коэффициент ``a`` уравнения эллиптической кривой ``y^2 = x^3 + ax + b``.
+    :type a: int
+    :param prime: Простое число (характеристика конечного поля).
+    :type prime: int
+    :return: Результирующая точка ``(x3, y3)`` или ``None``, если сумма даёт
+        точку на бесконечности.
+    :rtype: tuple[int, int] | None
+    """
     if point_1 is None:
         return point_2
     if point_2 is None:
@@ -103,6 +188,23 @@ def point_add(point_1, point_2, a, prime):
 
 
 def point_mult(mult, point, a, prime):
+    """Выполняет скалярное умножение точки эллиптической кривой на число.
+
+    Вычисляет ``mult * point`` за логарифмическое время методом удвоения
+    и сложения (Double-and-Add) с использованием битового представления множителя.
+
+    :param mult: Целое неотрицательное число (скалярный множитель).
+    :type mult: int
+    :param point: Исходная точка кривой ``(x, y)`` или ``None`` (точка на бесконечности).
+    :type point: tuple[int, int] | None
+    :param a: Коэффициент ``a`` уравнения эллиптической кривой.
+    :type a: int
+    :param prime: Простое число (характеристика конечного поля).
+    :type prime: int
+    :return: Результирующая точка ``(x, y)`` или ``None``, если получена
+        точка на бесконечности.
+    :rtype: tuple[int, int] | None
+    """
     if mult == 0 or point is None:
         return None
     result = None
@@ -116,16 +218,91 @@ def point_mult(mult, point, a, prime):
 
 
 def is_on_curve(point, a, b, prime):
+    """Проверяет, принадлежит ли заданная точка эллиптической кривой.
+
+    Подставляет координаты точки ``(x, y)`` в уравнение Вейерштрасса
+    ``y^2 ≡ x^3 + ax + b (mod prime)`` и сверяет левую и правую части.
+    Точка на бесконечности (``None``) считается невалидной для обмена ключами.
+
+    :param point: Координаты проверяемой точки ``(x, y)`` или ``None``.
+    :type point: tuple[int, int] | None
+    :param a: Коэффициент ``a`` уравнения эллиптической кривой.
+    :type a: int
+    :param b: Коэффициент ``b`` уравнения эллиптической кривой.
+    :type b: int
+    :param prime: Простое число (характеристика конечного поля).
+    :type prime: int
+    :return: ``True``, если точка лежит на кривой; ``False``, если нет или передано ``None``.
+    :rtype: bool
+    """
     if point is None:
         return False
     x, y = point
     return (y ** 2) % prime == (x ** 3 + a * x + b) % prime
 
 
-# 'ECDH PROTOCOL' MODULE
+# 'ELLIPTIC CURVE DIFFIE-HELLMAN' MODULE
 
 
-def generate_curve_parameters(bits=12):
+# SEC 2 (Standardized): Recommended Elliptic Curve Domain Parameters (256-bit curves)
+ECDH_curves = ['secp256r1 (NIST P-256)', 'secp256k1']
+
+ECDH_CURVE_PARAMS = {
+    'secp256r1 (NIST P-256)': {
+        'prime':    int('FFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF', 16),
+        'a':        int('FFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFC', 16),
+        'b':        int('5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B', 16),
+        'G_X':      int('6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296', 16),
+        'G_Y':      int('4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5', 16),
+        'N_ORDER':  int('FFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551', 16),
+    },
+    'secp256k1': {
+        'prime':    int('FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F', 16),
+        'a':        10,
+        'b':        10,
+        'G_X':      int('79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798', 16),
+        'G_Y':      int('483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8', 16),
+        'N_ORDER':  int('FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141', 16),
+    },
+}
+
+
+def generate_curve_parameters(standard_flag: bool = True, bits: int = 12) -> tuple[int, int, int, int, int, int]:
+    """Возвращает параметры несингулярной эллиптической кривой и базовую точку.
+
+    При ``standard_flag=True`` мгновенно возвращает проверенные 256-битные параметры
+    из стандарта SEC 2 (``secp256r1`` или ``secp256k1``). При ``standard_flag=False``
+    выполняет учебную генерацию случайной кривой с полным перебором точек
+    (ограничено ``bits <= 16`` во избежание зависания).
+
+    :param standard_flag: Использовать ли предустановленные 256-битные кривые.
+        По умолчанию ``True``.
+    :type standard_flag: bool
+    :param bits: Битовая длина поля для учебной генерации (только при
+        ``standard_flag=False``). Не должна превышать 16 бит. По умолчанию ``12``.
+    :type bits: int
+    :raises ValueError: Если при динамической генерации указано ``bits > 16``.
+    :return: Кортеж параметров ``(prime, a, b, G_X, G_Y, N_ORDER)``.
+    :rtype: tuple[int, int, int, int, int, int]
+    """
+    if standard_flag:
+        curve_name = ECDH_curves[secrets.randbelow(len(ECDH_curves))]
+        params = ECDH_CURVE_PARAMS[curve_name]
+        return (
+            params['prime'],
+            params['a'],
+            params['b'],
+            params['G_X'],
+            params['G_Y'],
+            params['N_ORDER'],
+        )
+
+    if bits > 16:
+        raise ValueError(
+            'Динамический подсчёт точек поддерживается только для bits <= 16. '
+            'Для 256-битной криптографии используйте standard_flag=True.'
+        )
+
     prime = getPrime(bits)
 
     while True:
@@ -151,7 +328,6 @@ def generate_curve_parameters(bits=12):
         # Shuffle the points to select a random generator
         random.shuffle(all_points)
 
-
         for candidate_G in all_points:
             G_order = None
             for potential_n in range(2, total_group_order + 1):
@@ -167,13 +343,55 @@ def generate_curve_parameters(bits=12):
                 return prime, a, b, G_X, G_Y, N_ORDER
 
 
+
 def generate_keypair(g_x, g_y, n_order, a, prime):
+    """Генерирует пару ключей (приватный и публичный) для протокола ECDH.
+
+    Выбирает криптографически стойкое случайное целое число в диапазоне
+    ``[1, n_order - 1]`` в качестве приватного ключа и вычисляет
+    соответствующую ему точку на эллиптической кривой ``Q = private_key * G``.
+
+    :param g_x: Координата ``X`` базовой точки (генератора) кривой ``G``.
+    :type g_x: int
+    :param g_y: Координата ``Y`` базовой точки (генератора) кривой ``G``.
+    :type g_y: int
+    :param n_order: Порядок базовой точки ``G`` (простое число).
+    :type n_order: int
+    :param a: Коэффициент ``a`` уравнения эллиптической кривой.
+    :type a: int
+    :param prime: Простое число (характеристика конечного поля).
+    :type prime: int
+    :return: Кортеж ``(private_key, public_key)``, где ``private_key`` — скаляр,
+        а ``public_key`` — координаты точки ``(x, y)`` на кривой.
+    :rtype: tuple[int, tuple[int, int]]
+    """
     private_key = secrets.randbelow(n_order - 1) + 1  # Приватный ключ от 1 до N_ORDER - 1
     public_key = point_mult(private_key, (g_x, g_y), a, prime)
     return private_key, public_key
 
 
 def generate_shared_secret(private_key, side_public_key, a, b, prime):
+    """Вычисляет общую секретную точку в протоколе ECDH.
+
+    Проверяет принадлежность полученного публичного ключа эллиптической кривой
+    (защита от атак на невалидных кривых), после чего выполняет скалярное
+    умножение публичной точки собеседника на собственный приватный ключ.
+
+    :param private_key: Собственный секретный ключ (скаляр).
+    :type private_key: int
+    :param side_public_key: Публичный ключ второй стороны в виде координат ``(x, y)``.
+    :type side_public_key: tuple[int, int]
+    :param a: Коэффициент ``a`` уравнения эллиптической кривой.
+    :type a: int
+    :param b: Коэффициент ``b`` уравнения эллиптической кривой.
+    :type b: int
+    :param prime: Простое число (характеристика конечного поля).
+    :type prime: int
+    :raises ValueError: Если публичный ключ собеседника не лежит на кривой
+        или результатом умножения стала точка на бесконечности (``None``).
+    :return: Координаты общей секретной точки ``(x, y)``.
+    :rtype: tuple[int, int]
+    """
     if not is_on_curve(side_public_key, a, b, prime):
         raise ValueError("Критическая ошибка: Публичный ключ не лежит на кривой!")
 
@@ -187,7 +405,22 @@ def generate_shared_secret(private_key, side_public_key, a, b, prime):
 # 'DERIVE TO AES' SHA256 MODULE
 
 
-def derive_aes_key(shared_key: int, dh_type) -> bytes:
+def derive_aes_key(shared_key, dh_type: str) -> bytes:
+    """
+    Формирует 256-битный ключ шифрования AES из общего секрета DH или ECDH.
+
+    Преобразует общий секрет в последовательность байтов в формате big-endian
+    и вычисляет её криптографический хэш SHA-256. Также сохраняет результат
+    в глобальную переменную ``aes_key``.
+
+    :param shared_key: Общий секрет, полученный по итогам обмена ключами:
+        целое число для ``'CLASSIC'`` или кортеж координат ``(X, Y)`` для ``'ECDH'``.
+    :type shared_key: int | tuple[int, int]
+    :param dh_type: Идентификатор использованного протокола (``'CLASSIC'`` или ``'ECDH'``).
+    :type dh_type: str
+    :return: 32-байтовый (256-битный) ключ для симметричного шифра AES.
+    :rtype: bytes
+    """
     global aes_key
     if dh_type == 'CLASSIC':
         length = (shared_key.bit_length() + 7) // 8
