@@ -135,7 +135,7 @@ def encrypt_AES(message, key): #Функция шифрования AES_256 с �
     key_o = [ord(c) for c in key]
     W = Key_Expansion(key_o, S_Box)
     #Кодируем сообщение с помощью utf-8
-    b = list(message.encode('utf-8'))
+    b = list(message)
     #Введение безопасного дополнения
     padding_len = 16 - (len(b)%16)
     b.extend([padding_len]*padding_len)
@@ -169,9 +169,10 @@ def encrypt_AES(message, key): #Функция шифрования AES_256 с �
         for c in range(4):
             for r in range(4):
                 cipher_hex += f'{a[r][c]:02x}'
-    return cipher_hex
+    return cipher_hex.encode('utf-8')
 
 def decode_AES(cipther_hex, key): #Функция расшифровки AES-256
+    cipther_hex = cipther_hex.decode('utf-8')
     #Получения констант и введение переменных
     S_Box = Box_get()
     inv_S_Box = inv_S_Box_get(S_Box)
@@ -215,4 +216,4 @@ def decode_AES(cipther_hex, key): #Функция расшифровки AES-256
             code = code[:len(code)-padding_len]
     #Раскодируем и выводим текст
     byte = bytes(code)     
-    return byte.decode('utf-8')
+    return byte
