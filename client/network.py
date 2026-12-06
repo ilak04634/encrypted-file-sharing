@@ -1,57 +1,60 @@
+"""Подключение клиента к TCP-серверу."""
+
 import socket
 
-class client:
+from protocol import pack_message, receive_message
+
+
+class Client:
+    """Клиент подключается к серверу и через него общается со вторым клиентом.
+
+    :ivar ip: Адрес сервера.
+    :ivar port: TCP-порт сервера.
+    :ivar sock: Сокет, через который клиент отправляет и получает байты.
+    """
+
     def __init__(self, ip, port):
+        """Создать сокет.
+
+        :param ip: Адрес сервера.
+        :param port: TCP-порт сервера.
+        """
         self.ip = ip
         self.port = port
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
     def connect(self):
+        """Подключиться к серверу.
+
+        :returns: None.
+        :raises OSError: Подключение не удалось.
+        """
         self.sock.connect((self.ip, self.port))
 
-    def send_msg(self, msg):
-        self.sock.sendall(msg)
+    def send_packet(self, header, data=b""):
+        """Отправить одно сообщение по протоколу приложения.
 
-    def receive_msg(self):
-        data = self.sock.recv(1024)
-        return data
+        :param header: Словарь с типом и другими полями сообщения.
+        :param data: Байты, которые нужно передать вместе с заголовком.
+        :returns: None.
+        :raises ValueError: Недопустимый заголовок или размер данных.
+        :raises OSError: Ошибка отправки.
+        """
+        packet = pack_message(header, data)
+        self.sock.sendall(packet)
+
+    def receive_packet(self):
+        """Дождаться одного полного сообщения.
+
+        :returns: Пара (заголовок, байты данных).
+        :raises ValueError: Получено некорректное сообщение.
+        :raises OSError: Соединение закрыто или произошла ошибка чтения.
+        """
+        return receive_message(self.sock)
 
     def close(self):
+        """Закрыть соединение.
+
+        :returns: None.
+        """
         self.sock.close()
-
-
-if __name__ == "__main__":
-    ip = "127.0.0.1"
-    port = 5001
-    app = client(ip, port)
-
-    try:
-        app.connect()
-        print("подключился к серверу")
-        print("1 — отправить, 2 — получить, 0 — выйти")
-
-        while True:
-            action = input("действие: ")
-
-            if action == "0":
-                break
-
-            if action == "1":
-                msg = input("сообщение: ")
-                data = msg.encode('utf-8')
-                app.send_msg(data)
-
-            if action == "2":
-                data = app.receive_msg()
-                if data == b"":
-                    print("сервер отключился")
-                    break
-                msg = data.decode('utf-8', errors='replace')
-                print("получено:", msg)
-    except KeyboardInterrupt:
-        print("\nклиент остановлен")
-    except EOFError:
-        print("ввод завершён")
-    except OSError as error:
-        print("ошибка соединения:", error)
-    app.close()
