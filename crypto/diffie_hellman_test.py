@@ -1,5 +1,5 @@
 import pytest
-
+import hmac
 #  GENERAL DIFFIE-HELLMAN MODULE TEST
 
 from diffie_hellman import generate_diffie_hellman_params
@@ -18,7 +18,7 @@ def test_dh_key_exchange():
     senders_secret = generate_shared_key(p, exp_1, public_key_2)
     recipients_secret = generate_shared_key(p, exp_2, public_key_1)
     
-    assert senders_secret == recipients_secret
+    assert hmac.compare_digest(str(senders_secret), str(recipients_secret))
 
 # POSITIVE Diffie-Hellman tests
 

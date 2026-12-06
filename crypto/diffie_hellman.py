@@ -37,8 +37,15 @@ def choosing_dh_algorithm() -> str:
 
 
 # RFC 3526: More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE)
-RFC_groups = ['1536-bit MODP Group', '2048-bit MODP Group', '3072-bit MODP Group', '4096-bit MODP Group', '6144-bit MODP Group']
-RFC_3526_primes = {
+RFC_GROUPS = [
+    '1536-bit MODP Group',
+    '2048-bit MODP Group',
+    '3072-bit MODP Group',
+    '4096-bit MODP Group',
+    '6144-bit MODP Group',
+]
+
+RFC_3526_PRIMES = {
     '1536-bit MODP Group': '''FFFFFFFF FFFFFFFF C90FDAA2 2168C234 C4C6628B 80DC1CD1 29024E08 8A67CC74 020BBEA6 3B139B22 514A0879 8E3404DD EF9519B3 CD3A431B 302B0A6D F25F1437 4FE1356D 6D51C245 E485B576 625E7EC6 F44C42E9 A637ED6B 0BFF5CB6 F406B7ED EE386BFB 5A899FA5 AE9F2411 7C4B1FE6 49286651 ECE45B3D C2007CB8 A163BF05 98DA4836 1C55D39A 69163FA8 FD24CF5F 83655D23 DCA3AD96 1C62F356 208552BB 9ED52907 7096966D 670C354E 4ABC9804 F1746C08 CA237327 FFFFFFFF FFFFFFFF''',
     '2048-bit MODP Group': '''FFFFFFFF FFFFFFFF C90FDAA2 2168C234 C4C6628B 80DC1CD1 29024E08 8A67CC74 020BBEA6 3B139B22 514A0879 8E3404DD EF9519B3 CD3A431B 302B0A6D F25F1437 4FE1356D 6D51C245 E485B576 625E7EC6 F44C42E9 A637ED6B 0BFF5CB6 F406B7ED EE386BFB 5A899FA5 AE9F2411 7C4B1FE6 49286651 ECE45B3D C2007CB8 A163BF05 98DA4836 1C55D39A 69163FA8 FD24CF5F 83655D23 DCA3AD96 1C62F356 208552BB 9ED52907 7096966D 670C354E 4ABC9804 F1746C08 CA18217C 32905E46 2E36CE3B E39E772C 180E8603 9B2783A2 EC07A28F B5C55DF0 6F4C52C9 DE2BCBF6 95581718 3995497C EA956AE5 15D22618 98FA0510 15728E5A 8AACAA68 FFFFFFFF FFFFFFFF''',
     '3072-bit MODP Group': '''FFFFFFFF FFFFFFFF C90FDAA2 2168C234 C4C6628B 80DC1CD1 29024E08 8A67CC74 020BBEA6 3B139B22 514A0879 8E3404DD EF9519B3 CD3A431B 302B0A6D F25F1437 4FE1356D 6D51C245 E485B576 625E7EC6 F44C42E9 A637ED6B 0BFF5CB6 F406B7ED EE386BFB 5A899FA5 AE9F2411 7C4B1FE6 49286651 ECE45B3D C2007CB8 A163BF05 98DA4836 1C55D39A 69163FA8 FD24CF5F 83655D23 DCA3AD96 1C62F356 208552BB 9ED52907 7096966D 670C354E 4ABC9804 F1746C08 CA18217C 32905E46 2E36CE3B E39E772C 180E8603 9B2783A2 EC07A28F B5C55DF0 6F4C52C9 DE2BCBF6 95581718 3995497C EA956AE5 15D22618 98FA0510 15728E5A 8AAAC42D AD33170D 04507A33 A85521AB DF1CBA64 ECFB8504 58DBEF0A 8AEA7157 5D060C7D B3970F85 A6E1E4C7 ABF5AE8C DB0933D7 1E8C94E0 4A25619D CEE3D226 1AD2EE6B F12FFA06 D98A0864 D8760273 3EC86A64 521F2B18 177B200C BBE11757 7A615D6C 770988C0 BAD946E2 08E24FA0 74E5AB31 43DB5BFC E0FD108E 4B82D120 A93AD2CA FFFFFFFF FFFFFFFF''',
@@ -47,21 +54,23 @@ RFC_3526_primes = {
 }
 
 # Creating the main public parameters for Diffie-Hellman algorithm (GENERATOR and PRIME)
-def generate_diffie_hellman_params(RFC_flag: bool = True, bit_length=1024) -> tuple[int, int]:
+def generate_diffie_hellman_params(
+        rfc_flag: bool = True, bit_length: int = 1024
+) -> tuple[int, int]:
     """Генерирует публичные параметры (простое число и генератор) для классического DH.
 
-    При ``RFC_flag=True`` выбирает случайное безопасное простое число из
+    При ``rfc_flag=True`` выбирает случайное безопасное простое число из
     стандартизированных групп MODP согласно RFC 3526 (от 1536 до 6144 бит).
-    При ``RFC_flag=False`` генерирует новое случайное простое число заданной разрядности.
+    При ``rfc_flag=False`` генерирует новое случайное простое число заданной разрядности.
     В обоих случаях используется стандартный генератор ``g = 2``.
 
-    :param RFC_flag: Использовать ли предустановленные группы RFC 3526.
+    :param rfc_flag: Использовать ли предустановленные группы RFC 3526.
         По умолчанию ``True``.
-    :type RFC_flag: bool
+    :type rfc_flag: bool
     :param bit_length: Битовая длина генерируемого простого числа (используется
-        только при ``RFC_flag=False``). Должна быть не меньше 1024. По умолчанию ``1024``.
+        только при ``rfc_flag=False``). Должна быть не меньше 1024. По умолчанию ``1024``.
     :type bit_length: int
-    :raises ValueError: Если при ``RFC_flag=False`` разрядность сгенерированного
+    :raises ValueError: Если при ``rfc_flag=False`` разрядность сгенерированного
         простого числа меньше 1024 бит.
     :return: Кортеж ``(prime, generator)``, где ``prime`` — модуль группы,
         а ``generator`` — генератор ``2``.
@@ -70,16 +79,17 @@ def generate_diffie_hellman_params(RFC_flag: bool = True, bit_length=1024) -> tu
     # Standardized strong generator
     generator = 2
 
-    # RFC_flag determines using the RFC MODP groups
-    if RFC_flag:
-        RFC_3526_primes_index = secrets.randbelow(len(RFC_3526_primes))
-        prime = RFC_3526_primes[RFC_groups[RFC_3526_primes_index]].replace(' ', '')
+    if rfc_flag:
+        rfc_3526_primes_index = secrets.randbelow(len(RFC_3526_PRIMES))
+        group_name = RFC_GROUPS[rfc_3526_primes_index]
+        prime = RFC_3526_PRIMES[group_name].replace(' ', '')
         return int(prime, 16), generator
 
-    else:
-        prime = getPrime(bit_length)
-        if prime.bit_length() < 1024:
-            raise ValueError('Введенное количество бит в кодировке простого числа недостаточно')
+    prime = getPrime(bit_length)
+    if prime.bit_length() < 1024:
+        raise ValueError(
+            'Введенное количество бит в кодировке простого числа недостаточно'
+        )
     return prime, generator
 
 
@@ -88,7 +98,7 @@ def generate_public_key(prime: int, generator: int) -> tuple[int, int]:
     """Генерирует пару ключей (секретную экспоненту и открытый ключ) для классического DH.
 
     Создаёт криптографически стойкое случайное 256-битное число в качестве
-    закрытого ключа и вычисляет публичный ключ по формуле :math:`A = g^a \\bmod p`.
+    закрытого ключа и вычисляет публичный ключ по формуле :math:`A = g^a \\ b (mod p)`.
 
     :param prime: Простое число (модуль группы).
     :type prime: int
@@ -245,29 +255,63 @@ def is_on_curve(point, a, b, prime):
 
 
 # SEC 2 (Standardized): Recommended Elliptic Curve Domain Parameters (256-bit curves)
-ECDH_curves = ['secp256r1 (NIST P-256)', 'secp256k1']
+# 2. Константы ECDH (убраны лишние пробелы выравнивания, разбиты длинные строки)
+ECDH_CURVES = ['secp256r1 (NIST P-256)', 'secp256k1']
 
 ECDH_CURVE_PARAMS = {
     'secp256r1 (NIST P-256)': {
-        'prime':    int('FFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF', 16),
-        'a':        int('FFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFC', 16),
-        'b':        int('5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B', 16),
-        'G_X':      int('6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296', 16),
-        'G_Y':      int('4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5', 16),
-        'N_ORDER':  int('FFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551', 16),
+        'prime': int(
+            'FFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF',
+            16,
+        ),
+        'a': int(
+            'FFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFC',
+            16,
+        ),
+        'b': int(
+            '5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B',
+            16,
+        ),
+        'G_X': int(
+            '6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296',
+            16,
+        ),
+        'G_Y': int(
+            '4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5',
+            16,
+        ),
+        'N_ORDER': int(
+            'FFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551',
+            16,
+        ),
     },
     'secp256k1': {
-        'prime':    int('FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F', 16),
-        'a':        10,
-        'b':        10,
-        'G_X':      int('79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798', 16),
-        'G_Y':      int('483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8', 16),
-        'N_ORDER':  int('FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141', 16),
+        'prime': int(
+            'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F',
+            16,
+        ),
+        'a': 10,
+        'b': 10,
+        'G_X': int(
+            '79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798',
+            16,
+        ),
+        'G_Y': int(
+            '483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8',
+            16,
+        ),
+        'N_ORDER': int(
+            'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141',
+            16,
+        ),
     },
 }
 
 
-def generate_curve_parameters(standard_flag: bool = True, bits: int = 12) -> tuple[int, int, int, int, int, int]:
+
+def generate_curve_parameters(
+    standard_flag: bool = True, bits: int = 12
+) -> tuple[int, int, int, int, int, int]:
     """Возвращает параметры несингулярной эллиптической кривой и базовую точку.
 
     При ``standard_flag=True`` мгновенно возвращает проверенные 256-битные параметры
@@ -286,7 +330,7 @@ def generate_curve_parameters(standard_flag: bool = True, bits: int = 12) -> tup
     :rtype: tuple[int, int, int, int, int, int]
     """
     if standard_flag:
-        curve_name = ECDH_curves[secrets.randbelow(len(ECDH_curves))]
+        curve_name = secrets.choice(ECDH_CURVES)
         params = ECDH_CURVE_PARAMS[curve_name]
         return (
             params['prime'],
@@ -308,9 +352,7 @@ def generate_curve_parameters(standard_flag: bool = True, bits: int = 12) -> tup
     while True:
         a = secrets.randbelow(prime - 1)
         b = secrets.randbelow(prime - 1)
-        # Non-singularity check: 4A^3 + 27B^2 != 0
-        discriminant = (4 * pow(a, 3, prime) + 27 * pow(b, 2, prime)) % prime
-        if discriminant == 0:
+        if (discriminant := (4 * pow(a, 3, prime) + 27 * pow(b, 2, prime)) % prime) == 0:
             continue
 
         all_points = []
@@ -322,25 +364,24 @@ def generate_curve_parameters(standard_flag: bool = True, bits: int = 12) -> tup
                 y = y_squares[rhs]
                 all_points.append((x, y))
 
-        # Total ordering of a group (including the point at infinity)
         total_group_order = len(all_points) * 2 + 1
-
-        # Shuffle the points to select a random generator
         random.shuffle(all_points)
 
-        for candidate_G in all_points:
-            G_order = None
+        for candidate_g in all_points:
+            g_order = None
             for potential_n in range(2, total_group_order + 1):
-                if total_group_order % potential_n == 0:
-                    if isPrime(potential_n):
-                        if point_mult(potential_n, candidate_G, a, prime) is None:
-                            G_order = potential_n
-                            break
+                if (
+                        total_group_order % potential_n == 0
+                        and isPrime(potential_n)
+                        and point_mult(potential_n, candidate_g, a, prime) is None
+                ):
+                    g_order = potential_n
+                    break
 
-            if G_order and isPrime(G_order) and G_order >= 100:
-                G_X, G_Y = candidate_G
-                N_ORDER = G_order
-                return prime, a, b, G_X, G_Y, N_ORDER
+            if g_order and isPrime(g_order) and g_order >= 100:
+                g_x, g_y = candidate_g
+                n_order = g_order
+                return prime, a, b, g_x, g_y, n_order
 
 
 
@@ -365,7 +406,8 @@ def generate_keypair(g_x, g_y, n_order, a, prime):
         а ``public_key`` — координаты точки ``(x, y)`` на кривой.
     :rtype: tuple[int, tuple[int, int]]
     """
-    private_key = secrets.randbelow(n_order - 1) + 1  # Приватный ключ от 1 до N_ORDER - 1
+    # Приватный ключ от 1 до N_ORDER - 1
+    private_key = secrets.randbelow(n_order - 1) + 1
     public_key = point_mult(private_key, (g_x, g_y), a, prime)
     return private_key, public_key
 
@@ -393,12 +435,16 @@ def generate_shared_secret(private_key, side_public_key, a, b, prime):
     :rtype: tuple[int, int]
     """
     if not is_on_curve(side_public_key, a, b, prime):
-        raise ValueError("Критическая ошибка: Публичный ключ не лежит на кривой!")
+        raise ValueError(
+            "Критическая ошибка: Публичный ключ не лежит на кривой!"
+        )
 
     shared_point = point_mult(private_key, side_public_key, a, prime)
 
     if shared_point is None:
-        raise ValueError("Критическая ошибка: Получена точка на бесконечности!")
+        raise ValueError(
+            "Критическая ошибка: Получена точка на бесконечности!"
+        )
     return shared_point
 
 
@@ -421,17 +467,19 @@ def derive_aes_key(shared_key, dh_type: str) -> bytes:
     :return: 32-байтовый (256-битный) ключ для симметричного шифра AES.
     :rtype: bytes
     """
-    global aes_key
-    if dh_type == 'CLASSIC':
-        length = (shared_key.bit_length() + 7) // 8
-        key_bytes = shared_key.to_bytes(length, byteorder='big')
-        aes_key = hashlib.sha256(key_bytes).digest()
+    match dh_type, shared_key:
+        case 'CLASSIC', int() as secret:
+            length = (secret.bit_length() + 7) // 8
+            key_bytes = secret.to_bytes(length, byteorder='big')
+        case 'ECDH', (int() as x, int() as y):
+            byte_len = (max(x, y).bit_length() + 7) // 8
+            key_bytes = (
+                    x.to_bytes(byte_len, 'big')
+                    + y.to_bytes(byte_len, 'big')
+            )
+        case _:
+            raise TypeError(
+                "Несоответствие типа протокола и формата секрета"
+            )
 
-    if dh_type == 'ECDH':
-        shared_X, shared_Y = shared_key
-        byte_len = (max(shared_X, shared_Y).bit_length() + 7) // 8 or 1
-        x_bytes = shared_X.to_bytes(byte_len, byteorder="big")
-        y_bytes = shared_Y.to_bytes(byte_len, byteorder="big")
-        aes_key = hashlib.sha256(x_bytes + y_bytes).digest()
-
-    return aes_key
+    return hashlib.sha256(key_bytes).digest()
