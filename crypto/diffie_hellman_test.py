@@ -1,10 +1,27 @@
 import pytest
 import hmac
+
+
 #  GENERAL DIFFIE-HELLMAN MODULE TEST
 
-from diffie_hellman import generate_diffie_hellman_params
-from diffie_hellman import generate_public_key
-from diffie_hellman import generate_shared_key
+from diffie_hellman import (
+    generate_diffie_hellman_params,
+    generate_public_key,
+    generate_shared_key,
+    inverse_mod,
+    point_add,
+    point_mult,
+    is_on_curve,
+    generate_curve_parameters,
+    generate_keypair,
+    generate_shared_secret,
+    PrimeBitLengthException,
+    InvalidBitsQuantityException,
+    ModularInverseException,
+    InvalidCurvePointException,
+    ParameterError,
+    DHKeyExchangeError,
+)
 
 def test_dh_key_exchange():
     p, g = generate_diffie_hellman_params(False)
@@ -42,16 +59,29 @@ def test_generate_shared_key():
 # NEGATIVE Diffie-Hellman test
 
 def test_negative_generate_diffie_hellman_params():
-    with pytest.raises(ValueError):
+    with pytest.raises(PrimeBitLengthException):
         generate_diffie_hellman_params(False, 256)
 
+    with pytest.raises(ParameterError):
+        generate_diffie_hellman_params(False, 256)
+
+    with pytest.raises(DHKeyExchangeError):
+        generate_diffie_hellman_params(False, 256)
+
+def test_negative_generate_shared_key_out_of_range():
+    with pytest.raises(ParameterError):
+        generate_shared_key(7, 5, 7)    # p — верхняя граница
+
+    with pytest.raises(ParameterError):
+        generate_shared_key(7, 5, 1)    # 1 — нижняя граница
+
+    with pytest.raises(ParameterError):
+        generate_shared_key(7, 5, 0)
+
+    with pytest.raises(ParameterError):
+        generate_shared_key(7, 5, -3)
 
 # MATH MODULE TESTS
-
-from diffie_hellman import inverse_mod
-from diffie_hellman import point_add
-from diffie_hellman import point_mult
-from diffie_hellman import is_on_curve
 
 
 def test_inverse_mod_standard():
@@ -69,8 +99,7 @@ def test_inverse_mod_negative_input():
     assert (a * inv) % prime == 1
 
 def test_inverse_mod_zero_raises():
-    # Проверяет выброс ZeroDivisionError при передаче нуля.
-    with pytest.raises(ZeroDivisionError):
+    with pytest.raises(ModularInverseException):
         inverse_mod(0, 97)
 
 
@@ -125,6 +154,18 @@ def test_is_on_curve_point_at_infinity():
     # Проверяет, что точка на бесконечности (None) возвращает False.
     assert is_on_curve(None, a=2, b=3, prime=97) is False
 
+def test_is_on_curve_malformed_input_returns_false():
+    """Безопасный предикат: любые «кривые» входы -> False, без исключений."""
+    prime, a, b = 97, 2, 3
+    assert is_on_curve("point", a, b, prime) is False
+    assert is_on_curve((1,), a, b, prime) is False
+    assert is_on_curve((1, 2, 3), a, b, prime) is False
+    assert is_on_curve([1, 2], a, b, prime) is False        # list, не tuple
+    assert is_on_curve((1, "2"), a, b, prime) is False      # не int
+    assert is_on_curve((True, 2), a, b, prime) is False     # bool — не int
+    assert is_on_curve((-1, 2), a, b, prime) is False       # x вне поля
+    assert is_on_curve((1, prime), a, b, prime) is False    # y вне поля
+
 def test_point_mult_ecdh_commutativity_and_order():
     # Проверяет свойство ECDH: a * (b * G) == b * (a * G) и замыкание на порядке группы.
     # Стандартная 256-битная кривая secp256k1
@@ -149,19 +190,24 @@ def test_is_on_curve_secp256k1_generator():
     assert is_on_curve((g_x, g_y), a, b, prime) is True
     assert is_on_curve((g_x, g_y + 1), a, b, prime) is False
 
+
 #  GENERAL ELLIPTIC CURVE DIFFIE-HELLMAN MODULE TEST
 
-from diffie_hellman import generate_curve_parameters
-from diffie_hellman import generate_keypair
-from diffie_hellman import generate_shared_secret
 
 def test_generate_curve_parameters_bits_too_large_raises():
     # Проверяет выброс ValueError при попытке динамической генерации кривой с bits > 16.
-    with pytest.raises(ValueError, match="bits <= 16"):
+    with pytest.raises(InvalidBitsQuantityException):
         generate_curve_parameters(standard_flag=False, bits=17)
 
-    with pytest.raises(ValueError):
+    with pytest.raises(InvalidBitsQuantityException):
         generate_curve_parameters(standard_flag=False, bits=256)
+
+
+def test_generate_curve_parameters_bits_too_small_raises():
+    # bits < 2  =>  InvalidBitsQuantityException
+    with pytest.raises(InvalidBitsQuantityException):
+        generate_curve_parameters(standard_flag=False, bits=1)
+
 
 def test_ecdh_key_exchange():
     P_MOD, A, B, G_X, G_Y, N_ORDER = generate_curve_parameters()
@@ -178,4 +224,14 @@ def test_ecdh_key_exchange():
 
         assert sender_shared_secret == recipient_shared_secret
 
-    
+def test_generate_shared_secret_invalid_point_raises():
+    P_MOD, A, B, G_X, G_Y, N_ORDER = generate_curve_parameters()
+    # (G_X, G_Y + 1) заведомо не лежит на кривой
+    with pytest.raises(InvalidCurvePointException):
+        generate_shared_secret(12345, (G_X, G_Y + 1), A, B, P_MOD)
+
+
+def test_generate_shared_secret_point_at_infinity_raises():
+    P_MOD, A, B, G_X, G_Y, N_ORDER = generate_curve_parameters()
+    with pytest.raises(InvalidCurvePointException):
+        generate_shared_secret(12345, None, A, B, P_MOD)
