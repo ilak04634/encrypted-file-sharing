@@ -1,0 +1,858 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+          "DTD/xhtml1-strict.dtd">
+<html>
+  
+
+  <head>
+    
+    <title>server.relay.Server</title>
+    <meta name="generator" content="pydoctor 25.10.1"> 
+        
+    </meta>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1 maximum-scale=1" />
+    <link rel="stylesheet" type="text/css" href="bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="apidocs.css" />
+    <link rel="stylesheet" type="text/css" href="extra.css" />
+    
+</head>
+
+  <body>
+
+    
+
+    <nav class="navbar navbar-default mainnavbar">
+      
+  
+  <div class="container-fluid">
+
+
+    <div class="navbar-header">
+      
+      <div class="navlinks">
+        <span class="navbar-brand">
+          crypto/client/protocol/server <a href="index.html">API Documentation</a>
+        </span>
+
+        <a href="moduleIndex.html">
+          Modules
+        </a>
+
+        <a href="classIndex.html">
+          Classes
+        </a>
+
+        <a href="nameIndex.html">
+          Names
+        </a>
+
+        <div id="search-box-container">
+          <div class="input-group">
+            <input id="search-box" type="search" name="search-query" placeholder="Search..." aria-label="Search" minlength="2" class="form-control" autocomplete="off" />
+            
+            <span class="input-group-btn">
+              <a style="display: none;" class="btn btn-default" id="search-clear-button" title="Clear" onclick="clearSearch()"><img src="fonts/x-circle.svg" alt="Clear" /></a>
+              <a class="btn btn-default" id="apidocs-help-button" title="Help" href="apidocs-help.html"><img src="fonts/info.svg" alt="Help" /></a>
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="search-results-container" style="display: none;">
+        
+        <div id="search-buttons">
+          <span class="label label-default" id="search-docstrings-button">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="toggle-search-in-docstrings-checkbox" value="false" onclick="toggleSearchInDocstrings()">
+              search in docstrings
+            </input>
+          </label>
+          </span>
+          
+        </div>
+        
+        <noscript>
+            <h1>Cannot search: JavaScript is not supported/enabled in your browser.</h1>
+        </noscript>
+
+        <div id="search-status"> </div>
+
+        <div class="warning" id="search-warn-box" style="display: none;">
+          <p class="rst-last"><span id="search-warn"></span></p>
+        </div>
+
+        <table id="search-results">
+          <!-- Filled dynamically by JS -->
+        </table>
+        
+        <div style="margin-top: 10px;">
+          <p>For more information on the search, visit the <a href="apidocs-help.html#rst-search">help page</a>.</p>
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+</nav>
+    
+    <div class="container-fluid">
+
+      <!-- Side navigation -->
+      <div class="sidebarcontainer" style="display: none;">
+        
+        <div class="sidebar"><nav class="sidebar">
+  
+
+  <div>
+
+      <div class="thingTitle">
+        <span>Class</span>
+        <code class="thisobject"><a href="server.relay.Server.html" class="internal-link" title="This class"><wbr></wbr>Server</a></code> 
+      </div>
+      
+      <div>
+        
+
+        
+         
+
+        
+        
+
+        <div class="childrenKindTitle">Methods</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#__init__" class="internal-link" title="server.relay.Server.__init__">__init__</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#accept_client" class="internal-link" title="server.relay.Server.accept_client">accept<wbr></wbr>_client</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#close" class="internal-link" title="server.relay.Server.close">close</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#close_pair" class="internal-link" title="server.relay.Server.close_pair">close<wbr></wbr>_pair</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#disconnect_client" class="internal-link" title="server.relay.Server.disconnect_client">disconnect<wbr></wbr>_client</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#listner" class="internal-link" title="server.relay.Server.listner">listner</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#relay_data" class="internal-link" title="server.relay.Server.relay_data">relay<wbr></wbr>_data</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#send_msg" class="internal-link" title="server.relay.Server.send_msg">send<wbr></wbr>_msg</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+         
+
+        <div class="childrenKindTitle">Attributes</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#client_sockets" class="internal-link" title="server.relay.Server.client_sockets">client<wbr></wbr>_sockets</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#ip" class="internal-link" title="server.relay.Server.ip">ip</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#is_work" class="internal-link" title="server.relay.Server.is_work">is<wbr></wbr>_work</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#listen_queue" class="internal-link" title="server.relay.Server.listen_queue">listen<wbr></wbr>_queue</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#pending" class="internal-link" title="server.relay.Server.pending">pending</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#port" class="internal-link" title="server.relay.Server.port">port</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#sock" class="internal-link" title="server.relay.Server.sock">sock</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+         
+        
+      </div>
+  </div><div>
+
+      <div class="thingTitle">
+        <span>Module</span>
+        <code><a href="server.relay.html" class="internal-link" title="The parent of this class">relay</a></code> 
+      </div>
+      
+      <div>
+        
+
+        
+         
+
+        <div class="childrenKindTitle">Classes</div>
+        <ul>
+    
+    <li class=" thisobject">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="server.relay.Server.html" class="internal-link" title="server.relay.Server"><wbr></wbr>Server</a></code>
+            </div>
+        
+
+    </li>
+</ul>
+
+        
+         
+
+        
+         
+
+        <div class="childrenKindTitle">Variables</div>
+        <ul>
+    
+    <li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="server.relay.html#BUFFER_SIZE" class="internal-link" title="server.relay.BUFFER_SIZE">BUFFER<wbr></wbr>_SIZE</a></code>
+            </div>
+        
+
+    </li>
+</ul> 
+
+        
+         
+        
+      </div>
+  </div>
+
+</nav>
+        </div>
+        <div id="collapse-sidebar">
+          <a class="btn btn-link" onclick="toggleSideBarCollapse()" title="Toggle Sidebar Collapse">
+          </a>
+        </div> 
+        <script src="sidebartoggle.js" type="text/javascript"></script>
+       
+      </div>
+
+      <main class="">
+        
+
+        
+
+        <div class="page-header">
+          <h1 class="class"><code><code><a href="server.html" class="internal-link">server</a></code><wbr></wbr>.<code><a href="server.relay.html" class="internal-link" title="server.relay">relay</a></code><wbr></wbr>.<code><a href="server.relay.Server.html" class="internal-link" title="server.relay.Server">Server</a></code></code></h1>
+          <div id="show-private">
+            <button class="btn btn-link" onclick="togglePrivate()">Toggle Private API</button>
+          </div>
+        </div>
+
+        <div class="categoryHeader">
+          class documentation
+        </div>
+
+        <div class="extrasDocstring">
+          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">Server</span>:</code></p><p>Constructor: <code><a href="#__init__" class="internal-link" title="server.relay.Server.__init__">Server(ip, port, listen_queue)</a></code></p><p><a href="classIndex.html#server.relay.Server">View In Hierarchy</a></p>
+        </div>
+
+        <div class="moduleDocstring">
+          <div><p>Соединяет двух клиентов и пересылает байты от одного к другому.</p></div>
+        </div>
+
+        <div id="split-tables">
+          <table class="children sortable" id="id11">
+  
+  
+  <tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#__init__" class="internal-link" title="server.relay.Server.__init__">__init__</a></code></td>
+    <td>Задать параметры сервера.</td>
+  </tr><tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#accept_client" class="internal-link" title="server.relay.Server.accept_client">accept<wbr></wbr>_client</a></code></td>
+    <td>Принять клиента, если в паре есть место.</td>
+  </tr><tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#close" class="internal-link" title="server.relay.Server.close">close</a></code></td>
+    <td>Закрыть клиентские и слушающий сокеты.</td>
+  </tr><tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#close_pair" class="internal-link" title="server.relay.Server.close_pair">close<wbr></wbr>_pair</a></code></td>
+    <td>Завершить сеанс, чтобы следующий клиент получил новую пару.</td>
+  </tr><tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#disconnect_client" class="internal-link" title="server.relay.Server.disconnect_client">disconnect<wbr></wbr>_client</a></code></td>
+    <td>Закрыть сокет клиента и удалить его адрес.</td>
+  </tr><tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#listner" class="internal-link" title="server.relay.Server.listner">listner</a></code></td>
+    <td>Слушать порт и пересылать данные, пока работает сервер.</td>
+  </tr><tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#relay_data" class="internal-link" title="server.relay.Server.relay_data">relay<wbr></wbr>_data</a></code></td>
+    <td>Прочитать часть потока и передать её собеседнику.</td>
+  </tr><tr class="method">
+    
+    <td>Method</td>
+    <td><code><a href="#send_msg" class="internal-link" title="server.relay.Server.send_msg">send<wbr></wbr>_msg</a></code></td>
+    <td>Переслать байты одному клиенту.</td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#client_sockets" class="internal-link" title="server.relay.Server.client_sockets">client<wbr></wbr>_sockets</a></code></td>
+    <td>Для каждого сокета хранит IP-адрес и порт клиента.</td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#ip" class="internal-link" title="server.relay.Server.ip">ip</a></code></td>
+    <td>Адрес интерфейса сервера.</td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#is_work" class="internal-link" title="server.relay.Server.is_work">is<wbr></wbr>_work</a></code></td>
+    <td>Пока здесь True, сервер ждёт подключения и данные.</td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#listen_queue" class="internal-link" title="server.relay.Server.listen_queue">listen<wbr></wbr>_queue</a></code></td>
+    <td>Сколько подключений могут ждать приёма.</td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#pending" class="internal-link" title="server.relay.Server.pending">pending</a></code></td>
+    <td>Первые байты клиента, который пока ждёт собеседника.</td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#port" class="internal-link" title="server.relay.Server.port">port</a></code></td>
+    <td>TCP-порт.</td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#sock" class="internal-link" title="server.relay.Server.sock">sock</a></code></td>
+    <td>Слушающий сокет.</td>
+  </tr>
+</table>
+          
+
+            
+        </div>
+
+        <div id="child-list">
+          <div class="basemethod">
+  
+  
+  <a name="server.relay.Server.__init__">
+    
+  </a>
+  <a name="__init__">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">__init__</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">ip, </span><span class="rst-sig-param">port, </span><span class="rst-sig-param">listen_queue=2</span>):</span>
+    
+    <a class="headerLink" href="#__init__" title="server.relay.Server.__init__">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Задать параметры сервера.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">ip</span></td><td class="fieldArgDesc">Адрес для bind().</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">port</span></td><td class="fieldArgDesc">Порт для bind().</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">listen<wbr></wbr>_queue</span></td><td class="fieldArgDesc">Размер очереди ожидающих подключений.</td></tr></table></div>
+  </div>
+</div><div class="basemethod">
+  
+  
+  <a name="server.relay.Server.accept_client">
+    
+  </a>
+  <a name="accept_client">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">accept_client</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span></span>):</span>
+    
+    <a class="headerLink" href="#accept_client" title="server.relay.Server.accept_client">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Принять клиента, если в паре есть место.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Ошибка приёма соединения.</td></tr></table></div>
+  </div>
+</div><div class="basemethod">
+  
+  
+  <a name="server.relay.Server.close">
+    
+  </a>
+  <a name="close">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">close</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span></span>):</span>
+    
+    <a class="headerLink" href="#close" title="server.relay.Server.close">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Закрыть клиентские и слушающий сокеты.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table></div>
+  </div>
+</div><div class="basemethod">
+  
+  
+  <a name="server.relay.Server.close_pair">
+    
+  </a>
+  <a name="close_pair">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">close_pair</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span></span>):</span>
+    
+    <a class="headerLink" href="#close_pair" title="server.relay.Server.close_pair">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Завершить сеанс, чтобы следующий клиент получил новую пару.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table></div>
+  </div>
+</div><div class="basemethod">
+  
+  
+  <a name="server.relay.Server.disconnect_client">
+    
+  </a>
+  <a name="disconnect_client">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">disconnect_client</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">client_socket</span>):</span>
+    
+    <a class="headerLink" href="#disconnect_client" title="server.relay.Server.disconnect_client">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Закрыть сокет клиента и удалить его адрес.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">client<wbr></wbr>_socket</span></td><td class="fieldArgDesc">Сокет подключённого клиента.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table></div>
+  </div>
+</div><div class="basemethod">
+  
+  
+  <a name="server.relay.Server.listner">
+    
+  </a>
+  <a name="listner">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">listner</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span></span>):</span>
+    
+    <a class="headerLink" href="#listner" title="server.relay.Server.listner">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Слушать порт и пересылать данные, пока работает сервер.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Ошибка запуска или ожидания сокетов.</td></tr></table></div>
+  </div>
+</div><div class="basemethod">
+  
+  
+  <a name="server.relay.Server.relay_data">
+    
+  </a>
+  <a name="relay_data">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">relay_data</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">current_socket</span>):</span>
+    
+    <a class="headerLink" href="#relay_data" title="server.relay.Server.relay_data">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Прочитать часть потока и передать её собеседнику.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">current<wbr></wbr>_socket</span></td><td class="fieldArgDesc">Сокет, готовый к чтению.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table></div>
+  </div>
+</div><div class="basemethod">
+  
+  
+  <a name="server.relay.Server.send_msg">
+    
+  </a>
+  <a name="send_msg">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">send_msg</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">msg, </span><span class="rst-sig-param">client</span>):</span>
+    
+    <a class="headerLink" href="#send_msg" title="server.relay.Server.send_msg">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Переслать байты одному клиенту.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">msg</span></td><td class="fieldArgDesc">Полученные от собеседника байты.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">client</span></td><td class="fieldArgDesc">Сокет получателя.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Отправка не удалась.</td></tr></table></div>
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="server.relay.Server.client_sockets">
+    
+  </a>
+  <a name="client_sockets">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">client_sockets</span>: <code>dict</code> =
+    
+    <a class="headerLink" href="#client_sockets" title="server.relay.Server.client_sockets">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p>Для каждого сокета хранит IP-адрес и порт клиента.</p></div>
+    
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="server.relay.Server.ip">
+    
+  </a>
+  <a name="ip">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">ip</span> =
+    
+    <a class="headerLink" href="#ip" title="server.relay.Server.ip">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p>Адрес интерфейса сервера.</p></div>
+    
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="server.relay.Server.is_work">
+    
+  </a>
+  <a name="is_work">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">is_work</span>: <code>bool</code> =
+    
+    <a class="headerLink" href="#is_work" title="server.relay.Server.is_work">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p>Пока здесь True, сервер ждёт подключения и данные.</p></div>
+    
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="server.relay.Server.listen_queue">
+    
+  </a>
+  <a name="listen_queue">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">listen_queue</span> =
+    
+    <a class="headerLink" href="#listen_queue" title="server.relay.Server.listen_queue">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p>Сколько подключений могут ждать приёма.</p></div>
+    
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="server.relay.Server.pending">
+    
+  </a>
+  <a name="pending">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">pending</span> =
+    
+    <a class="headerLink" href="#pending" title="server.relay.Server.pending">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p>Первые байты клиента, который пока ждёт собеседника.</p></div>
+    
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="server.relay.Server.port">
+    
+  </a>
+  <a name="port">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">port</span> =
+    
+    <a class="headerLink" href="#port" title="server.relay.Server.port">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p>TCP-порт.</p></div>
+    
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="server.relay.Server.sock">
+    
+  </a>
+  <a name="sock">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">sock</span> =
+    
+    <a class="headerLink" href="#sock" title="server.relay.Server.sock">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p>Слушающий сокет.</p></div>
+    
+  </div>
+</div>
+        </div>
+      
+      </main>
+    </div>
+
+    <footer class="navbar navbar-default">
+
+  
+  <div class="container-fluid">
+    <a href="index.html">API Documentation</a> for crypto/client/protocol/server,
+  generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
+    25.10.1 at 2026-12-06 17:20:18.
+  </div>
+
+  <!-- Search related scripts needs to be loaded at the end of HTML 
+    parsing not to introduce overhead and display HTML data asap -->
+  <script src="ajax.js" type="text/javascript"></script>
+  <script src="searchlib.js" type="text/javascript"></script>
+  <script src="search.js" type="text/javascript"></script>
+
+</footer>
+  
+    <script src="pydoctor.js" type="text/javascript"></script>
+
+  </body>
+</html>

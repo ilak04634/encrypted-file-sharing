@@ -1,16 +1,34 @@
-from relay import Server
-import builtins
-from unittest.mock import Mock
+"""Пересылка данных между двумя клиентами."""
+
+import socket
+
+import pytest
+
+from server.relay import Server
 
 
-def test_listner_print():
-    serv = Server("127.0.0.1", 5000)
+@pytest.fixture
+def connected_pair():
+    server = Server("127.0.0.1", 0)
+    first, from_first = socket.socketpair()
+    second, to_second = socket.socketpair()
+    with first, from_first, second, to_second:
+        second.settimeout(3)
+        server.client_sockets[from_first] = first.getsockname()
+        server.client_sockets[to_second] = second.getsockname()
+        yield server, first, from_first, second
 
-    def stop_after_print(message):
-        serv.is_work = False
 
-    builtins.print = Mock(side_effect=stop_after_print)
+def test_relay_data(connected_pair):
+    server, first, from_first, second = connected_pair
+    first.sendall(b"A")
+    server.relay_data(from_first)
+    assert second.recv(1) == b"A"
 
-    serv.listner()
-    serv.close()
-    builtins.print.assert_called_with("жду подключения на: ('127.0.0.1', 5000)")
+
+def test_relay_data_after_disconnect(connected_pair):
+    server, first, from_first, second = connected_pair
+    first.close()
+    server.relay_data(from_first)
+    assert server.client_sockets == {}
+    assert second.recv(1) == b""
