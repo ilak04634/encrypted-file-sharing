@@ -2,7 +2,15 @@
 
 import socket
 
-from protocol import pack_message, receive_message
+from protocol import ProtocolError, pack_message, receive_message
+
+
+class RequestRejected(ProtocolError):
+    """Сервер отклонил запрос, например когда получатель не готов."""
+
+
+class TransferAborted(ProtocolError):
+    """Сервер отменил передачу после отключения собеседника."""
 
 
 class Client:
@@ -23,13 +31,23 @@ class Client:
         self.port = port
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
-    def connect(self):
-        """Подключиться к серверу.
+    def connect(self, nickname):
+        """Подключиться и зарегистрировать ник на сервере.
 
+        :param nickname: Уникальный ник клиента в этом сеансе.
         :returns: None.
-        :raises OSError: Подключение не удалось.
+        :raises OSError: Соединение установить не удалось.
+        :raises ProtocolError: Сервер отклонил регистрацию.
         """
-        self.sock.connect((self.ip, self.port))
+        try:
+            self.sock.connect((self.ip, self.port))
+            self.send_packet({"type": "login", "nickname": nickname})
+            header, data = self.receive_packet()
+            if header["type"] != "logged_in" or data:
+                raise ProtocolError("Сервер не подтвердил регистрацию")
+        except (OSError, ProtocolError, KeyboardInterrupt):
+            self.close()
+            raise
 
     def send_packet(self, header, data=b""):
         """Отправить одно сообщение по протоколу приложения.
@@ -50,7 +68,12 @@ class Client:
         :raises ValueError: Получено некорректное сообщение.
         :raises OSError: Соединение закрыто или произошла ошибка чтения.
         """
-        return receive_message(self.sock)
+        header, data = receive_message(self.sock)
+        if header["type"] == "error":
+            raise RequestRejected(header.get("message", "Сервер отклонил запрос"))
+        if header["type"] == "aborted":
+            raise TransferAborted("Собеседник отключился во время передачи")
+        return header, data
 
     def close(self):
         """Закрыть соединение.

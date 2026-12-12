@@ -80,14 +80,56 @@ def receive_message(sock):
     :raises ConnectionError: Соединение закрыто до получения сообщения.
     :raises OSError: Ошибка чтения из сокета.
     """
-    header_size = int.from_bytes(read_exact(sock, 4), "big")
+    header_size = read_header_size(read_exact(sock, 4))
+    header = decode_header(read_exact(sock, header_size))
+    data = read_exact(sock, header["data_size"])
+    return header, data
+
+
+def read_header_size(prefix):
+    """Проверить длину заголовка, записанную в первых четырёх байтах.
+
+    :param prefix: Четыре байта с длиной заголовка.
+    :returns: Число байтов в заголовке.
+    :raises ProtocolError: Длина заголовка вне допустимого диапазона.
+    """
+    header_size = int.from_bytes(prefix, "big")
     if not 0 < header_size <= MAX_HEADER_SIZE:
         raise ProtocolError("Некорректная длина заголовка")
-    header_bytes = read_exact(sock, header_size)
+    return header_size
+
+
+def decode_header(header_bytes):
+    """Разобрать и проверить заголовок сообщения.
+
+    :param header_bytes: Байты заголовка JSON.
+    :returns: Словарь полей заголовка.
+    :raises ProtocolError: Некорректный JSON или обязательные поля.
+    """
     try:
         header = json.loads(header_bytes.decode("utf-8"))
     except (ValueError, RecursionError) as error:
         raise ProtocolError("Не удалось прочитать заголовок JSON") from error
     check_header(header)
-    data = read_exact(sock, header["data_size"])
+    return header
+
+
+def take_message(buffer):
+    """Извлечь первый полный пакет из буфера одного соединения.
+
+    :param buffer: Изменяемый буфер с принятыми байтами.
+    :returns: Пара (заголовок, данные) или None, если пакет ещё не пришёл.
+    :raises ProtocolError: Некорректный заголовок.
+    """
+    if len(buffer) < 4:
+        return None
+    header_end = 4 + read_header_size(buffer[:4])
+    if len(buffer) < header_end:
+        return None
+    header = decode_header(buffer[4:header_end])
+    message_end = header_end + header["data_size"]
+    if len(buffer) < message_end:
+        return None
+    data = bytes(buffer[header_end:message_end])
+    del buffer[:message_end]
     return header, data
