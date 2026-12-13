@@ -3,6 +3,7 @@
 import os
 
 from client.network import Client
+from crypto.aes import decode_AES, encrypt_AES
 from protocol import ProtocolError
 
 
@@ -41,16 +42,23 @@ class Application:
             raise ProtocolError(f"Ожидалось сообщение {message_type}")
         return header
 
-    def exchange_key(self, dh):
+    def exchange_key(self, dh=None):
         """Обменяться открытыми ключами. Оба клиента вызывают этот метод.
 
-        :param dh: Модуль команды crypto.diffie_hellman с классическим DH.
-        :returns: Общий ключ для AES. Каждый клиент вычисляет его у себя.
-        :raises ProtocolError: Собеседник прислал неверный открытый ключ.
+        :param dh: Модуль DH. По умолчанию берётся модуль команды.
+        :returns: Общий ключ для AES в виде 32 байтов.
+        :raises ProtocolError: Не удалось подключить DH или согласовать ключ.
         :raises OSError: Соединение прервано.
         """
+        if dh is None:
+            try:
+                from crypto import diffie_hellman as dh
+            except ImportError as error:
+                message = f"Не удалось загрузить модуль DH: {error}"
+                raise ProtocolError(message) from error
+
         try:
-            group = dh.RFC_3526_primes["2048-bit MODP Group"]
+            group = dh.RFC_3526_PRIMES["2048-bit MODP Group"]
             prime = int(group.replace(" ", ""), 16)
             secret, public = dh.generate_public_key(prime, 2)
             self.network.send_packet({"type": "key", "public": public})
@@ -59,9 +67,9 @@ class Application:
                 raise ProtocolError("Некорректный открытый ключ")
             shared = dh.generate_shared_key(prime, secret, peer)
             return dh.derive_aes_key(shared, "CLASSIC")
-        except (Exception, KeyboardInterrupt):
-            self.network.close()
-            raise
+        except dh.DHKeyExchangeError as error:
+            message = f"Не удалось согласовать ключ: {error}"
+            raise ProtocolError(message) from error
 
     def send_file(self, path, progress=None):
         """Предложить файл, передать его частями и дождаться записи.
@@ -82,17 +90,18 @@ class Application:
                     "size": size,
                 })
                 self.wait_for("accept")
+                # Текущий AES принимает 32 однобайтовых символа ключа.
+                key = self.exchange_key().decode("latin-1")
                 sent = 0
                 while sent < size:
                     data = source.read(min(CHUNK_SIZE, size - sent))
                     if not data:
                         raise OSError("Размер исходного файла изменился")
-                    self.network.send_packet({"type": "chunk"}, data)
+                    encrypted = encrypt_AES(data, key)
+                    self.network.send_packet({"type": "chunk"}, encrypted)
                     sent += len(data)
                     if progress is not None:
                         progress(sent, size)
-                if source.read(1):
-                    raise OSError("Размер исходного файла изменился")
             self.network.send_packet({"type": "end"})
             self.wait_for("saved")
             return sent
@@ -127,7 +136,8 @@ class Application:
             try:
                 with target:
                     self.network.send_packet({"type": "accept"})
-                    self.write_chunks(target, size, progress)
+                    key = self.exchange_key().decode("latin-1")
+                    self.write_chunks(target, size, key, progress)
             except (Exception, KeyboardInterrupt):
                 os.remove(path)
                 raise
@@ -137,11 +147,12 @@ class Application:
             self.network.close()
             raise
 
-    def write_chunks(self, target, size, progress):
-        """Записать части файла и проверить его итоговый размер.
+    def write_chunks(self, target, size, key, progress):
+        """Расшифровать и записать части файла, проверяя размер.
 
         :param target: Открытый двоичный файл для записи.
         :param size: Объявленный отправителем размер в байтах.
+        :param key: Общий ключ в строковом формате текущего модуля AES.
         :param progress: Функция progress(записано байт, размер) или None.
         :returns: None.
         :raises ProtocolError: Части файла расходятся с предложением.
@@ -152,6 +163,14 @@ class Application:
             header, data = self.network.receive_packet()
             if header["type"] != "chunk" or not data:
                 raise ProtocolError("Ожидалась непустая часть файла")
+            try:
+                data = decode_AES(data, key)
+            except (ValueError, IndexError) as error:
+                raise ProtocolError(
+                    "Не удалось расшифровать часть файла"
+                ) from error
+            if not data:
+                raise ProtocolError("После расшифровки получена пустая часть файла")
             if received + len(data) > size:
                 raise ProtocolError("Файл больше заявленного размера")
             target.write(data)
@@ -161,15 +180,35 @@ class Application:
         self.wait_for("end")
 
 
+def read_console_path(prompt):
+    """Прочитать путь, в том числе скопированный из Проводника в кавычках.
+
+    :param prompt: Сообщение с просьбой ввести путь.
+    :returns: Путь без внешних кавычек или пустая строка.
+    """
+    path = input(prompt).strip()
+    if len(path) >= 2 and path[0] in ('"', "'") and path[-1] == path[0]:
+        return path[1:-1]
+    return path
+
+
 def choose_save_path(name, size):
-    """Запросить у получателя место для записи файла.
+    """Принять путь к новому файлу или к существующей папке.
 
     :param name: Исходное имя файла с расширением.
     :param size: Исходный размер в байтах.
-    :returns: Введённый путь или пустая строка для отказа.
+    :returns: Путь к новому файлу или пустая строка для отказа.
+    :raises ProtocolError: Входящее имя нельзя использовать как имя файла.
     """
     print(f"Предлагают файл {name!r}, {size} байт.")
-    return input("Новый путь для сохранения (Enter — отказ): ")
+    path = read_console_path(
+        "Путь к папке или новому файлу (Enter — отказ): "
+    )
+    if os.path.isdir(path):
+        if name in (".", "..") or any(char in name for char in "/\\:"):
+            raise ProtocolError("Некорректное имя входящего файла")
+        path = os.path.join(path, name)
+    return path
 
 
 def main():
@@ -186,19 +225,14 @@ def main():
         app = Application(network)
         network.connect()
         if action == "3":
-            from crypto import diffie_hellman
-
-            if not hasattr(diffie_hellman, "generate_public_key"):
-                raise ImportError("В этой ветке пока нет реализации DH")
-            app.exchange_key(diffie_hellman)
+            app.exchange_key()
             print("Общий ключ вычислен.")
+        elif action == "1":
+            path = read_console_path("Путь к файлу: ")
+            size = app.send_file(path)
+            print(f"Получатель сохранил {size} байт.")
         else:
-            print("Учебная передача без шифрования. AES пока не подключён.")
-            if action == "1":
-                size = app.send_file(input("Путь к файлу: "))
-                print(f"Получатель сохранил {size} байт.")
-            else:
-                print("Сохранено:", app.receive_file(choose_save_path))
+            print("Сохранено:", app.receive_file(choose_save_path))
 
 
 if __name__ == "__main__":
