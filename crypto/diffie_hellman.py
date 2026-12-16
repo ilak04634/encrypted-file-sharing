@@ -17,11 +17,11 @@ class ParameterError(DHKeyExchangeError):
     """Ошибки параметров: группа, кривая, разрядность."""
 
 
-class PrimeBitLengthException(DHKeyExchangeError, ParameterError):
+class PrimeBitLengthException(ParameterError):
     """Малое количество бит простого числа."""
 
 
-class InvalidBitsQuantityException(DHKeyExchangeError, ParameterError):
+class InvalidBitsQuantityException(ParameterError):
     """Превышение лимита бит / некорректная длина."""
 
 
@@ -38,32 +38,6 @@ class KeyDerivationException(DHKeyExchangeError):
 
 
 #   'GENERAL' MODULE (Choosing between Classic Diffie-Hellman and Elliptic Curve Diffie-Hellman)
-
-
-def choosing_dh_algorithm() -> str | None:
-    """Отображает консольное меню для интерактивного выбора алгоритма обмена ключами.
-
-    Запрашивает пользовательский ввод в цикле до тех пор, пока не будет выбран
-    один из поддерживаемых протоколов (классический DH или ECDH) либо команда выхода.
-
-    :return: Идентификатор выбранного алгоритма (``'CLASSIC'`` или ``'ECDH'``),
-        либо ``None``, если пользователь выбрал выход (``'0'``).
-    :rtype: str | None
-    """
-    while True:
-        print('1. Chose Classic Diffie-Hellman Algorithm')
-        print('2. Chose Elliptic Curve Diffie-Hellman Algorithm (ECDH)')
-        print('0. Exit')
-        print('Push the right button')
-        type_dh = input()
-        if type_dh == '0':
-            break
-        elif type_dh == '1':
-            return 'CLASSIC'
-        elif type_dh == '2':
-            return 'ECDH'
-        else:
-            continue
 
 
 #   'CLASSIC DIFFIE-HELLMAN' MODULE
