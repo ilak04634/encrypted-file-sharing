@@ -98,6 +98,9 @@ class Application:
                     if not data:
                         raise OSError("Размер исходного файла изменился")
                     encrypted = encrypt_AES(data, key)
+                    if sent == 0:
+                        print("Байты файла до AES:", data[:16])
+                        print("Шифротекст после AES (hex):", encrypted[:32])
                     self.network.send_packet({"type": "chunk"}, encrypted)
                     sent += len(data)
                     if progress is not None:
@@ -113,7 +116,7 @@ class Application:
         """Предложить выбор места и сохранить файл под выбранным именем.
 
         :param choose_path: Функция (имя, размер), возвращающая новый путь.
-            Пустая строка или None означает отказ. Занятый путь даёт ошибку.
+            При занятом пути запрашивается другой. Пустой путь означает отказ.
         :param progress: Функция progress(записано байт, размер) или None.
         :returns: Путь, который вернула функция выбора места сохранения.
         :raises TransferDeclined: Пользователь отменил выбор пути.
@@ -128,11 +131,17 @@ class Application:
                 raise ProtocolError("В предложении отсутствует имя файла")
             if type(size) is not int or size < 0:
                 raise ProtocolError("В предложении неверный размер файла")
-            path = choose_path(name, size)
-            if not path:
-                self.network.send_packet({"type": "decline"})
-                raise TransferDeclined("Получение отменено")
-            target = open(path, "xb")
+            while True:
+                path = choose_path(name, size)
+                if not path:
+                    self.network.send_packet({"type": "decline"})
+                    raise TransferDeclined("Получение отменено")
+                try:
+                    target = open(path, "xb")
+                except FileExistsError:
+                    print("Файл уже существует. Укажи путь с другим именем.")
+                else:
+                    break
             try:
                 with target:
                     self.network.send_packet({"type": "accept"})
@@ -163,6 +172,8 @@ class Application:
             header, data = self.network.receive_packet()
             if header["type"] != "chunk" or not data:
                 raise ProtocolError("Ожидалась непустая часть файла")
+            if received == 0:
+                print("Полученный шифротекст (hex):", data[:32])
             try:
                 data = decode_AES(data, key)
             except (ValueError, IndexError) as error:
@@ -173,6 +184,8 @@ class Application:
                 raise ProtocolError("После расшифровки получена пустая часть файла")
             if received + len(data) > size:
                 raise ProtocolError("Файл больше заявленного размера")
+            if received == 0:
+                print("Байты файла после расшифровки:", data[:16])
             target.write(data)
             received += len(data)
             if progress is not None:
@@ -225,8 +238,8 @@ def main():
         app = Application(network)
         network.connect()
         if action == "3":
-            app.exchange_key()
-            print("Общий ключ вычислен.")
+            key = app.exchange_key()
+            print(f"Общий ключ вычислен: {key.hex()}")
         elif action == "1":
             path = read_console_path("Путь к файлу: ")
             size = app.send_file(path)
