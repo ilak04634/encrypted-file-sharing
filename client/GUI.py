@@ -25,6 +25,7 @@ from client.application import Application, TransferDeclined
 from client.network import Client
 from protocol import ProtocolError
 
+
 class FileTransferError(Exception):
     """
     Базовое исключение для ошибок валидации и передачи файлов.
@@ -44,7 +45,6 @@ def normalize_path(raw_path: str) -> str:
     if not isinstance(raw_path, str):
         raise TypeError("Путь должен быть строкой.")
     return Path(raw_path.replace("\\", "/")).as_posix()
-
 
 
 def validate_file_path(file_path: str | None) -> str:
@@ -68,7 +68,7 @@ def validate_file_path(file_path: str | None) -> str:
 
 def validate_ip_address(ip_address: str) -> str:
     """
-    Проверяет корректность IPv4-адреса получателя.
+    Проверяет корректность IPv4-адреса сервера.
 
     :param ip_address: строка с IPv4-адресом
     :type ip_address: str
@@ -78,11 +78,11 @@ def validate_ip_address(ip_address: str) -> str:
     """
     cleaned_ip = ip_address.strip()
     if not cleaned_ip:
-        raise FileTransferError("Укажите IP-адрес получателя.")
+        raise FileTransferError("Укажите IP-адрес сервера.")
     try:
         socket.inet_aton(cleaned_ip)
     except OSError as exc:
-        raise FileTransferError("Некорректный IP-адрес получателя.") from exc
+        raise FileTransferError("Некорректный IP-адрес сервера.") from exc
     return cleaned_ip
 
 
@@ -122,9 +122,6 @@ def parse_cli_args(argv: list[str] | None = None) -> argparse.Namespace:
     """
     Разбирает аргументы командной строки при запуске приложения.
 
-    Позволяет пользователю задать произвольную директорию для сохранения
-    входящих файлов и файл по умолчанию для отправки.
-
     :param argv: список аргументов командной строки
     :type argv: list[str] | None
     :return: объект с распарсенными параметрами запуска
@@ -152,18 +149,19 @@ def build_unique_save_path(save_dir: str, filename: str) -> str:
     """
     Формирует свободный путь для сохранения файла в указанной директории.
 
-    Если файл с таким именем уже существует, добавляет числовой суффикс.
-
     :param save_dir: директория для сохранения файлов
     :type save_dir: str
     :param filename: исходное имя файла
     :type filename: str
     :return: нормализованный свободный путь с разделителями ``/``
     :rtype: str
+    :raises ProtocolError: если имя входящего файла некорректно
     """
+    if filename in ("", ".", "..") or any(char in filename for char in "/\\:"):
+        raise ProtocolError("Некорректное имя входящего файла.")
+
     base_dir = Path(normalize_path(save_dir))
-    safe_name = os.path.basename(filename)
-    candidate = base_dir / safe_name
+    candidate = base_dir / filename
     counter = 1
     while candidate.exists():
         candidate = base_dir / f"{candidate.stem}_{counter}{candidate.suffix}"
@@ -171,13 +169,9 @@ def build_unique_save_path(save_dir: str, filename: str) -> str:
     return candidate.as_posix()
 
 
-
 class DropArea(QLabel):
     """
     Область-виджет для выбора файла отправителем.
-
-    Позволяет выбрать файл перетаскиванием (drag-and-drop) или через
-    стандартный диалог проводника по клику.
 
     :ivar selected_file: нормализованный путь к выбранному файлу или ``None``
     :vartype selected_file: str | None
@@ -189,8 +183,6 @@ class DropArea(QLabel):
 
         :param initial_file: необязательный путь к файлу при запуске
         :type initial_file: str
-        :return: ничего не возвращает
-        :rtype: None
         """
         super().__init__("Перетащите файл сюда/нажмите для проводника")
         self.setAlignment(Qt.AlignCenter)
@@ -203,41 +195,20 @@ class DropArea(QLabel):
             self.set_file(initial_file)
 
     def dragEnterEvent(self, event):
-        """
-        Обрабатывает вход курсора с перетаскиваемым объектом в область.
-
-        :param event: событие входа при drag-and-drop
-        :type event: QDragEnterEvent
-        :return: ничего не возвращает
-        :rtype: None
-        """
+        """Обрабатывает вход курсора с перетаскиваемым объектом в область."""
         if event.mimeData().hasUrls():
             event.acceptProposedAction()
         else:
             event.ignore()
 
     def dragLeaveEvent(self, event):
-        """
-        Восстанавливает стиль области при выходе перетаскивания за границы.
-
-        :param event: событие выхода курсора при drag-and-drop
-        :type event: QDragLeaveEvent
-        :return: ничего не возвращает
-        :rtype: None
-        """
+        """Восстанавливает стиль области при выходе перетаскивания за границы."""
         if not self.selected_file:
             self.setStyleSheet(get_drop_area_style(is_selected=False))
         event.accept()
 
     def dropEvent(self, event):
-        """
-        Обрабатывает сброс (drop) файла в область.
-
-        :param event: событие сброса при drag-and-drop
-        :type event: QDropEvent
-        :return: ничего не возвращает
-        :rtype: None
-        """
+        """Обрабатывает сброс (drop) файла в область."""
         urls = event.mimeData().urls()
         if urls:
             path = urls[0].toLocalFile()
@@ -245,24 +216,12 @@ class DropArea(QLabel):
             event.acceptProposedAction()
 
     def mousePressEvent(self, event):
-        """
-        Открывает диалог выбора файла при нажатии левой кнопкой мыши.
-
-        :param event: событие нажатия кнопки мыши
-        :type event: QMouseEvent
-        :return: ничего не возвращает
-        :rtype: None
-        """
+        """Открывает диалог выбора файла при нажатии левой кнопкой мыши."""
         if event.button() == Qt.LeftButton:
             self.open_file_dialog()
 
     def open_file_dialog(self):
-        """
-        Открывает стандартный диалог выбора файла.
-
-        :return: ничего не возвращает
-        :rtype: None
-        """
+        """Открывает стандартный диалог выбора файла."""
         path, _ = QFileDialog.getOpenFileName(
             self, "Выберите файл", "", "Все файлы (*)"
         )
@@ -275,8 +234,6 @@ class DropArea(QLabel):
 
         :param path: путь к выбранному файлу
         :type path: str
-        :return: ничего не возвращает
-        :rtype: None
         """
         normalized = normalize_path(path)
         self.selected_file = normalized
@@ -290,13 +247,13 @@ class ReceiveWidget(QWidget):
 
     :ivar save_dir: нормализованный путь к директории сохранения файлов
     :vartype save_dir: str
-    :ivar server_ip_input: поле ввода IP-адреса сервера-ретранслятора
-    :vartype server_ip_input: QLineEdit
     :ivar status_label: область отображения статуса ожидания и принятого файла
     :vartype status_label: QLabel
+    :ivar listen_button: кнопка запуска ожидания входящего файла
+    :vartype listen_button: QPushButton
     """
 
-    start_listening = pyqtSignal(str)
+    start_listening = pyqtSignal()
 
     def __init__(self, save_dir: str = "./downloads"):
         """
@@ -304,35 +261,33 @@ class ReceiveWidget(QWidget):
 
         :param save_dir: директория для сохранения входящих файлов
         :type save_dir: str
-        :return: ничего не возвращает
-        :rtype: None
         """
         super().__init__()
         self.save_dir = normalize_path(save_dir)
 
         layout = QVBoxLayout(self)
 
-        server_layout = QHBoxLayout()
-        server_layout.addWidget(QLabel("IP сервера:"))
-        self.server_ip_input = QLineEdit()
-        self.server_ip_input.setPlaceholderText("В формате 192.168.1.15")
-        server_layout.addWidget(self.server_ip_input)
-
         self.status_label = QLabel(
-            f"Ожидание входящих файлов...\nПапка сохранения: {self.save_dir}"
+            f"Нажмите «Ждать файл» для приёма.\n"
+            f"Папка сохранения: {self.save_dir}"
         )
         self.status_label.setAlignment(Qt.AlignCenter)
         self.status_label.setMinimumHeight(200)
         self.status_label.setStyleSheet(get_drop_area_style(is_selected=False))
 
-        self.listen_button = QPushButton("Начать приём")
-        self.listen_button.clicked.connect(
-            lambda: self.start_listening.emit(self.server_ip_input.text())
-        )
+        self.listen_button = QPushButton("Ждать файл")
+        self.listen_button.clicked.connect(self.start_listening.emit)
 
-        layout.addLayout(server_layout)
         layout.addWidget(self.status_label, stretch=1)
         layout.addWidget(self.listen_button)
+
+    def set_waiting_state(self):
+        """Переводит виджет в состояние ожидания входящего предложения."""
+        self.status_label.setText(
+            f"Ожидание входящего файла...\n"
+            f"Папка сохранения: {self.save_dir}"
+        )
+        self.status_label.setStyleSheet(get_drop_area_style(is_selected=False))
 
     def show_received_file(self, filename: str, saved_path: str):
         """
@@ -342,8 +297,6 @@ class ReceiveWidget(QWidget):
         :type filename: str
         :param saved_path: путь, по которому сохранён файл
         :type saved_path: str
-        :return: ничего не возвращает
-        :rtype: None
         """
         self.status_label.setText(
             f"Пришёл файл: {filename}\n"
@@ -378,8 +331,6 @@ class SendWorker(QThread):
         :type port: int
         :param file_path: путь к локальному файлу
         :type file_path: str
-        :return: ничего не возвращает
-        :rtype: None
         """
         super().__init__()
         self.server_ip = server_ip
@@ -387,26 +338,12 @@ class SendWorker(QThread):
         self.file_path = file_path
 
     def _emit_progress(self, sent: int, total: int):
-        """
-        Переводит байты в проценты и отправляет сигнал обновления шкалы.
-
-        :param sent: количество отправленных байт
-        :type sent: int
-        :param total: общий размер файла в байтах
-        :type total: int
-        :return: ничего не возвращает
-        :rtype: None
-        """
+        """Переводит байты в проценты и отправляет сигнал обновления шкалы."""
         percent = int(sent * 100 / total) if total > 0 else 100
         self.progress_changed.emit(percent)
 
     def run(self):
-        """
-        Выполняет подключение и отправку файла в отдельном потоке.
-
-        :return: ничего не возвращает
-        :rtype: None
-        """
+        """Выполняет подключение и отправку файла в отдельном потоке."""
         network = Client(self.server_ip, self.port)
         try:
             with network.sock:
@@ -415,10 +352,9 @@ class SendWorker(QThread):
                 sent_bytes = app.send_file(
                     self.file_path, progress=self._emit_progress
                 )
-            self.finished_success.emit(sent_bytes)
+                self.finished_success.emit(sent_bytes)
         except Exception as exc:
             self.error_occurred.emit(str(exc))
-
 
 
 class ReceiveWorker(QThread):
@@ -447,8 +383,6 @@ class ReceiveWorker(QThread):
         :type port: int
         :param save_dir: папка для сохранения файлов
         :type save_dir: str
-        :return: ничего не возвращает
-        :rtype: None
         """
         super().__init__()
         self.server_ip = server_ip
@@ -456,39 +390,16 @@ class ReceiveWorker(QThread):
         self.save_dir = save_dir
 
     def _emit_progress(self, received: int, total: int):
-        """
-        Переводит принятые байты в проценты для шкалы прогресса.
-
-        :param received: количество записанных байт
-        :type received: int
-        :param total: общий размер файла в байтах
-        :type total: int
-        :return: ничего не возвращает
-        :rtype: None
-        """
+        """Переводит принятые байты в проценты для шкалы прогресса."""
         percent = int(received * 100 / total) if total > 0 else 100
         self.progress_changed.emit(percent)
 
     def _choose_path(self, name: str, size: int) -> str:
-        """
-        Коллбэк выбора пути для :meth:`Application.receive_file`.
-
-        :param name: исходное имя входящего файла
-        :type name: str
-        :param size: размер файла в байтах
-        :type size: int
-        :return: свободный путь для записи файла
-        :rtype: str
-        """
+        """Коллбэк выбора пути для :meth:`Application.receive_file`."""
         return build_unique_save_path(self.save_dir, name)
 
     def run(self):
-        """
-        Ожидает входящий файл от сервера и сохраняет его на диск.
-
-        :return: ничего не возвращает
-        :rtype: None
-        """
+        """Ожидает входящий файл от сервера и сохраняет его на диск."""
         network = Client(self.server_ip, self.port)
         try:
             with network.sock:
@@ -498,11 +409,10 @@ class ReceiveWorker(QThread):
                     choose_path=self._choose_path,
                     progress=self._emit_progress,
                 )
-            filename = os.path.basename(saved_path)
-            self.file_received.emit(filename, saved_path)
+                filename = os.path.basename(saved_path)
+                self.file_received.emit(filename, saved_path)
         except Exception as exc:
             self.error_occurred.emit(str(exc))
-
 
 
 class MainWindow(QMainWindow):
@@ -511,26 +421,8 @@ class MainWindow(QMainWindow):
 
     :ivar save_dir: нормализованный путь к папке сохранения принятых файлов
     :vartype save_dir: str
-    :ivar encryption_combo: выпадающий список выбора алгоритма шифрования
-    :vartype encryption_combo: QComboBox
-    :ivar ip_label: метка с локальным IP-адресом
-    :vartype ip_label: QLabel
-    :ivar btn_mode_send: кнопка переключения в режим отправки
-    :vartype btn_mode_send: QPushButton
-    :ivar btn_mode_receive: кнопка переключения в режим приёма
-    :vartype btn_mode_receive: QPushButton
-    :ivar progress_bar: индикатор прогресса передачи файла
-    :vartype progress_bar: QProgressBar
-    :ivar stack: стек страниц режимов отправки и приёма
-    :vartype stack: QStackedWidget
-    :ivar device_chose: поле ввода IP-адреса получателя
-    :vartype device_chose: QLineEdit
-    :ivar drop_area: область выбора файла для отправки
-    :vartype drop_area: DropArea
-    :ivar confirm_button: кнопка запуска отправки файла
-    :vartype confirm_button: QPushButton
-    :ivar receive_page: виджет страницы приёма файлов
-    :vartype receive_page: ReceiveWidget
+    :ivar server_ip_input: единое поле ввода IPv4-адреса сервера
+    :vartype server_ip_input: QLineEdit
     """
 
     def __init__(self, save_dir: str = "./downloads", default_file: str = ""):
@@ -541,8 +433,6 @@ class MainWindow(QMainWindow):
         :type save_dir: str
         :param default_file: путь к файлу по умолчанию для отправки
         :type default_file: str
-        :return: ничего не возвращает
-        :rtype: None
         """
         super().__init__()
         self.save_dir = normalize_path(save_dir)
@@ -550,9 +440,11 @@ class MainWindow(QMainWindow):
         self.resize(600, 450)
 
         self.encryption_combo = QComboBox()
-        self.encryption_combo.addItems(["Алгоритм 1", "Алгоритм 2"])
-        self.encryption_combo.setToolTip("Выберите алгоритм шифрования")
+        self.encryption_combo.addItems(["Классический алгоритм (CLASSIC)", "Алгоритм эллиптических кривых (ECDH)"])
+        self.encryption_combo.setToolTip("Выберите создания ключей")
+
         self.ip_label = QLabel(f"Ваш IP: {self.get_local_ip()}")
+
         self.btn_mode_send = QPushButton("Отправка")
         self.btn_mode_receive = QPushButton("Приём")
         self.btn_mode_send.setCheckable(True)
@@ -560,6 +452,7 @@ class MainWindow(QMainWindow):
         self.btn_mode_send.setChecked(True)
         self.btn_mode_send.clicked.connect(lambda: self.switch_mode(0))
         self.btn_mode_receive.clicked.connect(lambda: self.switch_mode(1))
+
         top_layout = QHBoxLayout()
         top_layout.addWidget(self.ip_label)
         top_layout.addStretch()
@@ -567,6 +460,14 @@ class MainWindow(QMainWindow):
         top_layout.addWidget(self.encryption_combo)
         top_layout.addWidget(self.btn_mode_send)
         top_layout.addWidget(self.btn_mode_receive)
+
+        # Единая сетевая настройка — IP сервера для отправки и приёма
+        server_layout = QHBoxLayout()
+        server_layout.addWidget(QLabel("IP сервера:"))
+        self.server_ip_input = QLineEdit()
+        self.server_ip_input.setPlaceholderText("В формате 192.168.1.15")
+        server_layout.addWidget(self.server_ip_input)
+
         self.progress_bar = QProgressBar()
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(0)
@@ -585,28 +486,32 @@ class MainWindow(QMainWindow):
             }
             """
         )
+
         self.stack = QStackedWidget()
+
+        # Страница отправки
         sender_page = QWidget()
         sender_layout = QVBoxLayout(sender_page)
-        target_layout = QHBoxLayout()
-        target_layout.addWidget(QLabel("IP получателя:"))
-        self.device_chose = QLineEdit()
-        self.device_chose.setPlaceholderText("В формате 192.168.1.15")
-        target_layout.addWidget(self.device_chose)
         self.drop_area = DropArea(initial_file=default_file)
-        self.confirm_button = QPushButton("Отправить файл")
+        self.confirm_button = QPushButton("Отправить")
         self.confirm_button.clicked.connect(self.on_confirm)
-        sender_layout.addLayout(target_layout)
         sender_layout.addWidget(self.drop_area, stretch=1)
         sender_layout.addWidget(self.confirm_button)
+
+        # Страница приёма
         self.receive_page = ReceiveWidget(save_dir=self.save_dir)
+        self.receive_page.start_listening.connect(self.start_receiving)
+
         self.stack.addWidget(sender_page)
         self.stack.addWidget(self.receive_page)
+
         main_layout = QVBoxLayout()
         main_layout.addLayout(top_layout)
+        main_layout.addLayout(server_layout)
         main_layout.addWidget(self.progress_bar)
         main_layout.addSpacing(10)
         main_layout.addWidget(self.stack, stretch=1)
+
         container = QWidget()
         container.setLayout(main_layout)
         self.setCentralWidget(container)
@@ -620,40 +525,10 @@ class MainWindow(QMainWindow):
 
         :param index: индекс страницы в :attr:`stack` (0 — отправка, 1 — приём)
         :type index: int
-        :return: ничего не возвращает
-        :rtype: None
         """
         self.stack.setCurrentIndex(index)
         self.btn_mode_send.setChecked(index == 0)
         self.btn_mode_receive.setChecked(index == 1)
-
-
-    def start_receiving(self, raw_ip: str):
-        """
-        Запускает фоновый поток ожидания входящего файла с сервера.
-
-        :param raw_ip: строка с IP-адресом сервера
-        :type raw_ip: str
-        :return: ничего не возвращает
-        :rtype: None
-        """
-        if self.receive_worker is not None and self.receive_worker.isRunning():
-            return
-
-        try:
-            server_ip = validate_ip_address(raw_ip)
-        except FileTransferError as exc:
-            QMessageBox.warning(self, "Ошибка", str(exc))
-            return
-
-        self.set_progress(0)
-        self.receive_worker = ReceiveWorker(server_ip, 5001, self.save_dir)
-        self.receive_worker.progress_changed.connect(self.set_progress)
-        self.receive_worker.file_received.connect(
-            self.receive_page.show_received_file
-        )
-        self.receive_worker.error_occurred.connect(self.on_transfer_error)
-        self.receive_worker.start()
 
     def set_progress(self, value: int):
         """
@@ -661,8 +536,6 @@ class MainWindow(QMainWindow):
 
         :param value: желаемое значение прогресса в процентах
         :type value: int
-        :return: ничего не возвращает
-        :rtype: None
         """
         self.progress_bar.setValue(clamp_progress(value))
 
@@ -676,36 +549,47 @@ class MainWindow(QMainWindow):
         return self.encryption_combo.currentText()
 
     def on_confirm(self):
-        """
-        Валидирует параметры и запускает фоновую отправку файла.
-
-        :return: ничего не возвращает
-        :rtype: None
-        """
+        """Валидирует параметры и запускает фоновую отправку файла."""
         try:
             file_path = validate_file_path(self.drop_area.selected_file)
-            device_ip = validate_ip_address(self.device_chose.text())
+            server_ip = validate_ip_address(self.server_ip_input.text())
         except (FileTransferError, FileNotFoundError) as exc:
             QMessageBox.warning(self, "Ошибка", str(exc))
             return
 
         self.confirm_button.setEnabled(False)
         self.set_progress(0)
-
-        self.send_worker = SendWorker(device_ip, 5001, file_path)
+        self.send_worker = SendWorker(server_ip, 5001, file_path)
         self.send_worker.progress_changed.connect(self.set_progress)
         self.send_worker.finished_success.connect(self.on_send_finished)
         self.send_worker.error_occurred.connect(self.on_transfer_error)
         self.send_worker.start()
-    
+
+    def start_receiving(self):
+        """Запускает фоновый поток ожидания входящего файла с сервера."""
+        if self.receive_worker is not None and self.receive_worker.isRunning():
+            return
+        try:
+            server_ip = validate_ip_address(self.server_ip_input.text())
+        except FileTransferError as exc:
+            QMessageBox.warning(self, "Ошибка", str(exc))
+            return
+
+        self.receive_page.listen_button.setEnabled(False)
+        self.receive_page.set_waiting_state()
+        self.set_progress(0)
+        self.receive_worker = ReceiveWorker(server_ip, 5001, self.save_dir)
+        self.receive_worker.progress_changed.connect(self.set_progress)
+        self.receive_worker.file_received.connect(self.on_receive_finished)
+        self.receive_worker.error_occurred.connect(self.on_transfer_error)
+        self.receive_worker.start()
+
     def on_send_finished(self, sent_bytes: int):
         """
         Обрабатывает успешное завершение передачи файла.
 
         :param sent_bytes: количество переданных байт
         :type sent_bytes: int
-        :return: ничего не возвращает
-        :rtype: None
         """
         self.set_progress(100)
         self.confirm_button.setEnabled(True)
@@ -713,26 +597,34 @@ class MainWindow(QMainWindow):
             self, "Готово", f"Файл успешно отправлен ({sent_bytes} байт)."
         )
 
+    def on_receive_finished(self, filename: str, saved_path: str):
+        """
+        Обрабатывает успешное сохранение входящего файла.
+
+        :param filename: имя принятого файла
+        :type filename: str
+        :param saved_path: путь к сохранённому файлу
+        :type saved_path: str
+        """
+        self.set_progress(100)
+        self.receive_page.listen_button.setEnabled(True)
+        self.receive_page.show_received_file(filename, saved_path)
+
     def on_transfer_error(self, error_message: str):
         """
         Отображает ошибку сетевой передачи и восстанавливает состояние UI.
 
         :param error_message: текст сообщения об ошибке
         :type error_message: str
-        :return: ничего не возвращает
-        :rtype: None
         """
         self.confirm_button.setEnabled(True)
+        self.receive_page.listen_button.setEnabled(True)
         QMessageBox.warning(self, "Ошибка передачи", error_message)
 
     @staticmethod
     def get_local_ip() -> str:
         """
         Определяет локальный IPv4-адрес машины.
-
-        Создаёт UDP-сокет и имитирует подключение к внешнему адресу
-        8.8.8.8:80 без отправки пакетов для определения активного
-        сетевого интерфейса.
 
         :return: локальный IPv4-адрес или строка "не определён"
         :rtype: str
@@ -747,17 +639,16 @@ class MainWindow(QMainWindow):
             sock.close()
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     """
     Точка входа в приложение при запуске из консоли.
 
-    Разбирает аргументы командной строки, создаёт директорию сохранения
-    и запускает графический интерфейс.
-
+    :param argv: необязательный список аргументов командной строки
+    :type argv: list[str] | None
     :return: код завершения приложения
     :rtype: int
     """
-    args = parse_cli_args()
+    args = parse_cli_args(argv)
     save_dir = normalize_path(args.save_dir)
     os.makedirs(save_dir, exist_ok=True)
     app = QApplication(sys.argv)
