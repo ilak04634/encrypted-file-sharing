@@ -4,6 +4,7 @@ import os
 
 from client.network import Client
 from crypto.aes import decode_AES, encrypt_AES
+from crypto.diffie_hellman import generate_diffie_hellman_params
 from protocol import ProtocolError
 
 
@@ -50,6 +51,7 @@ class Application:
         :raises ProtocolError: Не удалось подключить DH или согласовать ключ.
         :raises OSError: Соединение прервано.
         """
+
         if dh is None:
             try:
                 from crypto import diffie_hellman as dh
@@ -58,15 +60,45 @@ class Application:
                 raise ProtocolError(message) from error
 
         try:
-            group = dh.RFC_3526_PRIMES["2048-bit MODP Group"]
-            prime = int(group.replace(" ", ""), 16)
-            secret, public = dh.generate_public_key(prime, 2)
-            self.network.send_packet({"type": "key", "public": public})
-            peer = self.wait_for("key").get("public")
-            if type(peer) is not int or not 1 < peer < prime - 1:
-                raise ProtocolError("Некорректный открытый ключ")
-            shared = dh.generate_shared_key(prime, secret, peer)
-            return dh.derive_aes_key(shared, "CLASSIC")
+            if self.is_initiator:
+                prime, generator = dh.generate_diffie_hellman_params()
+                own_degree, public_degree = dh.generate_public_key(prime, generator)
+
+                self.network.send_packet({
+                    "type": "recipients_data",
+                    "to_side": "recipient",
+                    "prime": prime,
+                    "generator": generator,
+                    "degree": public_degree,
+                })
+
+                senders_data = self.wait_for("senders_data")
+                remote_public = senders_data.get("degree")
+                if type(remote_public) is not int or not 1 < remote_public < prime - 1:
+                    raise ProtocolError("Некорректный открытый ключ")
+
+                shared = dh.generate_shared_key(prime, own_degree, remote_public)
+                return dh.derive_aes_key(shared, "CLASSIC")
+
+            else:
+                recipients_data = self.wait_for("recipients_data")
+                prime = recipients_data.get("prime")
+                generator = recipients_data.get("generator")
+                remote_public = recipients_data.get("degree")
+                if type(remote_public) is not int or not 1 < remote_public < prime - 1:
+                    raise ProtocolError("Некорректный открытый ключ")
+
+                own_degree, public_degree = dh.generate_public_key(prime, generator)
+
+                self.network.send_packet({
+                    "type": "senders_data",
+                    "to_side": "sender",
+                    "degree": public_degree,
+                })
+
+                shared = dh.generate_shared_key(prime, own_degree, remote_public)
+                return dh.derive_aes_key(shared, "CLASSIC")
+
         except dh.DHKeyExchangeError as error:
             message = f"Не удалось согласовать ключ: {error}"
             raise ProtocolError(message) from error
@@ -238,6 +270,8 @@ def main():
         app = Application(network)
         network.connect()
         if action == "3":
+            role = input("Роль (1 — инициатор, 2 — ответчик): ")
+            app.is_initiator = (role == "1")
             key = app.exchange_key()
             print(f"Общий ключ вычислен: {key.hex()}")
         elif action == "1":
