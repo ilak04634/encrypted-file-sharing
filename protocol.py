@@ -14,7 +14,7 @@ class ProtocolError(ValueError):
 def check_header(header):
     """Проверить обязательные поля заголовка.
 
-    :param header: Словарь с типом сообщения и длиной его данных в байтах.
+    :param header: Словарь с типом сообщения и размером данных в байтах.
     :returns: None.
     :raises ProtocolError: Тип сообщения или длина данных некорректны.
     """
@@ -33,7 +33,7 @@ def pack_message(header, data=b""):
     :param header: Словарь с полем type и сведениями о сообщении.
     :param data: Байты для передачи. Можно отправить только заголовок.
     :returns: Готовое сообщение в виде bytes.
-    :raises ProtocolError: Заголовок или данные не подходят для отправки.
+    :raises ProtocolError: Некорректный заголовок или данные.
     """
     if not isinstance(header, dict) or not isinstance(data, bytes):
         raise ProtocolError("Нужны словарь заголовка и данные в байтах")
@@ -51,7 +51,7 @@ def pack_message(header, data=b""):
 
 
 def read_exact(sock, size):
-    """Прочитать заданное число байтов, при необходимости за несколько recv.
+    """Прочитать заданное число байтов за один или несколько вызовов.
 
     :param sock: Подключённый сокет.
     :param size: Сколько байтов нужно прочитать.

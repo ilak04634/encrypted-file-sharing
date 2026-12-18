@@ -13,7 +13,7 @@ class Server:
     :ivar ip: Адрес интерфейса сервера.
     :ivar port: TCP-порт.
     :ivar listen_queue: Сколько подключений могут ждать приёма.
-    :ivar client_sockets: Для каждого сокета хранит IP-адрес и порт клиента.
+    :ivar client_sockets: Адрес и порт клиента для каждого сокета.
     :ivar sock: Слушающий сокет.
     :ivar is_work: Пока здесь True, сервер ждёт подключения и данные.
     :ivar pending: Первые байты клиента, который пока ждёт собеседника.
@@ -136,8 +136,13 @@ class Server:
             self.sock.close()
 
 
-if __name__ == "__main__":
-    app = Server("0.0.0.0", 5001)
+def main(ip="127.0.0.1"):
+    """Запустить ретранслятор и закрыть сокеты при остановке.
+
+    :param ip: Параметр для будущей настройки адреса прослушивания.
+    :returns: None.
+    """
+    app = Server(ip, 5001)
     try:
         app.listner()
     except KeyboardInterrupt:
@@ -145,3 +150,7 @@ if __name__ == "__main__":
     except OSError as error:
         print("ошибка сервера:", error)
     app.close()
+
+
+if __name__ == "__main__":
+    main()

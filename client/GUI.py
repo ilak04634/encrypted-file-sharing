@@ -440,7 +440,8 @@ class MainWindow(QMainWindow):
         self.resize(600, 450)
 
         self.encryption_combo = QComboBox()
-        self.encryption_combo.addItems(["Классический алгоритм (CLASSIC)", "Алгоритм эллиптических кривых (ECDH)"])
+        self.encryption_combo.addItem("Классический алгоритм (CLASSIC)", "CLASSIC")
+        self.encryption_combo.addItem("Алгоритм эллиптических кривых (ECDH)", "ECDH")
         self.encryption_combo.setToolTip("Выберите создания ключей")
 
         self.ip_label = QLabel(f"Ваш IP: {self.get_local_ip()}")
