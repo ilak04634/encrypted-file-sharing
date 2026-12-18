@@ -3,8 +3,8 @@
 import os
 
 from client.network import Client
+from crypto import diffie_hellman as dh
 from crypto.aes import decode_AES, encrypt_AES
-from crypto.diffie_hellman import generate_diffie_hellman_params
 from protocol import ProtocolError
 
 
@@ -16,17 +16,30 @@ class TransferDeclined(Exception):
 
 
 class Application:
-    """Отправляет и принимает файлы. Умеет обмениваться открытыми ключами.
+    """Управляет отправкой и приёмом файлов.
 
-    :ivar network: Клиент, через который приложение общается с собеседником.
+    :ivar network: Клиент для обмена сообщениями с собеседником.
+    :ivar algorithm: Название алгоритма обмена ключами.
+    :ivar is_initiator: True у инициатора обмена, False у ответчика.
     """
 
-    def __init__(self, network):
+    def __init__(self, network, algorithm: str = "CLASSIC",
+                 is_initiator: bool = False):
         """Привязать приложение к сетевому клиенту.
 
-        :param network: Клиент с методами send_packet и receive_packet.
+        :param network: Сетевой клиент с методами ``send_packet`` и
+            ``receive_packet``.
+        :type network: client.network.Client
+        :param algorithm: Алгоритм обмена ключами. Сейчас поддерживается
+            ``"CLASSIC"``.
+        :type algorithm: str
+        :param is_initiator: Роль стороны в обмене ключами: ``True`` —
+            инициатор, ``False`` — ответчик.
+        :type is_initiator: bool
         """
         self.network = network
+        self.algorithm = algorithm
+        self.is_initiator = is_initiator
 
     def wait_for(self, message_type):
         """Прочитать служебное сообщение ожидаемого типа.
@@ -43,61 +56,162 @@ class Application:
             raise ProtocolError(f"Ожидалось сообщение {message_type}")
         return header
 
-    def exchange_key(self, dh=None):
-        """Обменяться открытыми ключами. Оба клиента вызывают этот метод.
+    def exchange_key(self, algorithm: str | None = None):
+        """Обменяться открытыми ключами и получить общий AES-ключ.
 
-        :param dh: Модуль DH. По умолчанию берётся модуль команды.
+        Обе стороны вызывают метод одновременно. Инициатор
+        (:attr:`is_initiator` = ``True``) первым отправляет параметры
+        Диффи-Хеллмана (простое число, генератор и свой открытый ключ) в
+        сообщении ``recipients_data``. Ответчик ждёт ``recipients_data``,
+        вычисляет свой открытый ключ и отправляет его обратно в
+        ``senders_data``. Затем каждая сторона вычисляет общий секрет и
+        выводит из него 32-байтовый AES-ключ с помощью
+        :func:`crypto.diffie_hellman.derive_aes_key`.
+
+        :param algorithm: Алгоритм обмена ключами. Сейчас поддерживается
+            ``"CLASSIC"``. Если ``None``, используется значение
+            :attr:`algorithm`, заданное при создании экземпляра.
+        :type algorithm: str | None
         :returns: Общий ключ для AES в виде 32 байтов.
-        :raises ProtocolError: Не удалось подключить DH или согласовать ключ.
-        :raises OSError: Соединение прервано.
+        :rtype: bytes
+        :raises ProtocolError: Алгоритм не поддерживается, получены
+            некорректные параметры или открытый ключ собеседника, либо не
+            удалось согласовать общий секрет
+            (:exc:`crypto.diffie_hellman.DHKeyExchangeError`).
+        :raises OSError: Соединение прервано во время обмена.
         """
 
-        if dh is None:
-            try:
-                from crypto import diffie_hellman as dh
-            except ImportError as error:
-                message = f"Не удалось загрузить модуль DH: {error}"
-                raise ProtocolError(message) from error
+        alg = algorithm or self.algorithm
+        
+        print("self.algorithm =", self.algorithm)
+        print(f"Выбранный тип генерации ключей - {alg}")
 
         try:
-            if self.is_initiator:
-                prime, generator = dh.generate_diffie_hellman_params()
-                own_degree, public_degree = dh.generate_public_key(prime, generator)
+            if alg == 'CLASSIC':
+                if self.is_initiator:
+                    prime, generator = dh.generate_diffie_hellman_params()
+                    own_degree, public_degree = dh.generate_public_key(
+                        prime, generator
+                    )
 
-                self.network.send_packet({
-                    "type": "recipients_data",
-                    "to_side": "recipient",
-                    "prime": prime,
-                    "generator": generator,
-                    "degree": public_degree,
-                })
+                    self.network.send_packet({
+                        "type": "recipients_data",
+                        "to_side": "recipient",
+                        "prime": prime,
+                        "generator": generator,
+                        "degree": public_degree,
+                    })
 
-                senders_data = self.wait_for("senders_data")
-                remote_public = senders_data.get("degree")
-                if type(remote_public) is not int or not 1 < remote_public < prime - 1:
-                    raise ProtocolError("Некорректный открытый ключ")
+                    senders_data = self.wait_for("senders_data")
+                    remote_public = senders_data.get("degree")
+                    if (
+                        type(remote_public) is not int
+                        or not 1 < remote_public < prime - 1
+                    ):
+                        raise ProtocolError("Некорректный открытый ключ")
 
-                shared = dh.generate_shared_key(prime, own_degree, remote_public)
-                return dh.derive_aes_key(shared, "CLASSIC")
+                    shared = dh.generate_shared_key(
+                        prime, own_degree, remote_public
+                    )
+                    return dh.derive_aes_key(shared, alg)
+
+                else:
+                    recipients_data = self.wait_for("recipients_data")
+                    prime = recipients_data.get("prime")
+                    generator = recipients_data.get("generator")
+                    remote_public = recipients_data.get("degree")
+                    if type(prime) is not int or prime <= 3:
+                        raise ProtocolError("Некорректный параметр prime")
+                    if (
+                        type(generator) is not int
+                        or not 1 < generator < prime
+                    ):
+                        raise ProtocolError("Некорректный генератор")
+                    if (
+                        type(remote_public) is not int
+                        or not 1 < remote_public < prime - 1
+                    ):
+                        raise ProtocolError("Некорректный открытый ключ")
+
+                    own_degree, public_degree = dh.generate_public_key(
+                        prime, generator
+                    )
+
+                    self.network.send_packet({
+                        "type": "senders_data",
+                        "to_side": "sender",
+                        "degree": public_degree,
+                    })
+
+                    shared = dh.generate_shared_key(
+                        prime, own_degree, remote_public
+                    )
+                    return dh.derive_aes_key(shared, alg)
+
+            if alg == 'ECDH':
+                if self.is_initiator:
+                    prime, a, b, g_x, g_y, n_order = (
+                        dh.generate_curve_parameters(standard_flag=True)
+                    )
+                    own_private, public_key = dh.generate_keypair(
+                        g_x, g_y, n_order, a, prime
+                    )
+
+                    self.network.send_packet({
+                        "type": "recipients_data",
+                        "to_side": "recipient",
+                        "prime": prime,
+                        "a": a,
+                        "b": b,
+                        "g_x": g_x,
+                        "g_y": g_y,
+                        "n_order": n_order,
+                        "degree": list(public_key),
+                    })
+
+                    senders_data = self.wait_for("senders_data")
+                    remote_public = senders_data.get("degree")
+
+                    if (not isinstance(remote_public, (list, tuple)) or len(remote_public) != 2
+                            or not all(type(coord) is int for coord in remote_public)):
+                        raise ProtocolError("Некорректный открытый ключ")
+
+                    shared = dh.generate_shared_secret(own_private, (remote_public[0], remote_public[1]),
+                                                       a, b, prime)
+                    return dh.derive_aes_key(shared, alg)
+
+                else:
+                    recipients_data = self.wait_for("recipients_data")
+                    prime = recipients_data.get("prime")
+                    a = recipients_data.get("a")
+                    b = recipients_data.get("b")
+                    g_x = recipients_data.get("g_x")
+                    g_y = recipients_data.get("g_y")
+                    n_order = recipients_data.get("n_order")
+                    remote_public = recipients_data.get("degree")
+
+                    if (not all(type(param) is int for param in (prime, a, b, g_x, g_y, n_order))
+                        or not isinstance(remote_public, (list, tuple))
+                        or len(remote_public) != 2
+                        or not all(type(coord) is int for coord in remote_public)):
+                        raise ProtocolError(
+                            "Некорректные параметры ECDH или открытый ключ"
+                        )
+
+                    own_private, public_key = dh.generate_keypair(g_x, g_y, n_order, a, prime)
+
+                    self.network.send_packet({
+                        "type": "senders_data",
+                        "to_side": "sender",
+                        "degree": list(public_key),
+                    })
+
+                    shared = dh.generate_shared_secret(own_private,(remote_public[0], remote_public[1]),
+                                                       a, b, prime)
+                    return dh.derive_aes_key(shared, alg)
 
             else:
-                recipients_data = self.wait_for("recipients_data")
-                prime = recipients_data.get("prime")
-                generator = recipients_data.get("generator")
-                remote_public = recipients_data.get("degree")
-                if type(remote_public) is not int or not 1 < remote_public < prime - 1:
-                    raise ProtocolError("Некорректный открытый ключ")
-
-                own_degree, public_degree = dh.generate_public_key(prime, generator)
-
-                self.network.send_packet({
-                    "type": "senders_data",
-                    "to_side": "sender",
-                    "degree": public_degree,
-                })
-
-                shared = dh.generate_shared_key(prime, own_degree, remote_public)
-                return dh.derive_aes_key(shared, "CLASSIC")
+                raise ProtocolError(f"Неизвестный алгоритм обмена ключами: {alg}")
 
         except dh.DHKeyExchangeError as error:
             message = f"Не удалось согласовать ключ: {error}"
@@ -107,7 +221,8 @@ class Application:
         """Предложить файл, передать его частями и дождаться записи.
 
         :param path: Выбранный отправителем путь к исходному файлу.
-        :param progress: Функция progress(отправлено байт, размер) или None.
+        :param progress: Обработчик прогресса или None. Получает число
+            отправленных байтов и общий размер файла.
         :returns: Количество байтов в сохранённом файле.
         :raises TransferDeclined: Пользователь отменил получение.
         :raises OSError: Ошибка файла или соединения.
@@ -122,6 +237,7 @@ class Application:
                     "size": size,
                 })
                 self.wait_for("accept")
+                self.is_initiator = True
                 # Текущий AES принимает 32 однобайтовых символа ключа.
                 key = self.exchange_key().decode("latin-1")
                 sent = 0
@@ -147,13 +263,14 @@ class Application:
     def receive_file(self, choose_path, progress=None):
         """Предложить выбор места и сохранить файл под выбранным именем.
 
-        :param choose_path: Функция (имя, размер), возвращающая новый путь.
-            При занятом пути запрашивается другой. Пустой путь означает отказ.
-        :param progress: Функция progress(записано байт, размер) или None.
+        :param choose_path: Выбирает путь по имени и размеру файла.
+            Если путь занят, запрашивается другой. Пустой путь — отказ.
+        :param progress: Обработчик прогресса или None. Получает число
+            записанных байтов и общий размер файла.
         :returns: Путь, который вернула функция выбора места сохранения.
         :raises TransferDeclined: Пользователь отменил выбор пути.
         :raises OSError: Ошибка записи или соединения.
-        :raises ProtocolError: Неверные метаданные, тип или объём данных.
+        :raises ProtocolError: Ошибка заголовка или данных передачи.
         """
         try:
             offer = self.wait_for("offer")
@@ -177,6 +294,7 @@ class Application:
             try:
                 with target:
                     self.network.send_packet({"type": "accept"})
+                    self.is_initiator = False
                     key = self.exchange_key().decode("latin-1")
                     self.write_chunks(target, size, key, progress)
             except (Exception, KeyboardInterrupt):
@@ -194,7 +312,8 @@ class Application:
         :param target: Открытый двоичный файл для записи.
         :param size: Объявленный отправителем размер в байтах.
         :param key: Общий ключ в строковом формате текущего модуля AES.
-        :param progress: Функция progress(записано байт, размер) или None.
+        :param progress: Обработчик прогресса или None. Получает число
+            записанных байтов и общий размер файла.
         :returns: None.
         :raises ProtocolError: Части файла расходятся с предложением.
         :raises OSError: Ошибка записи или соединения.
@@ -213,7 +332,9 @@ class Application:
                     "Не удалось расшифровать часть файла"
                 ) from error
             if not data:
-                raise ProtocolError("После расшифровки получена пустая часть файла")
+                raise ProtocolError(
+                    "После расшифровки получена пустая часть файла"
+                )
             if received + len(data) > size:
                 raise ProtocolError("Файл больше заявленного размера")
             if received == 0:
@@ -226,7 +347,7 @@ class Application:
 
 
 def read_console_path(prompt):
-    """Прочитать путь, в том числе скопированный из Проводника в кавычках.
+    """Прочитать путь, при необходимости убрав внешние кавычки.
 
     :param prompt: Сообщение с просьбой ввести путь.
     :returns: Путь без внешних кавычек или пустая строка.
@@ -243,7 +364,7 @@ def choose_save_path(name, size):
     :param name: Исходное имя файла с расширением.
     :param size: Исходный размер в байтах.
     :returns: Путь к новому файлу или пустая строка для отказа.
-    :raises ProtocolError: Входящее имя нельзя использовать как имя файла.
+    :raises ProtocolError: Некорректное имя входящего файла.
     """
     print(f"Предлагают файл {name!r}, {size} байт.")
     path = read_console_path(

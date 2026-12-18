@@ -32,7 +32,7 @@
       
       <div class="navlinks">
         <span class="navbar-brand">
-          crypto/client/protocol/server <a href="index.html">API Documentation</a>
+          server/crypto/protocol/client <a href="index.html">API Documentation</a>
         </span>
 
         <a href="moduleIndex.html">
@@ -168,6 +168,16 @@
             </div>
         
 
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#read_console_path" class="internal-link" title="client.application.read_console_path">read<wbr></wbr>_console<wbr></wbr>_path</a></code>
+            </div>
+        
+
     </li>
 </ul> 
 
@@ -257,6 +267,16 @@
             </div>
         
 
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="client.test_gui.html" class="internal-link" title="client.test_gui">test<wbr></wbr>_gui</a></code>
+            </div>
+        
+
     </li>
 </ul> 
 
@@ -320,7 +340,7 @@
     
     <td>Class</td>
     <td><code><a href="client.application.Application.html" class="internal-link" title="client.application.Application"><wbr></wbr>Application</a></code></td>
-    <td>Отправляет и принимает файлы. Умеет обмениваться открытыми ключами.</td>
+    <td>Управляет отправкой и приёмом файлов.</td>
   </tr><tr class="exception">
     
     <td>Exception</td>
@@ -330,12 +350,17 @@
     
     <td>Function</td>
     <td><code><a href="#choose_save_path" class="internal-link" title="client.application.choose_save_path">choose<wbr></wbr>_save<wbr></wbr>_path</a></code></td>
-    <td>Запросить у получателя место для записи файла.</td>
+    <td>Принять путь к новому файлу или к существующей папке.</td>
   </tr><tr class="function">
     
     <td>Function</td>
     <td><code><a href="#main" class="internal-link" title="client.application.main">main</a></code></td>
     <td>Запустить консольную проверку передачи или обмена ключами.</td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
+    <td><code><a href="#read_console_path" class="internal-link" title="client.application.read_console_path">read<wbr></wbr>_console<wbr></wbr>_path</a></code></td>
+    <td>Прочитать путь, при необходимости убрав внешние кавычки.</td>
   </tr><tr class="constant">
     
     <td>Constant</td>
@@ -371,7 +396,7 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Запросить у получателя место для записи файла.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">name</span></td><td class="fieldArgDesc">Исходное имя файла с расширением.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">size</span></td><td class="fieldArgDesc">Исходный размер в байтах.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Введённый путь или пустая строка для отказа.</td></tr></table></div>
+    <div><p>Принять путь к новому файлу или к существующей папке.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">name</span></td><td class="fieldArgDesc">Исходное имя файла с расширением.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">size</span></td><td class="fieldArgDesc">Исходный размер в байтах.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Путь к новому файлу или пустая строка для отказа.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Некорректное имя входящего файла.</td></tr></table></div>
   </div>
 </div><div class="basefunction">
   
@@ -396,6 +421,30 @@
   <div class="docstring functionBody">
     
     <div><p>Запустить консольную проверку передачи или обмена ключами.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="client.application.read_console_path">
+    
+  </a>
+  <a name="read_console_path">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">read_console_path</span><span class="function-signature">(<span class="rst-sig-param">prompt</span>):</span>
+    
+    <a class="headerLink" href="#read_console_path" title="client.application.read_console_path">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Прочитать путь, при необходимости убрав внешние кавычки.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">prompt</span></td><td class="fieldArgDesc">Сообщение с просьбой ввести путь.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Путь без внешних кавычек или пустая строка.</td></tr></table></div>
   </div>
 </div><div class="baseconstant">
   
@@ -431,9 +480,9 @@
 
   
   <div class="container-fluid">
-    <a href="index.html">API Documentation</a> for crypto/client/protocol/server,
+    <a href="index.html">API Documentation</a> for server/crypto/protocol/client,
   generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
-    25.10.1 at 2026-12-06 17:20:18.
+    25.10.1 at 2026-12-18 20:15:04.
   </div>
 
   <!-- Search related scripts needs to be loaded at the end of HTML 

@@ -32,7 +32,7 @@
       
       <div class="navlinks">
         <span class="navbar-brand">
-          crypto/client/protocol/server <a href="index.html">API Documentation</a>
+          server/crypto/protocol/client <a href="index.html">API Documentation</a>
         </span>
 
         <a href="moduleIndex.html">
@@ -141,6 +141,26 @@
         
 
         
+            <div class="itemName"><code><a href="#test_exchange_key_missing_parameter" class="internal-link" title="client.application_test.test_exchange_key_missing_parameter">test<wbr></wbr>_exchange<wbr></wbr>_key<wbr></wbr>_missing<wbr></wbr>_parameter</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#test_exchange_key_unsupported_algorithm" class="internal-link" title="client.application_test.test_exchange_key_unsupported_algorithm">test<wbr></wbr>_exchange<wbr></wbr>_key<wbr></wbr>_unsupported<wbr></wbr>_algorithm</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#test_receive_file" class="internal-link" title="client.application_test.test_receive_file">test<wbr></wbr>_receive<wbr></wbr>_file</a></code>
             </div>
         
@@ -231,6 +251,16 @@
             </div>
         
 
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="client.test_gui.html" class="internal-link" title="client.test_gui">test<wbr></wbr>_gui</a></code>
+            </div>
+        
+
     </li>
 </ul> 
 
@@ -298,6 +328,16 @@
   </tr><tr class="function">
     
     <td>Function</td>
+    <td><code><a href="#test_exchange_key_missing_parameter" class="internal-link" title="client.application_test.test_exchange_key_missing_parameter">test<wbr></wbr>_exchange<wbr></wbr>_key<wbr></wbr>_missing<wbr></wbr>_parameter</a></code></td>
+    <td><span class="rst-undocumented">Undocumented</span></td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
+    <td><code><a href="#test_exchange_key_unsupported_algorithm" class="internal-link" title="client.application_test.test_exchange_key_unsupported_algorithm">test<wbr></wbr>_exchange<wbr></wbr>_key<wbr></wbr>_unsupported<wbr></wbr>_algorithm</a></code></td>
+    <td><span class="rst-undocumented">Undocumented</span></td>
+  </tr><tr class="function">
+    
+    <td>Function</td>
     <td><code><a href="#test_receive_file" class="internal-link" title="client.application_test.test_receive_file">test<wbr></wbr>_receive<wbr></wbr>_file</a></code></td>
     <td><span class="rst-undocumented">Undocumented</span></td>
   </tr><tr class="function">
@@ -340,6 +380,54 @@
 </div><div class="basefunction">
   
   
+  <a name="client.application_test.test_exchange_key_missing_parameter">
+    
+  </a>
+  <a name="test_exchange_key_missing_parameter">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <div><span class="decorator">@pytest.mark.parametrize(<wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">field</span><span class="rst-variable-quote">'</span>, <wbr></wbr>[<wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">prime</span><span class="rst-variable-quote">'</span>, <wbr></wbr><span class="rst-variable-quote">'</span><span class="rst-variable-string">generator</span><span class="rst-variable-quote">'</span>])<br /></span></div>
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">test_exchange_key_missing_parameter</span><span class="function-signature">(<span class="rst-sig-param">file_connection, </span><span class="rst-sig-param">field</span>):</span>
+    
+    <a class="headerLink" href="#test_exchange_key_missing_parameter" title="client.application_test.test_exchange_key_missing_parameter">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+  </div>
+</div><div class="basefunction">
+  
+  
+  <a name="client.application_test.test_exchange_key_unsupported_algorithm">
+    
+  </a>
+  <a name="test_exchange_key_unsupported_algorithm">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">test_exchange_key_unsupported_algorithm</span><span class="function-signature">(<span class="rst-sig-param">file_connection</span>):</span>
+    
+    <a class="headerLink" href="#test_exchange_key_unsupported_algorithm" title="client.application_test.test_exchange_key_unsupported_algorithm">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+  </div>
+</div><div class="basefunction">
+  
+  
   <a name="client.application_test.test_receive_file">
     
   </a>
@@ -349,7 +437,7 @@
   <div class="functionHeader">
     
     
-    <span class="py-keyword">def</span>&#160;<span class="py-defname">test_receive_file</span><span class="function-signature">(<span class="rst-sig-param">file_connection, </span><span class="rst-sig-param">tmp_path</span>):</span>
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">test_receive_file</span><span class="function-signature">(<span class="rst-sig-param">file_connection, </span><span class="rst-sig-param">tmp_path, </span><span class="rst-sig-param">monkeypatch</span>):</span>
     
     <a class="headerLink" href="#test_receive_file" title="client.application_test.test_receive_file">
       
@@ -395,9 +483,9 @@
 
   
   <div class="container-fluid">
-    <a href="index.html">API Documentation</a> for crypto/client/protocol/server,
+    <a href="index.html">API Documentation</a> for server/crypto/protocol/client,
   generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
-    25.10.1 at 2026-12-06 17:20:18.
+    25.10.1 at 2026-12-18 20:15:04.
   </div>
 
   <!-- Search related scripts needs to be loaded at the end of HTML 
