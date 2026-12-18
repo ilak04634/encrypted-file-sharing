@@ -16,6 +16,7 @@ def check_header(header):
 
     :param header: Словарь с типом сообщения и размером данных в байтах.
     :returns: None.
+    :rtype: None
     :raises ProtocolError: Тип сообщения или длина данных некорректны.
     """
     if not isinstance(header, dict):
@@ -33,6 +34,7 @@ def pack_message(header, data=b""):
     :param header: Словарь с полем type и сведениями о сообщении.
     :param data: Байты для передачи. Можно отправить только заголовок.
     :returns: Готовое сообщение в виде bytes.
+    :rtype: bytes
     :raises ProtocolError: Некорректный заголовок или данные.
     """
     if not isinstance(header, dict) or not isinstance(data, bytes):
@@ -56,6 +58,7 @@ def read_exact(sock, size):
     :param sock: Подключённый сокет.
     :param size: Сколько байтов нужно прочитать.
     :returns: Прочитанные байты. При размере 0 вернутся пустые байты.
+    :rtype: bytes
     :raises ValueError: Задан отрицательный размер.
     :raises ConnectionError: Соединение закрыто до окончания чтения.
     :raises OSError: Ошибка чтения из сокета.
@@ -76,6 +79,7 @@ def receive_message(sock):
 
     :param sock: Сокет, из которого читаем байты.
     :returns: Пара (словарь заголовка, байты данных).
+    :rtype: tuple[dict, bytes]
     :raises ProtocolError: Получен некорректный заголовок.
     :raises ConnectionError: Соединение закрыто до получения сообщения.
     :raises OSError: Ошибка чтения из сокета.

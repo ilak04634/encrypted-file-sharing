@@ -25,6 +25,8 @@ class Server:
         :param ip: Адрес для bind().
         :param port: Порт для bind().
         :param listen_queue: Размер очереди ожидающих подключений.
+        :returns: None. Настройки и пустой буфер сохраняются в объекте.
+        :rtype: None
         """
         self.ip = ip
         self.port = port
@@ -40,6 +42,7 @@ class Server:
         :param msg: Полученные от собеседника байты.
         :param client: Сокет получателя.
         :returns: None.
+        :rtype: None
         :raises OSError: Отправка не удалась.
         """
         client.sendall(msg)
@@ -48,6 +51,7 @@ class Server:
         """Принять клиента, если в паре есть место.
 
         :returns: None.
+        :rtype: None
         :raises OSError: Ошибка приёма соединения.
         """
         client_socket, client_addr = self.sock.accept()
@@ -68,6 +72,7 @@ class Server:
         """Слушать порт и пересылать данные, пока работает сервер.
 
         :returns: None.
+        :rtype: None
         :raises OSError: Ошибка запуска или ожидания сокетов.
         """
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -92,6 +97,7 @@ class Server:
 
         :param current_socket: Сокет, готовый к чтению.
         :returns: None.
+        :rtype: None
         """
         try:
             data = current_socket.recv(BUFFER_SIZE - len(self.pending))
@@ -111,6 +117,8 @@ class Server:
 
         :param client_socket: Сокет подключённого клиента.
         :returns: None.
+        :rtype: None
+        :raises KeyError: Переданный сокет отсутствует в client_sockets.
         """
         client_addr = self.client_sockets.pop(client_socket)
         client_socket.close()
@@ -120,6 +128,7 @@ class Server:
         """Завершить сеанс, чтобы следующий клиент получил новую пару.
 
         :returns: None.
+        :rtype: None
         """
         for client_socket in list(self.client_sockets):
             self.disconnect_client(client_socket)
@@ -129,6 +138,7 @@ class Server:
         """Закрыть клиентские и слушающий сокеты.
 
         :returns: None.
+        :rtype: None
         """
         self.is_work = False
         self.close_pair()
@@ -141,6 +151,7 @@ def main(ip="127.0.0.1"):
 
     :param ip: Адрес интерфейса, на котором сервер слушает подключения.
     :returns: None.
+    :rtype: None
     """
     app = Server(ip, 5001)
     try:

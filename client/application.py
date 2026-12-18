@@ -19,8 +19,9 @@ class Application:
     """Управляет отправкой и приёмом файлов.
 
     :ivar network: Клиент для обмена сообщениями с собеседником.
-    :ivar algorithm: Название алгоритма обмена ключами.
-    :ivar is_initiator: True у инициатора обмена, False у ответчика.
+    :ivar algorithm: Режим обмена ключами, CLASSIC или ECDH.
+    :ivar is_initiator: True у стороны, которая первой отправляет параметры.
+        Методы отправки и получения файла сами устанавливают свою роль.
     """
 
     def __init__(self, network, algorithm: str = "CLASSIC",
@@ -30,12 +31,13 @@ class Application:
         :param network: Сетевой клиент с методами ``send_packet`` и
             ``receive_packet``.
         :type network: client.network.Client
-        :param algorithm: Алгоритм обмена ключами. Сейчас поддерживается
-            ``"CLASSIC"``.
+        :param algorithm: Режим обмена ключами, ``"CLASSIC"`` или ``"ECDH"``.
         :type algorithm: str
         :param is_initiator: Роль стороны в обмене ключами: ``True`` —
             инициатор, ``False`` — ответчик.
         :type is_initiator: bool
+        :returns: None. Поля приложения сохраняются в созданном объекте.
+        :rtype: None
         """
         self.network = network
         self.algorithm = algorithm
@@ -46,8 +48,10 @@ class Application:
 
         :param message_type: Какой ответ требуется на этом шаге.
         :returns: Словарь полей полученного заголовка.
+        :rtype: dict
         :raises TransferDeclined: Получатель отказался от файла.
         :raises ProtocolError: Получено неожиданное сообщение.
+        :raises OSError: Ошибка соединения или чтения сообщения.
         """
         header, data = self.network.receive_packet()
         if header["type"] == "decline" and message_type == "accept":
@@ -61,16 +65,17 @@ class Application:
 
         Обе стороны вызывают метод одновременно. Инициатор
         (:attr:`is_initiator` = ``True``) первым отправляет параметры
-        Диффи-Хеллмана (простое число, генератор и свой открытый ключ) в
-        сообщении ``recipients_data``. Ответчик ждёт ``recipients_data``,
+        обмена и свой открытый ключ в сообщении ``recipients_data``.
+        Для CLASSIC передаются prime и generator, а для ECDH — параметры
+        кривой и базовой точки. Ответчик ждёт ``recipients_data``,
         вычисляет свой открытый ключ и отправляет его обратно в
         ``senders_data``. Затем каждая сторона вычисляет общий секрет и
         выводит из него 32-байтовый AES-ключ с помощью
         :func:`crypto.diffie_hellman.derive_aes_key`.
 
-        :param algorithm: Алгоритм обмена ключами. Сейчас поддерживается
-            ``"CLASSIC"``. Если ``None``, используется значение
-            :attr:`algorithm`, заданное при создании экземпляра.
+        :param algorithm: Режим ``"CLASSIC"`` или ``"ECDH"``.
+            При None или пустой строке используется :attr:`algorithm`,
+            заданный при создании объекта.
         :type algorithm: str | None
         :returns: Общий ключ для AES в виде 32 байтов.
         :rtype: bytes
@@ -82,7 +87,7 @@ class Application:
         """
 
         alg = algorithm or self.algorithm
-        
+
         print("self.algorithm =", self.algorithm)
         print(f"Выбранный тип генерации ключей - {alg}")
 
@@ -172,12 +177,19 @@ class Application:
                     senders_data = self.wait_for("senders_data")
                     remote_public = senders_data.get("degree")
 
-                    if (not isinstance(remote_public, (list, tuple)) or len(remote_public) != 2
-                            or not all(type(coord) is int for coord in remote_public)):
+                    if (
+                        not isinstance(remote_public, (list, tuple))
+                        or len(remote_public) != 2
+                        or not all(
+                            type(coord) is int for coord in remote_public
+                        )
+                    ):
                         raise ProtocolError("Некорректный открытый ключ")
 
-                    shared = dh.generate_shared_secret(own_private, (remote_public[0], remote_public[1]),
-                                                       a, b, prime)
+                    shared = dh.generate_shared_secret(
+                        own_private, (remote_public[0], remote_public[1]),
+                        a, b, prime
+                    )
                     return dh.derive_aes_key(shared, alg)
 
                 else:
@@ -190,15 +202,24 @@ class Application:
                     n_order = recipients_data.get("n_order")
                     remote_public = recipients_data.get("degree")
 
-                    if (not all(type(param) is int for param in (prime, a, b, g_x, g_y, n_order))
+                    if (
+                        not all(
+                            type(param) is int
+                            for param in (prime, a, b, g_x, g_y, n_order)
+                        )
                         or not isinstance(remote_public, (list, tuple))
                         or len(remote_public) != 2
-                        or not all(type(coord) is int for coord in remote_public)):
+                        or not all(
+                            type(coord) is int for coord in remote_public
+                        )
+                    ):
                         raise ProtocolError(
                             "Некорректные параметры ECDH или открытый ключ"
                         )
 
-                    own_private, public_key = dh.generate_keypair(g_x, g_y, n_order, a, prime)
+                    own_private, public_key = dh.generate_keypair(
+                        g_x, g_y, n_order, a, prime
+                    )
 
                     self.network.send_packet({
                         "type": "senders_data",
@@ -206,12 +227,16 @@ class Application:
                         "degree": list(public_key),
                     })
 
-                    shared = dh.generate_shared_secret(own_private,(remote_public[0], remote_public[1]),
-                                                       a, b, prime)
+                    shared = dh.generate_shared_secret(
+                        own_private, (remote_public[0], remote_public[1]),
+                        a, b, prime
+                    )
                     return dh.derive_aes_key(shared, alg)
 
             else:
-                raise ProtocolError(f"Неизвестный алгоритм обмена ключами: {alg}")
+                raise ProtocolError(
+                    f"Неизвестный алгоритм обмена ключами: {alg}"
+                )
 
         except dh.DHKeyExchangeError as error:
             message = f"Не удалось согласовать ключ: {error}"
@@ -224,6 +249,7 @@ class Application:
         :param progress: Обработчик прогресса или None. Получает число
             отправленных байтов и общий размер файла.
         :returns: Количество байтов в сохранённом файле.
+        :rtype: int
         :raises TransferDeclined: Пользователь отменил получение.
         :raises OSError: Ошибка файла или соединения.
         :raises ProtocolError: Ошибка в ответе собеседника.
@@ -264,10 +290,12 @@ class Application:
         """Предложить выбор места и сохранить файл под выбранным именем.
 
         :param choose_path: Выбирает путь по имени и размеру файла.
-            Если путь занят, запрашивается другой. Пустой путь — отказ.
+            Возвращает строку или объект пути. Если путь занят, запрашивается
+            другой. None или пустая строка означают отказ.
         :param progress: Обработчик прогресса или None. Получает число
             записанных байтов и общий размер файла.
         :returns: Путь, который вернула функция выбора места сохранения.
+        :rtype: str | os.PathLike
         :raises TransferDeclined: Пользователь отменил выбор пути.
         :raises OSError: Ошибка записи или соединения.
         :raises ProtocolError: Ошибка заголовка или данных передачи.
@@ -315,6 +343,7 @@ class Application:
         :param progress: Обработчик прогресса или None. Получает число
             записанных байтов и общий размер файла.
         :returns: None.
+        :rtype: None
         :raises ProtocolError: Части файла расходятся с предложением.
         :raises OSError: Ошибка записи или соединения.
         """
@@ -351,6 +380,8 @@ def read_console_path(prompt):
 
     :param prompt: Сообщение с просьбой ввести путь.
     :returns: Путь без внешних кавычек или пустая строка.
+    :rtype: str
+    :raises EOFError: Ввод из консоли завершён.
     """
     path = input(prompt).strip()
     if len(path) >= 2 and path[0] in ('"', "'") and path[-1] == path[0]:
@@ -364,6 +395,7 @@ def choose_save_path(name, size):
     :param name: Исходное имя файла с расширением.
     :param size: Исходный размер в байтах.
     :returns: Путь к новому файлу или пустая строка для отказа.
+    :rtype: str
     :raises ProtocolError: Некорректное имя входящего файла.
     """
     print(f"Предлагают файл {name!r}, {size} байт.")
@@ -381,6 +413,11 @@ def main():
     """Запустить консольную проверку передачи или обмена ключами.
 
     :returns: None.
+    :rtype: None
+    :raises ValueError: Выбран неизвестный пункт меню.
+    :raises OSError: Ошибка файла или подключения.
+    :raises ProtocolError: Ошибка протокола или обмена ключами.
+    :raises TransferDeclined: Получатель отказался от файла.
     """
     address = input("IP сервера [127.0.0.1]: ") or "127.0.0.1"
     action = input("1 — отправить, 2 — получить, 3 — проверить DH: ")

@@ -18,6 +18,9 @@ class Client:
 
         :param ip: Адрес сервера.
         :param port: TCP-порт сервера.
+        :returns: None. Созданный сокет сохраняется в поле sock.
+        :rtype: None
+        :raises OSError: Не удалось создать сокет.
         """
         self.ip = ip
         self.port = port
@@ -27,6 +30,7 @@ class Client:
         """Подключиться к серверу.
 
         :returns: None.
+        :rtype: None
         :raises OSError: Подключение не удалось.
         """
         self.sock.connect((self.ip, self.port))
@@ -37,6 +41,7 @@ class Client:
         :param header: Словарь с типом и другими полями сообщения.
         :param data: Байты, которые нужно передать вместе с заголовком.
         :returns: None.
+        :rtype: None
         :raises ValueError: Недопустимый заголовок или размер данных.
         :raises OSError: Ошибка отправки.
         """
@@ -47,6 +52,7 @@ class Client:
         """Дождаться одного полного сообщения.
 
         :returns: Пара (заголовок, байты данных).
+        :rtype: tuple[dict, bytes]
         :raises ValueError: Получено некорректное сообщение.
         :raises OSError: Соединение закрыто или произошла ошибка чтения.
         """
@@ -56,5 +62,6 @@ class Client:
         """Закрыть соединение.
 
         :returns: None.
+        :rtype: None
         """
         self.sock.close()

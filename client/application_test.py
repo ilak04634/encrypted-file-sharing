@@ -87,6 +87,13 @@ def test_receive_file_declined(file_connection):
     assert data == b""
 
 
+def test_choose_save_path_invalid_name(tmp_path, monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda prompt: str(tmp_path))
+
+    with pytest.raises(ProtocolError):
+        choose_save_path("..", 3)
+
+
 @pytest.mark.parametrize("field", ["prime", "generator"])
 def test_exchange_key_missing_parameter(file_connection, field):
     app, sender = file_connection
@@ -106,4 +113,4 @@ def test_exchange_key_missing_parameter(file_connection, field):
 def test_exchange_key_unsupported_algorithm(file_connection):
     app, sender = file_connection
     with pytest.raises(ProtocolError):
-        app.exchange_key("ECDH")
+        app.exchange_key("UNKNOWN")
