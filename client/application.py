@@ -5,7 +5,6 @@ import os
 from client.network import Client
 from crypto.aes import decode_AES, encrypt_AES
 from crypto import diffie_hellman as dh
-
 from protocol import ProtocolError
 
 
@@ -79,7 +78,12 @@ class Application:
             (:exc:`crypto.diffie_hellman.DHKeyExchangeError`).
         :raises OSError: Соединение прервано во время обмена.
         """
+
         alg = algorithm or self.algorithm
+        
+        print("self.algorithm =", self.algorithm)
+        print(f"Выбранный тип генерации ключей - {alg}")
+
         try:
             if alg == 'CLASSIC':
                 if self.is_initiator:
@@ -120,6 +124,71 @@ class Application:
 
                     shared = dh.generate_shared_key(prime, own_degree, remote_public)
                     return dh.derive_aes_key(shared, alg)
+
+            if alg == 'ECDH':
+                if self.is_initiator:
+                    prime, a, b, g_x, g_y, n_order = (
+                        dh.generate_curve_parameters(standard_flag=True)
+                    )
+                    own_private, public_key = dh.generate_keypair(
+                        g_x, g_y, n_order, a, prime
+                    )
+
+                    self.network.send_packet({
+                        "type": "recipients_data",
+                        "to_side": "recipient",
+                        "prime": prime,
+                        "a": a,
+                        "b": b,
+                        "g_x": g_x,
+                        "g_y": g_y,
+                        "n_order": n_order,
+                        "degree": list(public_key),
+                    })
+
+                    senders_data = self.wait_for("senders_data")
+                    remote_public = senders_data.get("degree")
+
+                    if (not isinstance(remote_public, (list, tuple)) or len(remote_public) != 2
+                            or not all(type(coord) is int for coord in remote_public)):
+                        raise ProtocolError("Некорректный открытый ключ")
+
+                    shared = dh.generate_shared_secret(own_private, (remote_public[0], remote_public[1]),
+                                                       a, b, prime)
+                    return dh.derive_aes_key(shared, alg)
+
+                else:
+                    recipients_data = self.wait_for("recipients_data")
+                    prime = recipients_data.get("prime")
+                    a = recipients_data.get("a")
+                    b = recipients_data.get("b")
+                    g_x = recipients_data.get("g_x")
+                    g_y = recipients_data.get("g_y")
+                    n_order = recipients_data.get("n_order")
+                    remote_public = recipients_data.get("degree")
+
+                    if (not all(type(param) is int for param in (prime, a, b, g_x, g_y, n_order))
+                        or not isinstance(remote_public, (list, tuple))
+                        or len(remote_public) != 2
+                        or not all(type(coord) is int for coord in remote_public)):
+                        raise ProtocolError(
+                            "Некорректные параметры ECDH или открытый ключ"
+                        )
+
+                    own_private, public_key = dh.generate_keypair(g_x, g_y, n_order, a, prime)
+
+                    self.network.send_packet({
+                        "type": "senders_data",
+                        "to_side": "sender",
+                        "degree": list(public_key),
+                    })
+
+                    shared = dh.generate_shared_secret(own_private,(remote_public[0], remote_public[1]),
+                                                       a, b, prime)
+                    return dh.derive_aes_key(shared, alg)
+
+            else:
+                raise ProtocolError(f"Неизвестный алгоритм обмена ключами: {alg}")
 
         except dh.DHKeyExchangeError as error:
             message = f"Не удалось согласовать ключ: {error}"
