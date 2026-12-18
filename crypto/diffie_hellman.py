@@ -132,21 +132,17 @@ def generate_diffie_hellman_params(
 ) -> tuple[int, int]:
     """Генерирует публичные параметры (простое число и генератор) для классического DH.
 
-    При ``rfc_flag=True`` выбирает случайное безопасное простое число из
+    При rfc_flag=True выбирает случайное безопасное простое число из
     стандартизированных групп MODP согласно RFC 3526 (от 1536 до 6144 бит).
-    При ``rfc_flag=False`` генерирует новое случайное простое число заданной разрядности.
-    В обоих случаях используется стандартный генератор ``g = 2``.
+    При rfc_flag=False генерирует новое случайное простое число заданной разрядности.
+    В обоих случаях используется стандартный генератор 2.
 
-    :param rfc_flag: Использовать ли предустановленные группы RFC 3526.
-        По умолчанию ``True``.
+    :param rfc_flag: Использовать ли предустановленные группы RFC 3526.По умолчанию ``True``.
     :type rfc_flag: bool
-    :param bit_length: Битовая длина генерируемого простого числа (используется
-        только при ``rfc_flag=False``). Должна быть не меньше 1024. По умолчанию ``1024``.
+    :param bit_length: Битовая длина генерируемого простого числа. Должна быть не меньше 1024. По умолчанию ``1024``.
     :type bit_length: int
-    :raises PrimeBitLengthException: Если при ``rfc_flag=False`` разрядность сгенерированного
-        простого числа меньше 1024 бит.
-    :return: Кортеж ``(prime, generator)``, где ``prime`` — модуль группы,
-        а ``generator`` — генератор ``2``.
+    :raises PrimeBitLengthException: Если при rfc_flag=False разрядность простого числа меньше 1024 бит.
+    :return: Кортеж (prime, generator), где prime — модуль группы, а generator — генератор 2.
     :rtype: tuple[int, int]
     """
     generator = 2
@@ -175,14 +171,13 @@ def generate_public_key(prime: int, generator: int) -> tuple[int, int]:
     """Генерирует пару ключей (секретную экспоненту и открытый ключ) для классического DH.
 
     Создаёт криптографически стойкое случайное 256-битное число в качестве
-    закрытого ключа и вычисляет публичный ключ по формуле :math:`A = g^a \\ b (mod p)`.
+    закрытого ключа и вычисляет публичный ключ по формуле: A = g^a \\ b (mod p).
 
     :param prime: Простое число (модуль группы).
     :type prime: int
     :param generator: Генератор мультипликативной группы.
     :type generator: int
-    :return: Кортеж ``(own_exp, public_key)``, где ``own_exp`` — закрытый ключ
-        (секретная экспонента), а ``public_key`` — публичный ключ.
+    :return: Кортеж (own_exp, public_key), где own_exp — закрытый ключ (секрет), а public_key — публичный ключ.
     :rtype: tuple[int, int]
     """
     own_exp = secrets.randbelow(2**256 - 2) + 2
@@ -194,11 +189,11 @@ def generate_shared_key(prime: int, own_exp: int, shared_public_key: int) -> int
     """Вычисляет общий секретный ключ в классическом протоколе Диффи — Хеллмана.
 
     Возводит публичный ключ собеседника в степень собственной секретной
-    экспоненты по модулю простого числа ``prime`` (:math:`S = B^a \\bmod p`).
+    экспоненты по модулю простого числа prime: S = B^a\\b (mod p).
 
     :param prime: Простое число (модуль группы).
     :type prime: int
-    :param own_exp: Собственный закрытый ключ (секретная экспонента).
+    :param own_exp: Собственный закрытый ключ (секрет).
     :type own_exp: int
     :param shared_public_key: Публичный ключ второй стороны.
     :type shared_public_key: int
@@ -221,15 +216,15 @@ def generate_shared_key(prime: int, own_exp: int, shared_public_key: int) -> int
 def inverse_mod(inverse_coef, prime):
     """Вычисляет мультипликативное обратное числа по модулю простого числа.
 
-    Находит такое целое число ``x`` в диапазоне ``[0, prime - 1]``, что
-    ``(inverse_coef * x) ≡ 1 (mod prime)``, используя расширенный алгоритм Евклида.
+    Находит такое целое число x в диапазоне [0, prime - 1], что
+    (inverse_coef * x) ≡ 1 (mod prime), используя расширенный алгоритм Евклида.
 
     :param inverse_coef: Число, для которого вычисляется обратный элемент.
     :type inverse_coef: int
     :param prime: Простое число (модуль).
     :type prime: int
-    :raises ModularInverseException: Если ``inverse_coef`` равен нулю.
-    :return: Мультипликативное обратное по модулю ``prime``.
+    :raises ModularInverseException: Если inverse_coef равен нулю.
+    :return: Мультипликативное обратное по модулю prime.
     :rtype: int
     """
     if inverse_coef == 0:
@@ -250,19 +245,18 @@ def inverse_mod(inverse_coef, prime):
 def point_add(point_1, point_2, a, prime):
     """Выполняет операцию сложения двух точек на эллиптической кривой.
 
-    Поддерживает сложение различных точек, удвоение точки (при ``point_1 == point_2``)
-    и обработку нейтрального элемента — точки на бесконечности (``None``).
+    Поддерживает сложение различных точек, удвоение точки (при point_1 == point_2)
+    и обработку нейтрального элемента — точки на бесконечности (None).
 
-    :param point_1: Координаты первой точки ``(x1, y1)`` или ``None``.
+    :param point_1: Координаты первой точки (x1, y1) или None.
     :type point_1: tuple[int, int] | None
-    :param point_2: Координаты второй точки ``(x2, y2)`` или ``None``.
+    :param point_2: Координаты второй точки (x2, y2) или None.
     :type point_2: tuple[int, int] | None
-    :param a: Коэффициент ``a`` уравнения эллиптической кривой ``y^2 = x^3 + ax + b``.
+    :param a: Коэффициент "a" уравнения эллиптической кривой y^2 = x^3 + ax + b.
     :type a: int
     :param prime: Простое число (характеристика конечного поля).
     :type prime: int
-    :return: Результирующая точка ``(x3, y3)`` или ``None``, если сумма даёт
-        точку на бесконечности.
+    :return: Результирующая точка (x3, y3) или None, если сумма даёт точку на бесконечности.
     :rtype: tuple[int, int] | None
     """
 
@@ -312,19 +306,18 @@ def point_add(point_1, point_2, a, prime):
 def point_mult(mult, point, a, prime):
     """Выполняет скалярное умножение точки эллиптической кривой на число.
 
-    Вычисляет ``mult * point`` за логарифмическое время методом удвоения
+    Вычисляет mult * point за логарифмическое время методом удвоения
     и сложения (Double-and-Add) с использованием битового представления множителя.
 
     :param mult: Целое неотрицательное число (скалярный множитель).
     :type mult: int
-    :param point: Исходная точка кривой ``(x, y)`` или ``None`` (точка на бесконечности).
+    :param point: Исходная точка кривой (x, y) или None (точка на бесконечности).
     :type point: tuple[int, int] | None
-    :param a: Коэффициент ``a`` уравнения эллиптической кривой.
+    :param a: Коэффициент "a" уравнения эллиптической кривой.
     :type a: int
     :param prime: Простое число (характеристика конечного поля).
     :type prime: int
-    :return: Результирующая точка ``(x, y)`` или ``None``, если получена
-        точка на бесконечности.
+    :return: Результирующая точка (x, y) или None, если получена точка на бесконечности.
     :rtype: tuple[int, int] | None
     """
     if mult == 0 or point is None:
@@ -342,19 +335,19 @@ def point_mult(mult, point, a, prime):
 def is_on_curve(point, a, b, prime):
     """Проверяет, принадлежит ли заданная точка эллиптической кривой.
 
-    Подставляет координаты точки ``(x, y)`` в уравнение Вейерштрасса
-    ``y^2 ≡ x^3 + ax + b (mod prime)`` и сверяет левую и правую части.
-    Точка на бесконечности (``None``) считается невалидной для обмена ключами.
+    Подставляет координаты точки (x, y) в уравнение Вейерштрасса
+    y^2 ≡ x^3 + ax + b (mod prime) и сверяет левую и правую части.
+    Точка на бесконечности None считается невалидной для обмена ключами.
 
-    :param point: Координаты проверяемой точки ``(x, y)`` или ``None``.
+    :param point: Координаты проверяемой точки (x, y) или None.
     :type point: tuple[int, int] | None
-    :param a: Коэффициент ``a`` уравнения эллиптической кривой.
+    :param a: Коэффициент a уравнения эллиптической кривой.
     :type a: int
-    :param b: Коэффициент ``b`` уравнения эллиптической кривой.
+    :param b: Коэффициент b уравнения эллиптической кривой.
     :type b: int
     :param prime: Простое число (характеристика конечного поля).
     :type prime: int
-    :return: ``True``, если точка лежит на кривой; ``False``, если нет или передано ``None``.
+    :return: True, если точка лежит на кривой; False, если нет или передано None.
     :rtype: bool
     """
     if point is None:
@@ -435,19 +428,19 @@ def generate_curve_parameters(
 ) -> tuple[int, int, int, int, int, int] | None:
     """Возвращает параметры несингулярной эллиптической кривой и базовую точку.
 
-    При ``standard_flag=True`` мгновенно возвращает проверенные 256-битные параметры
-    из стандарта SEC 2 (``secp256r1`` или ``secp256k1``). При ``standard_flag=False``
+    При standard_flag=True мгновенно возвращает проверенные 256-битные параметры
+    из стандарта SEC 2 (secp256r1 или secp256k1). При standard_flag=False
     выполняет учебную генерацию случайной кривой с полным перебором точек
-    (ограничено ``bits <= 16`` во избежание зависания).
+    (ограничено bits <= 16 во избежание зависания).
 
     :param standard_flag: Использовать ли предустановленные 256-битные кривые.
-        По умолчанию ``True``.
+        По умолчанию True.
     :type standard_flag: bool
     :param bits: Битовая длина поля для учебной генерации (только при
-        ``standard_flag=False``). Не должна превышать 16 бит. По умолчанию ``16``.
+        standard_flag=False). Не должна превышать 16 бит. По умолчанию 16.
     :type bits: int
-    :raises InvalidBitsQuantityException: Если при динамической генерации указано ``bits < 2`` или ``bits > 16``.
-    :return: Кортеж параметров ``(prime, a, b, G_X, G_Y, N_ORDER)``.
+    :raises InvalidBitsQuantityException: Если при динамической генерации указано bits < 2 или bits > 16.
+    :return: Кортеж параметров (prime, a, b, G_X, G_Y, N_ORDER).
     :rtype: tuple[int, int, int, int, int, int]
     """
     if standard_flag:
@@ -459,7 +452,7 @@ def generate_curve_parameters(
             params['b'],
             params['G_X'],
             params['G_Y'],
-            params['N_ORDER'],
+            params['N_ORDER']
         )
 
     if bits < 2 or bits > 16:
@@ -514,21 +507,20 @@ def generate_keypair(g_x, g_y, n_order, a, prime):
     """Генерирует пару ключей (приватный и публичный) для протокола ECDH.
 
     Выбирает криптографически стойкое случайное целое число в диапазоне
-    ``[1, n_order - 1]`` в качестве приватного ключа и вычисляет
-    соответствующую ему точку на эллиптической кривой ``Q = private_key * G``.
+    [1, n_order - 1] в качестве приватного ключа и вычисляет
+    соответствующую ему точку на эллиптической кривой Q = private_key * G.
 
-    :param g_x: Координата ``X`` базовой точки (генератора) кривой ``G``.
+    :param g_x: Координата X базовой точки (генератора) кривой G.
     :type g_x: int
-    :param g_y: Координата ``Y`` базовой точки (генератора) кривой ``G``.
+    :param g_y: Координата Y базовой точки (генератора) кривой G.
     :type g_y: int
-    :param n_order: Порядок базовой точки ``G`` (простое число).
+    :param n_order: Порядок базовой точки G (простое число).
     :type n_order: int
-    :param a: Коэффициент ``a`` уравнения эллиптической кривой.
+    :param a: Коэффициент "a" уравнения эллиптической кривой.
     :type a: int
     :param prime: Простое число (характеристика конечного поля).
     :type prime: int
-    :return: Кортеж ``(private_key, public_key)``, где ``private_key`` — скаляр,
-        а ``public_key`` — координаты точки ``(x, y)`` на кривой.
+    :return: Кортеж (private_key, public_key), где private_key — скаляр, а public_key — точка (x, y) на кривой.
     :rtype: tuple[int, tuple[int, int]]
     """
     if not isinstance(n_order, int) or isinstance(n_order, bool) or n_order <= 2:
@@ -550,18 +542,18 @@ def generate_shared_secret(private_key, side_public_key, a, b, prime):
 
     :param private_key: Собственный секретный ключ (скаляр).
     :type private_key: int
-    :param side_public_key: Публичный ключ второй стороны в виде координат ``(x, y)``.
+    :param side_public_key: Публичный ключ второй стороны в виде координат (x, y).
     :type side_public_key: tuple[int, int]
-    :param a: Коэффициент ``a`` уравнения эллиптической кривой.
+    :param a: Коэффициент "a" уравнения эллиптической кривой.
     :type a: int
-    :param b: Коэффициент ``b`` уравнения эллиптической кривой.
+    :param b: Коэффициент "b" уравнения эллиптической кривой.
     :type b: int
     :param prime: Простое число (характеристика конечного поля).
     :type prime: int
     :raises InvalidCurvePointException: Если публичный ключ собеседника не лежит на кривой
-        или результатом умножения стала точка на бесконечности (``None``).
+        или результатом умножения стала точка на бесконечности (None).
     :raises ModularInverseException: Если при сложении точек возникла ошибка деления по модулю.
-    :return: Координаты общей секретной точки ``(x, y)``.
+    :return: Координаты общей секретной точки (x, y).
     :rtype: tuple[int, int]
     """
     if not is_on_curve(side_public_key, a, b, prime):
@@ -587,14 +579,12 @@ def derive_aes_key(shared_key, dh_type: str) -> bytes:
 
     Преобразует общий секрет в последовательность байтов в формате big-endian
     и вычисляет её криптографический хэш SHA-256. Также сохраняет результат
-    в глобальную переменную ``aes_key``.
+    в глобальную переменную aes_key.
 
-    :param shared_key: Общий секрет, полученный по итогам обмена ключами:
-        целое число для ``'CLASSIC'`` или кортеж координат ``(X, Y)``
-        для ``'ECDH'``.
+    :param shared_key: Общий секрет, полученный по итогам обмена ключами: целое число для 'CLASSIC'
+    или кортеж координат (X, Y) для 'ECDH'.
     :type shared_key: int | tuple[int, int]
-    :param dh_type: Идентификатор использованного протокола
-        (``'CLASSIC'`` или ``'ECDH'``).
+    :param dh_type: Идентификатор использованного протокола ('CLASSIC' или 'ECDH').
     :type dh_type: str
     :return: 32-байтовый (256-битный) ключ для симметричного шифра AES.
     :rtype: bytes
