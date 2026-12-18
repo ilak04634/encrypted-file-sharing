@@ -142,7 +142,7 @@ def main(ip="127.0.0.1"):
     :param ip: Параметр для будущей настройки адреса прослушивания.
     :returns: None.
     """
-    app = Server("0.0.0.0", 5001)
+    app = Server(ip, 5001)
     try:
         app.listner()
     except KeyboardInterrupt:

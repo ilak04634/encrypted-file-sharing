@@ -145,6 +145,7 @@ class Application:
                     "size": size,
                 })
                 self.wait_for("accept")
+                self.is_initiator = True
                 # Текущий AES принимает 32 однобайтовых символа ключа.
                 key = self.exchange_key().decode("latin-1")
                 sent = 0
@@ -201,6 +202,7 @@ class Application:
             try:
                 with target:
                     self.network.send_packet({"type": "accept"})
+                    self.is_initiator = False
                     key = self.exchange_key().decode("latin-1")
                     self.write_chunks(target, size, key, progress)
             except (Exception, KeyboardInterrupt):
