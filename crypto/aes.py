@@ -243,7 +243,7 @@ def encrypt_AES(message: bytes, key: str) -> bytes:
         raise TypeError('Аргумент "message" должен быть типа bytes')
     if not isinstance(key, str):
         raise TypeError('Аргумент "key" должен быть типа str')
-    if not len(key.encode('utf-8')) == 32:
+    if not len(key) == 32:
         raise ValueError('Длина ключа должна быть ровно 32 байта')
 
     # Получение констант и введение переменных
@@ -302,7 +302,7 @@ def decode_AES(cipther_hex: bytes, key: str) -> bytes:
         raise TypeError('Аргумент "cipther_hex" должен быть типа bytes')
     if not isinstance(key, str):
         raise TypeError('Аргумент "key" должен быть типа str')
-    if not len(key.encode('utf-8')) == 32:
+    if not len(key) == 32:
         raise ValueError('Длина ключа должна быть ровно 32 байта')
 
     cipther_hex = cipther_hex.decode('utf-8')
