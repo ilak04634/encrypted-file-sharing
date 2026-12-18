@@ -16,9 +16,9 @@ class TransferDeclined(Exception):
 
 
 class Application:
-    """Отправляет и принимает файлы. Умеет обмениваться открытыми ключами.
+    """Управляет отправкой и приёмом файлов.
 
-    :ivar network: Клиент, через который приложение общается с собеседником.
+    :ivar network: Клиент для обмена сообщениями с собеседником.
     """
 
     def __init__(self, network, algorithm: str = "CLASSIC",
@@ -137,7 +137,8 @@ class Application:
         """Предложить файл, передать его частями и дождаться записи.
 
         :param path: Выбранный отправителем путь к исходному файлу.
-        :param progress: Функция progress(отправлено байт, размер) или None.
+        :param progress: Обработчик прогресса или None. Получает число
+            отправленных байтов и общий размер файла.
         :returns: Количество байтов в сохранённом файле.
         :raises TransferDeclined: Пользователь отменил получение.
         :raises OSError: Ошибка файла или соединения.
@@ -152,6 +153,7 @@ class Application:
                     "size": size,
                 })
                 self.wait_for("accept")
+                self.is_initiator = True
                 # Текущий AES принимает 32 однобайтовых символа ключа.
                 key = self.exchange_key().decode("latin-1")
                 sent = 0
@@ -177,13 +179,14 @@ class Application:
     def receive_file(self, choose_path, progress=None):
         """Предложить выбор места и сохранить файл под выбранным именем.
 
-        :param choose_path: Функция (имя, размер), возвращающая новый путь.
-            При занятом пути запрашивается другой. Пустой путь означает отказ.
-        :param progress: Функция progress(записано байт, размер) или None.
+        :param choose_path: Выбирает путь по имени и размеру файла.
+            Если путь занят, запрашивается другой. Пустой путь — отказ.
+        :param progress: Обработчик прогресса или None. Получает число
+            записанных байтов и общий размер файла.
         :returns: Путь, который вернула функция выбора места сохранения.
         :raises TransferDeclined: Пользователь отменил выбор пути.
         :raises OSError: Ошибка записи или соединения.
-        :raises ProtocolError: Неверные метаданные, тип или объём данных.
+        :raises ProtocolError: Ошибка заголовка или данных передачи.
         """
         try:
             offer = self.wait_for("offer")
@@ -207,6 +210,7 @@ class Application:
             try:
                 with target:
                     self.network.send_packet({"type": "accept"})
+                    self.is_initiator = False
                     key = self.exchange_key().decode("latin-1")
                     self.write_chunks(target, size, key, progress)
             except (Exception, KeyboardInterrupt):
@@ -224,7 +228,8 @@ class Application:
         :param target: Открытый двоичный файл для записи.
         :param size: Объявленный отправителем размер в байтах.
         :param key: Общий ключ в строковом формате текущего модуля AES.
-        :param progress: Функция progress(записано байт, размер) или None.
+        :param progress: Обработчик прогресса или None. Получает число
+            записанных байтов и общий размер файла.
         :returns: None.
         :raises ProtocolError: Части файла расходятся с предложением.
         :raises OSError: Ошибка записи или соединения.
@@ -243,7 +248,9 @@ class Application:
                     "Не удалось расшифровать часть файла"
                 ) from error
             if not data:
-                raise ProtocolError("После расшифровки получена пустая часть файла")
+                raise ProtocolError(
+                    "После расшифровки получена пустая часть файла"
+                )
             if received + len(data) > size:
                 raise ProtocolError("Файл больше заявленного размера")
             if received == 0:
@@ -256,7 +263,7 @@ class Application:
 
 
 def read_console_path(prompt):
-    """Прочитать путь, в том числе скопированный из Проводника в кавычках.
+    """Прочитать путь, при необходимости убрав внешние кавычки.
 
     :param prompt: Сообщение с просьбой ввести путь.
     :returns: Путь без внешних кавычек или пустая строка.
@@ -273,7 +280,7 @@ def choose_save_path(name, size):
     :param name: Исходное имя файла с расширением.
     :param size: Исходный размер в байтах.
     :returns: Путь к новому файлу или пустая строка для отказа.
-    :raises ProtocolError: Входящее имя нельзя использовать как имя файла.
+    :raises ProtocolError: Некорректное имя входящего файла.
     """
     print(f"Предлагают файл {name!r}, {size} байт.")
     path = read_console_path(
