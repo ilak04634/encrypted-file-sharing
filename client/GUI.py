@@ -639,7 +639,7 @@ class MainWindow(QMainWindow):
         finally:
             sock.close()
 
-
+window: MainWindow | None = None
 def main(argv: list[str] | None = None) -> int:
     """
     Точка входа в приложение при запуске из консоли.
@@ -649,6 +649,8 @@ def main(argv: list[str] | None = None) -> int:
     :return: код завершения приложения
     :rtype: int
     """
+    global window
+
     args = parse_cli_args(argv)
     save_dir = normalize_path(args.save_dir)
     os.makedirs(save_dir, exist_ok=True)

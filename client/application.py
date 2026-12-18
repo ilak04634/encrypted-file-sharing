@@ -5,7 +5,6 @@ import os
 from client.network import Client
 from crypto.aes import decode_AES, encrypt_AES
 from crypto import diffie_hellman as dh
-
 from protocol import ProtocolError
 
 
@@ -79,7 +78,16 @@ class Application:
             (:exc:`crypto.diffie_hellman.DHKeyExchangeError`).
         :raises OSError: Соединение прервано во время обмена.
         """
-        alg = algorithm or self.algorithm
+        from client import GUI
+
+        window = getattr(GUI, "window", None)
+        if window is None:
+            alg = self.algorithm
+        else:
+            alg = window.get_selected_algorithm()
+
+        print(f"Выбранный тип генерации ключей - {alg}")
+
         try:
             if alg == 'CLASSIC':
                 if self.is_initiator:
