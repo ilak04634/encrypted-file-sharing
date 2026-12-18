@@ -4,7 +4,7 @@ import hmac
 
 #  GENERAL DIFFIE-HELLMAN MODULE TEST
 
-from diffie_hellman import (
+from crypto.diffie_hellman import (
     generate_diffie_hellman_params,
     generate_public_key,
     generate_shared_key,
