@@ -5,6 +5,7 @@ venv/
 
 # Кэш Python
 __pycache__/
+server/__pycache__/
 *.py[cod]
 
 # Настройки VS Code
