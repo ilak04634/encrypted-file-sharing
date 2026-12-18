@@ -137,7 +137,7 @@ class Server:
 
 
 if __name__ == "__main__":
-    app = Server("0.0.0.0", 5001)
+    app = Server("127.0.0.1", 5001)
     try:
         app.listner()
     except KeyboardInterrupt:
