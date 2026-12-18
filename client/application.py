@@ -3,8 +3,8 @@
 import os
 
 from client.network import Client
-from crypto.aes import decode_AES, encrypt_AES
 from crypto import diffie_hellman as dh
+from crypto.aes import decode_AES, encrypt_AES
 from protocol import ProtocolError
 
 
@@ -19,6 +19,8 @@ class Application:
     """Управляет отправкой и приёмом файлов.
 
     :ivar network: Клиент для обмена сообщениями с собеседником.
+    :ivar algorithm: Название алгоритма обмена ключами.
+    :ivar is_initiator: True у инициатора обмена, False у ответчика.
     """
 
     def __init__(self, network, algorithm: str = "CLASSIC",
@@ -28,8 +30,8 @@ class Application:
         :param network: Сетевой клиент с методами ``send_packet`` и
             ``receive_packet``.
         :type network: client.network.Client
-        :param algorithm: Ключ алгоритма шифрования для обмена ключами.
-            Ожидается ``"CLASSIC"`` или ``"ECDH"``.
+        :param algorithm: Алгоритм обмена ключами. Сейчас поддерживается
+            ``"CLASSIC"``.
         :type algorithm: str
         :param is_initiator: Роль стороны в обмене ключами: ``True`` —
             инициатор, ``False`` — ответчик.
@@ -66,13 +68,13 @@ class Application:
         выводит из него 32-байтовый AES-ключ с помощью
         :func:`crypto.diffie_hellman.derive_aes_key`.
 
-        :param algorithm: Ключ алгоритма шифрования: ``"CLASSIC"`` или
-            ``"ECDH"``. Если ``None``, используется значение
+        :param algorithm: Алгоритм обмена ключами. Сейчас поддерживается
+            ``"CLASSIC"``. Если ``None``, используется значение
             :attr:`algorithm`, заданное при создании экземпляра.
         :type algorithm: str | None
         :returns: Общий ключ для AES в виде 32 байтов.
         :rtype: bytes
-        :raises ProtocolError: Не удалось загрузить модуль DH, получены
+        :raises ProtocolError: Алгоритм не поддерживается, получены
             некорректные параметры или открытый ключ собеседника, либо не
             удалось согласовать общий секрет
             (:exc:`crypto.diffie_hellman.DHKeyExchangeError`).
@@ -88,7 +90,9 @@ class Application:
             if alg == 'CLASSIC':
                 if self.is_initiator:
                     prime, generator = dh.generate_diffie_hellman_params()
-                    own_degree, public_degree = dh.generate_public_key(prime, generator)
+                    own_degree, public_degree = dh.generate_public_key(
+                        prime, generator
+                    )
 
                     self.network.send_packet({
                         "type": "recipients_data",
@@ -100,10 +104,15 @@ class Application:
 
                     senders_data = self.wait_for("senders_data")
                     remote_public = senders_data.get("degree")
-                    if type(remote_public) is not int or not 1 < remote_public < prime - 1:
+                    if (
+                        type(remote_public) is not int
+                        or not 1 < remote_public < prime - 1
+                    ):
                         raise ProtocolError("Некорректный открытый ключ")
 
-                    shared = dh.generate_shared_key(prime, own_degree, remote_public)
+                    shared = dh.generate_shared_key(
+                        prime, own_degree, remote_public
+                    )
                     return dh.derive_aes_key(shared, alg)
 
                 else:
@@ -111,10 +120,22 @@ class Application:
                     prime = recipients_data.get("prime")
                     generator = recipients_data.get("generator")
                     remote_public = recipients_data.get("degree")
-                    if type(remote_public) is not int or not 1 < remote_public < prime - 1:
+                    if type(prime) is not int or prime <= 3:
+                        raise ProtocolError("Некорректный параметр prime")
+                    if (
+                        type(generator) is not int
+                        or not 1 < generator < prime
+                    ):
+                        raise ProtocolError("Некорректный генератор")
+                    if (
+                        type(remote_public) is not int
+                        or not 1 < remote_public < prime - 1
+                    ):
                         raise ProtocolError("Некорректный открытый ключ")
 
-                    own_degree, public_degree = dh.generate_public_key(prime, generator)
+                    own_degree, public_degree = dh.generate_public_key(
+                        prime, generator
+                    )
 
                     self.network.send_packet({
                         "type": "senders_data",
@@ -122,7 +143,9 @@ class Application:
                         "degree": public_degree,
                     })
 
-                    shared = dh.generate_shared_key(prime, own_degree, remote_public)
+                    shared = dh.generate_shared_key(
+                        prime, own_degree, remote_public
+                    )
                     return dh.derive_aes_key(shared, alg)
 
             if alg == 'ECDH':

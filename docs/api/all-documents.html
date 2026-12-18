@@ -28,7 +28,7 @@
       
       <div class="navlinks">
         <span class="navbar-brand">
-          crypto/client/protocol/server <a href="index.html">API Documentation</a>
+          server/crypto/protocol/client <a href="index.html">API Documentation</a>
         </span>
 
         <a href="moduleIndex.html">
@@ -115,7 +115,7 @@
             <div class="type">Package</div>
             <div class="kind">Package</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary"><span class="rst-undocumented">No package docstring; 4/5 modules documented</span></div>
+            <div class="summary"><span class="rst-undocumented">No package docstring; 5/6 modules documented</span></div>
           </li><li id="client.application">
             
             <div class="fullName">client<wbr></wbr>.application</div>
@@ -139,7 +139,7 @@
             <div class="type">Module</div>
             <div class="kind">Module</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+            <div class="summary"><span class="rst-undocumented">No module docstring; 8/8 functions, 1/1 exception, 5/5 classes documented</span></div>
           </li><li id="client.network">
             
             <div class="fullName">client<wbr></wbr>.network</div>
@@ -156,6 +156,14 @@
             <div class="kind">Module</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary">Подключение клиента к локальному TCP-серверу.</div>
+          </li><li id="client.test_gui">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui</div>
+            <div class="url">client.test_gui.html</div>
+            <div class="type">Module</div>
+            <div class="kind">Module</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Модульные тесты для функций клиента из <tt class="rst-docutils rst-literal">client/GUI.py</tt>.</div>
           </li><li id="server">
             
             <div class="fullName">server</div>
@@ -203,7 +211,15 @@
             <div class="type">Module</div>
             <div class="kind">Module</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+            <div class="summary"><span class="rst-undocumented">No module docstring; 0/4 constant, 11/11 functions, 7/7 exceptions documented</span></div>
+          </li><li id="crypto.diffie_hellman_test">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test</div>
+            <div class="url">crypto.diffie_hellman_test.html</div>
+            <div class="type">Module</div>
+            <div class="kind">Module</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">No module docstring; 1/24 function documented</span></div>
           </li><li id="protocol.MAX_HEADER_SIZE">
             
             <div class="fullName">protocol<wbr></wbr>.MAX<wbr></wbr>_HEADER<wbr></wbr>_SIZE</div>
@@ -251,7 +267,7 @@
             <div class="type">Function</div>
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Прочитать заданное число байтов, при необходимости за несколько recv.</div>
+            <div class="summary">Прочитать заданное число байтов за один или несколько вызовов.</div>
           </li><li id="protocol.receive_message">
             
             <div class="fullName">protocol<wbr></wbr>.receive<wbr></wbr>_message</div>
@@ -267,7 +283,7 @@
             <div class="type">Class</div>
             <div class="kind">Class</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Клиент подключается к серверу и через него общается со вторым клиентом.</div>
+            <div class="summary">Обменивается сообщениями со вторым клиентом через сервер.</div>
           </li><li id="client.network.Client.ip">
             
             <div class="fullName">client<wbr></wbr>.network<wbr></wbr>.<wbr></wbr>Client<wbr></wbr>.ip</div>
@@ -332,6 +348,326 @@
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary">Закрыть соединение.</div>
+          </li><li id="crypto.diffie_hellman.DHKeyExchangeError">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.<wbr></wbr>DHKey<wbr></wbr>Exchange<wbr></wbr>Error</div>
+            <div class="url">crypto.diffie_hellman.DHKeyExchangeError.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Exception</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Базовое исключение для всех ошибок модуля Диффи-Хеллмана.</div>
+          </li><li id="crypto.diffie_hellman.ParameterError">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.<wbr></wbr>Parameter<wbr></wbr>Error</div>
+            <div class="url">crypto.diffie_hellman.ParameterError.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Exception</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Ошибки параметров: группа, кривая, разрядность.</div>
+          </li><li id="crypto.diffie_hellman.PrimeBitLengthException">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.<wbr></wbr>Prime<wbr></wbr>Bit<wbr></wbr>Length<wbr></wbr>Exception</div>
+            <div class="url">crypto.diffie_hellman.PrimeBitLengthException.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Exception</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Малое количество бит простого числа.</div>
+          </li><li id="crypto.diffie_hellman.InvalidBitsQuantityException">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.<wbr></wbr>Invalid<wbr></wbr>Bits<wbr></wbr>Quantity<wbr></wbr>Exception</div>
+            <div class="url">crypto.diffie_hellman.InvalidBitsQuantityException.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Exception</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Превышение лимита бит / некорректная длина.</div>
+          </li><li id="crypto.diffie_hellman.ModularInverseException">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.<wbr></wbr>Modular<wbr></wbr>Inverse<wbr></wbr>Exception</div>
+            <div class="url">crypto.diffie_hellman.ModularInverseException.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Exception</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Невозможно вычислить обратный элемент по модулю.</div>
+          </li><li id="crypto.diffie_hellman.InvalidCurvePointException">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.<wbr></wbr>Invalid<wbr></wbr>Curve<wbr></wbr>Point<wbr></wbr>Exception</div>
+            <div class="url">crypto.diffie_hellman.InvalidCurvePointException.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Exception</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Точка не лежит на кривой / точка на бесконечности / точка вне допустимого диапазона (1, p-1).</div>
+          </li><li id="crypto.diffie_hellman.KeyDerivationException">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.<wbr></wbr>Key<wbr></wbr>Derivation<wbr></wbr>Exception</div>
+            <div class="url">crypto.diffie_hellman.KeyDerivationException.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Exception</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Ошибка формирования симметричного ключа.</div>
+          </li><li id="crypto.diffie_hellman.RFC_GROUPS">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.RFC<wbr></wbr>_GROUPS</div>
+            <div class="url">crypto.diffie_hellman.html#RFC_GROUPS</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Constant</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman.RFC_3526_PRIMES">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.RFC<wbr></wbr>_3526<wbr></wbr>_PRIMES</div>
+            <div class="url">crypto.diffie_hellman.html#RFC_3526_PRIMES</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Constant</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman.generate_diffie_hellman_params">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.generate<wbr></wbr>_diffie<wbr></wbr>_hellman<wbr></wbr>_params</div>
+            <div class="url">crypto.diffie_hellman.html#generate_diffie_hellman_params</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Генерирует публичные параметры (простое число и генератор) для классического DH.</div>
+          </li><li id="crypto.diffie_hellman.generate_public_key">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.generate<wbr></wbr>_public<wbr></wbr>_key</div>
+            <div class="url">crypto.diffie_hellman.html#generate_public_key</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Генерирует пару ключей (секретную экспоненту и открытый ключ) для классического DH.</div>
+          </li><li id="crypto.diffie_hellman.generate_shared_key">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.generate<wbr></wbr>_shared<wbr></wbr>_key</div>
+            <div class="url">crypto.diffie_hellman.html#generate_shared_key</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Вычисляет общий секретный ключ в классическом протоколе Диффи — Хеллмана.</div>
+          </li><li id="crypto.diffie_hellman.inverse_mod">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.inverse<wbr></wbr>_mod</div>
+            <div class="url">crypto.diffie_hellman.html#inverse_mod</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Вычисляет мультипликативное обратное числа по модулю простого числа.</div>
+          </li><li id="crypto.diffie_hellman.point_add">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.point<wbr></wbr>_add</div>
+            <div class="url">crypto.diffie_hellman.html#point_add</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Выполняет операцию сложения двух точек на эллиптической кривой.</div>
+          </li><li id="crypto.diffie_hellman.point_mult">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.point<wbr></wbr>_mult</div>
+            <div class="url">crypto.diffie_hellman.html#point_mult</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Выполняет скалярное умножение точки эллиптической кривой на число.</div>
+          </li><li id="crypto.diffie_hellman.is_on_curve">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.is<wbr></wbr>_on<wbr></wbr>_curve</div>
+            <div class="url">crypto.diffie_hellman.html#is_on_curve</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Проверяет, принадлежит ли заданная точка эллиптической кривой.</div>
+          </li><li id="crypto.diffie_hellman.ECDH_CURVES">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.ECDH<wbr></wbr>_CURVES</div>
+            <div class="url">crypto.diffie_hellman.html#ECDH_CURVES</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Constant</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman.ECDH_CURVE_PARAMS">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.ECDH<wbr></wbr>_CURVE<wbr></wbr>_PARAMS</div>
+            <div class="url">crypto.diffie_hellman.html#ECDH_CURVE_PARAMS</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Constant</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman.generate_curve_parameters">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.generate<wbr></wbr>_curve<wbr></wbr>_parameters</div>
+            <div class="url">crypto.diffie_hellman.html#generate_curve_parameters</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Возвращает параметры несингулярной эллиптической кривой и базовую точку.</div>
+          </li><li id="crypto.diffie_hellman.generate_keypair">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.generate<wbr></wbr>_keypair</div>
+            <div class="url">crypto.diffie_hellman.html#generate_keypair</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Генерирует пару ключей (приватный и публичный) для протокола ECDH.</div>
+          </li><li id="crypto.diffie_hellman.generate_shared_secret">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.generate<wbr></wbr>_shared<wbr></wbr>_secret</div>
+            <div class="url">crypto.diffie_hellman.html#generate_shared_secret</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Вычисляет общую секретную точку в протоколе ECDH.</div>
+          </li><li id="crypto.diffie_hellman.derive_aes_key">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>.derive<wbr></wbr>_aes<wbr></wbr>_key</div>
+            <div class="url">crypto.diffie_hellman.html#derive_aes_key</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Формирует 256-битный ключ шифрования AES из общего секрета DH или ECDH.</div>
+          </li><li id="crypto.aes.MDS_get">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>MDS_get</div>
+            <div class="url">crypto.aes.html#MDS_get</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.inv_MDS_get">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.inv_<wbr></wbr>MDS_get</div>
+            <div class="url">crypto.aes.html#inv_MDS_get</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.affine_transformation">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.affine<wbr></wbr>_transformation</div>
+            <div class="url">crypto.aes.html#affine_transformation</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.GF_multiply">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>GF_multiply</div>
+            <div class="url">crypto.aes.html#GF_multiply</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.GF2_inverse">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>GF2_inverse</div>
+            <div class="url">crypto.aes.html#GF2_inverse</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.Box_get">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>Box_get</div>
+            <div class="url">crypto.aes.html#Box_get</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.inv_S_Box_get">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.inv_<wbr></wbr>S_<wbr></wbr>Box_get</div>
+            <div class="url">crypto.aes.html#inv_S_Box_get</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.Rcon_get">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>Rcon_get</div>
+            <div class="url">crypto.aes.html#Rcon_get</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.Rot_Word">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>Rot_<wbr></wbr>Word</div>
+            <div class="url">crypto.aes.html#Rot_Word</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.Sub_Word">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>Sub_<wbr></wbr>Word</div>
+            <div class="url">crypto.aes.html#Sub_Word</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.XoR_words">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>Xo<wbr></wbr>R_words</div>
+            <div class="url">crypto.aes.html#XoR_words</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.Key_Expansion">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>Key_<wbr></wbr>Expansion</div>
+            <div class="url">crypto.aes.html#Key_Expansion</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.Add_Round_Key">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>Add_<wbr></wbr>Round_<wbr></wbr>Key</div>
+            <div class="url">crypto.aes.html#Add_Round_Key</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.Sub_Bytes">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>Sub_<wbr></wbr>Bytes</div>
+            <div class="url">crypto.aes.html#Sub_Bytes</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.Shift_Rows">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>Shift_<wbr></wbr>Rows</div>
+            <div class="url">crypto.aes.html#Shift_Rows</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.Mix_Columns">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.<wbr></wbr>Mix_<wbr></wbr>Columns</div>
+            <div class="url">crypto.aes.html#Mix_Columns</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.encrypt_AES">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.encrypt_<wbr></wbr>AES</div>
+            <div class="url">crypto.aes.html#encrypt_AES</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.aes.decode_AES">
+            
+            <div class="fullName">crypto<wbr></wbr>.aes<wbr></wbr>.decode_<wbr></wbr>AES</div>
+            <div class="url">crypto.aes.html#decode_AES</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
           </li><li id="client.application.CHUNK_SIZE">
             
             <div class="fullName">client<wbr></wbr>.application<wbr></wbr>.CHUNK<wbr></wbr>_SIZE</div>
@@ -355,7 +691,7 @@
             <div class="type">Class</div>
             <div class="kind">Class</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Отправляет и принимает файлы. Умеет обмениваться открытыми ключами.</div>
+            <div class="summary">Управляет отправкой и приёмом файлов.</div>
           </li><li id="client.application.Application.network">
             
             <div class="fullName">client<wbr></wbr>.application<wbr></wbr>.<wbr></wbr>Application<wbr></wbr>.network</div>
@@ -363,7 +699,23 @@
             <div class="type">Attribute</div>
             <div class="kind">Instance Variable</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Клиент, через который приложение общается с собеседником.</div>
+            <div class="summary">Клиент для обмена сообщениями с собеседником.</div>
+          </li><li id="client.application.Application.algorithm">
+            
+            <div class="fullName">client<wbr></wbr>.application<wbr></wbr>.<wbr></wbr>Application<wbr></wbr>.algorithm</div>
+            <div class="url">client.application.Application.html#algorithm</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Название алгоритма обмена ключами.</div>
+          </li><li id="client.application.Application.is_initiator">
+            
+            <div class="fullName">client<wbr></wbr>.application<wbr></wbr>.<wbr></wbr>Application<wbr></wbr>.is<wbr></wbr>_initiator</div>
+            <div class="url">client.application.Application.html#is_initiator</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">True у инициатора обмена, False у ответчика.</div>
           </li><li id="client.application.Application.__init__">
             
             <div class="fullName">client<wbr></wbr>.application<wbr></wbr>.<wbr></wbr>Application<wbr></wbr>.__init__</div>
@@ -387,7 +739,7 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Обменяться открытыми ключами. Оба клиента вызывают этот метод.</div>
+            <div class="summary">Обменяться открытыми ключами и получить общий AES-ключ.</div>
           </li><li id="client.application.Application.send_file">
             
             <div class="fullName">client<wbr></wbr>.application<wbr></wbr>.<wbr></wbr>Application<wbr></wbr>.send<wbr></wbr>_file</div>
@@ -411,7 +763,15 @@
             <div class="type">Function</div>
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Записать части файла и проверить его итоговый размер.</div>
+            <div class="summary">Расшифровать и записать части файла, проверяя размер.</div>
+          </li><li id="client.application.read_console_path">
+            
+            <div class="fullName">client<wbr></wbr>.application<wbr></wbr>.read<wbr></wbr>_console<wbr></wbr>_path</div>
+            <div class="url">client.application.html#read_console_path</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Прочитать путь, при необходимости убрав внешние кавычки.</div>
           </li><li id="client.application.choose_save_path">
             
             <div class="fullName">client<wbr></wbr>.application<wbr></wbr>.choose<wbr></wbr>_save<wbr></wbr>_path</div>
@@ -419,7 +779,7 @@
             <div class="type">Function</div>
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Запросить у получателя место для записи файла.</div>
+            <div class="summary">Принять путь к новому файлу или к существующей папке.</div>
           </li><li id="client.application.main">
             
             <div class="fullName">client<wbr></wbr>.application<wbr></wbr>.main</div>
@@ -452,6 +812,590 @@
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.application_test.test_exchange_key_missing_parameter">
+            
+            <div class="fullName">client<wbr></wbr>.application<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_exchange<wbr></wbr>_key<wbr></wbr>_missing<wbr></wbr>_parameter</div>
+            <div class="url">client.application_test.html#test_exchange_key_missing_parameter</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.application_test.test_exchange_key_unsupported_algorithm">
+            
+            <div class="fullName">client<wbr></wbr>.application<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_exchange<wbr></wbr>_key<wbr></wbr>_unsupported<wbr></wbr>_algorithm</div>
+            <div class="url">client.application_test.html#test_exchange_key_unsupported_algorithm</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.FileTransferError">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>File<wbr></wbr>Transfer<wbr></wbr>Error</div>
+            <div class="url">client.GUI.FileTransferError.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Exception</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Базовое исключение для ошибок валидации и передачи файлов.</div>
+          </li><li id="client.GUI.normalize_path">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.normalize<wbr></wbr>_path</div>
+            <div class="url">client.GUI.html#normalize_path</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Приводит разделители в пути к прямому слешу <tt class="rst-docutils rst-literal">/</tt>.</div>
+          </li><li id="client.GUI.validate_file_path">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.validate<wbr></wbr>_file<wbr></wbr>_path</div>
+            <div class="url">client.GUI.html#validate_file_path</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Проверяет, что файл выбран и существует на диске.</div>
+          </li><li id="client.GUI.validate_ip_address">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.validate<wbr></wbr>_ip<wbr></wbr>_address</div>
+            <div class="url">client.GUI.html#validate_ip_address</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Проверяет корректность IPv4-адреса сервера.</div>
+          </li><li id="client.GUI.clamp_progress">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.clamp<wbr></wbr>_progress</div>
+            <div class="url">client.GUI.html#clamp_progress</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Ограничивает значение прогресса в пределах от 0 до 100.</div>
+          </li><li id="client.GUI.get_drop_area_style">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.get<wbr></wbr>_drop<wbr></wbr>_area<wbr></wbr>_style</div>
+            <div class="url">client.GUI.html#get_drop_area_style</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Формирует QSS-стиль для области перетаскивания и приёма файлов.</div>
+          </li><li id="client.GUI.parse_cli_args">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.parse<wbr></wbr>_cli<wbr></wbr>_args</div>
+            <div class="url">client.GUI.html#parse_cli_args</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Разбирает аргументы командной строки при запуске приложения.</div>
+          </li><li id="client.GUI.build_unique_save_path">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.build<wbr></wbr>_unique<wbr></wbr>_save<wbr></wbr>_path</div>
+            <div class="url">client.GUI.html#build_unique_save_path</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Формирует свободный путь для сохранения файла в указанной директории.</div>
+          </li><li id="client.GUI.DropArea">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Drop<wbr></wbr>Area</div>
+            <div class="url">client.GUI.DropArea.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Class</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Область-виджет для выбора файла отправителем.</div>
+          </li><li id="client.GUI.DropArea.selected_file">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Drop<wbr></wbr>Area<wbr></wbr>.selected<wbr></wbr>_file</div>
+            <div class="url">client.GUI.DropArea.html#selected_file</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">нормализованный путь к выбранному файлу или <tt class="rst-docutils rst-literal">None</tt></div>
+          </li><li id="client.GUI.DropArea.__init__">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Drop<wbr></wbr>Area<wbr></wbr>.__init__</div>
+            <div class="url">client.GUI.DropArea.html#__init__</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Инициализирует область перетаскивания файла.</div>
+          </li><li id="client.GUI.DropArea.dragEnterEvent">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Drop<wbr></wbr>Area<wbr></wbr>.drag<wbr></wbr>Enter<wbr></wbr>Event</div>
+            <div class="url">client.GUI.DropArea.html#dragEnterEvent</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Обрабатывает вход курсора с перетаскиваемым объектом в область.</div>
+          </li><li id="client.GUI.DropArea.dragLeaveEvent">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Drop<wbr></wbr>Area<wbr></wbr>.drag<wbr></wbr>Leave<wbr></wbr>Event</div>
+            <div class="url">client.GUI.DropArea.html#dragLeaveEvent</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Восстанавливает стиль области при выходе перетаскивания за границы.</div>
+          </li><li id="client.GUI.DropArea.dropEvent">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Drop<wbr></wbr>Area<wbr></wbr>.drop<wbr></wbr>Event</div>
+            <div class="url">client.GUI.DropArea.html#dropEvent</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Обрабатывает сброс (drop) файла в область.</div>
+          </li><li id="client.GUI.DropArea.mousePressEvent">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Drop<wbr></wbr>Area<wbr></wbr>.mouse<wbr></wbr>Press<wbr></wbr>Event</div>
+            <div class="url">client.GUI.DropArea.html#mousePressEvent</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Открывает диалог выбора файла при нажатии левой кнопкой мыши.</div>
+          </li><li id="client.GUI.DropArea.open_file_dialog">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Drop<wbr></wbr>Area<wbr></wbr>.open<wbr></wbr>_file<wbr></wbr>_dialog</div>
+            <div class="url">client.GUI.DropArea.html#open_file_dialog</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Открывает стандартный диалог выбора файла.</div>
+          </li><li id="client.GUI.DropArea.set_file">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Drop<wbr></wbr>Area<wbr></wbr>.set<wbr></wbr>_file</div>
+            <div class="url">client.GUI.DropArea.html#set_file</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Нормализует путь, сохраняет выбранный файл и обновляет стиль виджета.</div>
+          </li><li id="client.GUI.ReceiveWidget">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Widget</div>
+            <div class="url">client.GUI.ReceiveWidget.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Class</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Виджет для режима приёма файлов.</div>
+          </li><li id="client.GUI.ReceiveWidget.save_dir">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Widget<wbr></wbr>.save<wbr></wbr>_dir</div>
+            <div class="url">client.GUI.ReceiveWidget.html#save_dir</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">нормализованный путь к директории сохранения файлов</div>
+          </li><li id="client.GUI.ReceiveWidget.status_label">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Widget<wbr></wbr>.status<wbr></wbr>_label</div>
+            <div class="url">client.GUI.ReceiveWidget.html#status_label</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">область отображения статуса ожидания и принятого файла</div>
+          </li><li id="client.GUI.ReceiveWidget.listen_button">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Widget<wbr></wbr>.listen<wbr></wbr>_button</div>
+            <div class="url">client.GUI.ReceiveWidget.html#listen_button</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">кнопка запуска ожидания входящего файла</div>
+          </li><li id="client.GUI.ReceiveWidget.start_listening">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Widget<wbr></wbr>.start<wbr></wbr>_listening</div>
+            <div class="url">client.GUI.ReceiveWidget.html#start_listening</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Class Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.ReceiveWidget.__init__">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Widget<wbr></wbr>.__init__</div>
+            <div class="url">client.GUI.ReceiveWidget.html#__init__</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Инициализирует виджет приёма файлов.</div>
+          </li><li id="client.GUI.ReceiveWidget.set_waiting_state">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Widget<wbr></wbr>.set<wbr></wbr>_waiting<wbr></wbr>_state</div>
+            <div class="url">client.GUI.ReceiveWidget.html#set_waiting_state</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Переводит виджет в состояние ожидания входящего предложения.</div>
+          </li><li id="client.GUI.ReceiveWidget.show_received_file">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Widget<wbr></wbr>.show<wbr></wbr>_received<wbr></wbr>_file</div>
+            <div class="url">client.GUI.ReceiveWidget.html#show_received_file</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Отображает информацию о принятом файле на вкладке «Приём».</div>
+          </li><li id="client.GUI.SendWorker">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Send<wbr></wbr>Worker</div>
+            <div class="url">client.GUI.SendWorker.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Class</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Фоновый поток для отправки файла через <code><a href="client.application.Application.html" class="internal-link" title="client.application.Application">Application</a></code>.</div>
+          </li><li id="client.GUI.SendWorker.server_ip">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Send<wbr></wbr>Worker<wbr></wbr>.server<wbr></wbr>_ip</div>
+            <div class="url">client.GUI.SendWorker.html#server_ip</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">IPv4-адрес сервера-ретранслятора</div>
+          </li><li id="client.GUI.SendWorker.port">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Send<wbr></wbr>Worker<wbr></wbr>.port</div>
+            <div class="url">client.GUI.SendWorker.html#port</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">TCP-порт сервера</div>
+          </li><li id="client.GUI.SendWorker.file_path">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Send<wbr></wbr>Worker<wbr></wbr>.file<wbr></wbr>_path</div>
+            <div class="url">client.GUI.SendWorker.html#file_path</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">путь к отправляемому файлу</div>
+          </li><li id="client.GUI.SendWorker.progress_changed">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Send<wbr></wbr>Worker<wbr></wbr>.progress<wbr></wbr>_changed</div>
+            <div class="url">client.GUI.SendWorker.html#progress_changed</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Class Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.SendWorker.finished_success">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Send<wbr></wbr>Worker<wbr></wbr>.finished<wbr></wbr>_success</div>
+            <div class="url">client.GUI.SendWorker.html#finished_success</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Class Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.SendWorker.error_occurred">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Send<wbr></wbr>Worker<wbr></wbr>.error<wbr></wbr>_occurred</div>
+            <div class="url">client.GUI.SendWorker.html#error_occurred</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Class Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.SendWorker.__init__">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Send<wbr></wbr>Worker<wbr></wbr>.__init__</div>
+            <div class="url">client.GUI.SendWorker.html#__init__</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Инициализирует поток отправки файла.</div>
+          </li><li id="client.GUI.SendWorker._emit_progress">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Send<wbr></wbr>Worker<wbr></wbr>._emit<wbr></wbr>_progress</div>
+            <div class="url">client.GUI.SendWorker.html#_emit_progress</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary">Переводит байты в проценты и отправляет сигнал обновления шкалы.</div>
+          </li><li id="client.GUI.SendWorker.run">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Send<wbr></wbr>Worker<wbr></wbr>.run</div>
+            <div class="url">client.GUI.SendWorker.html#run</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Выполняет подключение и отправку файла в отдельном потоке.</div>
+          </li><li id="client.GUI.ReceiveWorker">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Worker</div>
+            <div class="url">client.GUI.ReceiveWorker.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Class</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Фоновый поток для ожидания и приёма файла через <code><a href="client.application.Application.html" class="internal-link" title="client.application.Application">Application</a></code>.</div>
+          </li><li id="client.GUI.ReceiveWorker.server_ip">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Worker<wbr></wbr>.server<wbr></wbr>_ip</div>
+            <div class="url">client.GUI.ReceiveWorker.html#server_ip</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">IPv4-адрес сервера-ретранслятора</div>
+          </li><li id="client.GUI.ReceiveWorker.port">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Worker<wbr></wbr>.port</div>
+            <div class="url">client.GUI.ReceiveWorker.html#port</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">TCP-порт сервера</div>
+          </li><li id="client.GUI.ReceiveWorker.save_dir">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Worker<wbr></wbr>.save<wbr></wbr>_dir</div>
+            <div class="url">client.GUI.ReceiveWorker.html#save_dir</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">директория для сохранения входящих файлов</div>
+          </li><li id="client.GUI.ReceiveWorker.progress_changed">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Worker<wbr></wbr>.progress<wbr></wbr>_changed</div>
+            <div class="url">client.GUI.ReceiveWorker.html#progress_changed</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Class Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.ReceiveWorker.file_received">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Worker<wbr></wbr>.file<wbr></wbr>_received</div>
+            <div class="url">client.GUI.ReceiveWorker.html#file_received</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Class Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.ReceiveWorker.error_occurred">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Worker<wbr></wbr>.error<wbr></wbr>_occurred</div>
+            <div class="url">client.GUI.ReceiveWorker.html#error_occurred</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Class Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.ReceiveWorker.__init__">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Worker<wbr></wbr>.__init__</div>
+            <div class="url">client.GUI.ReceiveWorker.html#__init__</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Инициализирует поток приёма файла.</div>
+          </li><li id="client.GUI.ReceiveWorker._emit_progress">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Worker<wbr></wbr>._emit<wbr></wbr>_progress</div>
+            <div class="url">client.GUI.ReceiveWorker.html#_emit_progress</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary">Переводит принятые байты в проценты для шкалы прогресса.</div>
+          </li><li id="client.GUI.ReceiveWorker._choose_path">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Worker<wbr></wbr>._choose<wbr></wbr>_path</div>
+            <div class="url">client.GUI.ReceiveWorker.html#_choose_path</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary">Коллбэк выбора пути для <code><a href="client.application.Application.html#receive_file" class="internal-link" title="client.application.Application.receive_file">Application.receive_file</a></code>.</div>
+          </li><li id="client.GUI.ReceiveWorker.run">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Receive<wbr></wbr>Worker<wbr></wbr>.run</div>
+            <div class="url">client.GUI.ReceiveWorker.html#run</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Ожидает входящий файл от сервера и сохраняет его на диск.</div>
+          </li><li id="client.GUI.MainWindow">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window</div>
+            <div class="url">client.GUI.MainWindow.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Class</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Главное окно приложения «Файлообменник».</div>
+          </li><li id="client.GUI.MainWindow.save_dir">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.save<wbr></wbr>_dir</div>
+            <div class="url">client.GUI.MainWindow.html#save_dir</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">нормализованный путь к папке сохранения принятых файлов</div>
+          </li><li id="client.GUI.MainWindow.server_ip_input">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.server<wbr></wbr>_ip<wbr></wbr>_input</div>
+            <div class="url">client.GUI.MainWindow.html#server_ip_input</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">единое поле ввода IPv4-адреса сервера</div>
+          </li><li id="client.GUI.MainWindow.__init__">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.__init__</div>
+            <div class="url">client.GUI.MainWindow.html#__init__</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Создаёт и компонует все элементы интерфейса главного окна.</div>
+          </li><li id="client.GUI.MainWindow.encryption_combo">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.encryption<wbr></wbr>_combo</div>
+            <div class="url">client.GUI.MainWindow.html#encryption_combo</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.MainWindow.ip_label">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.ip<wbr></wbr>_label</div>
+            <div class="url">client.GUI.MainWindow.html#ip_label</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.MainWindow.btn_mode_send">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.btn<wbr></wbr>_mode<wbr></wbr>_send</div>
+            <div class="url">client.GUI.MainWindow.html#btn_mode_send</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.MainWindow.btn_mode_receive">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.btn<wbr></wbr>_mode<wbr></wbr>_receive</div>
+            <div class="url">client.GUI.MainWindow.html#btn_mode_receive</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.MainWindow.progress_bar">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.progress<wbr></wbr>_bar</div>
+            <div class="url">client.GUI.MainWindow.html#progress_bar</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.MainWindow.stack">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.stack</div>
+            <div class="url">client.GUI.MainWindow.html#stack</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.MainWindow.drop_area">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.drop<wbr></wbr>_area</div>
+            <div class="url">client.GUI.MainWindow.html#drop_area</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.MainWindow.confirm_button">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.confirm<wbr></wbr>_button</div>
+            <div class="url">client.GUI.MainWindow.html#confirm_button</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.MainWindow.receive_page">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.receive<wbr></wbr>_page</div>
+            <div class="url">client.GUI.MainWindow.html#receive_page</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.MainWindow.send_worker">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.send<wbr></wbr>_worker</div>
+            <div class="url">client.GUI.MainWindow.html#send_worker</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.MainWindow.receive_worker">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.receive<wbr></wbr>_worker</div>
+            <div class="url">client.GUI.MainWindow.html#receive_worker</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Instance Variable</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.GUI.MainWindow.switch_mode">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.switch<wbr></wbr>_mode</div>
+            <div class="url">client.GUI.MainWindow.html#switch_mode</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Переключает активную страницу стека и состояние кнопок режимов.</div>
+          </li><li id="client.GUI.MainWindow.set_progress">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.set<wbr></wbr>_progress</div>
+            <div class="url">client.GUI.MainWindow.html#set_progress</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Устанавливает значение индикатора прогресса в диапазоне.</div>
+          </li><li id="client.GUI.MainWindow.get_selected_algorithm">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.get<wbr></wbr>_selected<wbr></wbr>_algorithm</div>
+            <div class="url">client.GUI.MainWindow.html#get_selected_algorithm</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Возвращает выбранный пользователем алгоритм шифрования.</div>
+          </li><li id="client.GUI.MainWindow.on_confirm">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.on<wbr></wbr>_confirm</div>
+            <div class="url">client.GUI.MainWindow.html#on_confirm</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Валидирует параметры и запускает фоновую отправку файла.</div>
+          </li><li id="client.GUI.MainWindow.start_receiving">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.start<wbr></wbr>_receiving</div>
+            <div class="url">client.GUI.MainWindow.html#start_receiving</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Запускает фоновый поток ожидания входящего файла с сервера.</div>
+          </li><li id="client.GUI.MainWindow.on_send_finished">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.on<wbr></wbr>_send<wbr></wbr>_finished</div>
+            <div class="url">client.GUI.MainWindow.html#on_send_finished</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Обрабатывает успешное завершение передачи файла.</div>
+          </li><li id="client.GUI.MainWindow.on_receive_finished">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.on<wbr></wbr>_receive<wbr></wbr>_finished</div>
+            <div class="url">client.GUI.MainWindow.html#on_receive_finished</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Обрабатывает успешное сохранение входящего файла.</div>
+          </li><li id="client.GUI.MainWindow.on_transfer_error">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.on<wbr></wbr>_transfer<wbr></wbr>_error</div>
+            <div class="url">client.GUI.MainWindow.html#on_transfer_error</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Отображает ошибку сетевой передачи и восстанавливает состояние UI.</div>
+          </li><li id="client.GUI.MainWindow.get_local_ip">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.<wbr></wbr>Main<wbr></wbr>Window<wbr></wbr>.get<wbr></wbr>_local<wbr></wbr>_ip</div>
+            <div class="url">client.GUI.MainWindow.html#get_local_ip</div>
+            <div class="type">Function</div>
+            <div class="kind">Static Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Определяет локальный IPv4-адрес машины.</div>
+          </li><li id="client.GUI.main">
+            
+            <div class="fullName">client<wbr></wbr>.GUI<wbr></wbr>.main</div>
+            <div class="url">client.GUI.html#main</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Точка входа в приложение при запуске из консоли.</div>
           </li><li id="client.network_test.test_connect">
             
             <div class="fullName">client<wbr></wbr>.network<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_connect</div>
@@ -468,6 +1412,158 @@
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.test_gui.ROOT_DIR">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.ROOT<wbr></wbr>_DIR</div>
+            <div class="url">client.test_gui.html#ROOT_DIR</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Constant</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="client.test_gui.TestNormalizePath">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Normalize<wbr></wbr>Path</div>
+            <div class="url">client.test_gui.TestNormalizePath.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Class</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Тесты для функции <tt class="rst-docutils rst-literal">normalize_path</tt>.</div>
+          </li><li id="client.test_gui.TestNormalizePath.test_positive_unix_and_windows_separators">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Normalize<wbr></wbr>Path<wbr></wbr>.test<wbr></wbr>_positive<wbr></wbr>_unix<wbr></wbr>_and<wbr></wbr>_windows<wbr></wbr>_separators</div>
+            <div class="url">client.test_gui.TestNormalizePath.html#test_positive_unix_and_windows_separators</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Положительный сценарий: замена обратных слешей на прямые.</div>
+          </li><li id="client.test_gui.TestNormalizePath.test_negative_invalid_type">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Normalize<wbr></wbr>Path<wbr></wbr>.test<wbr></wbr>_negative<wbr></wbr>_invalid<wbr></wbr>_type</div>
+            <div class="url">client.test_gui.TestNormalizePath.html#test_negative_invalid_type</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Отрицательный сценарий: передача некорректного типа (None).</div>
+          </li><li id="client.test_gui.TestValidateFilePath">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Validate<wbr></wbr>File<wbr></wbr>Path</div>
+            <div class="url">client.test_gui.TestValidateFilePath.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Class</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Тесты для функции <tt class="rst-docutils rst-literal">validate_file_path</tt>.</div>
+          </li><li id="client.test_gui.TestValidateFilePath.test_positive_existing_file">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Validate<wbr></wbr>File<wbr></wbr>Path<wbr></wbr>.test<wbr></wbr>_positive<wbr></wbr>_existing<wbr></wbr>_file</div>
+            <div class="url">client.test_gui.TestValidateFilePath.html#test_positive_existing_file</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Положительный сценарий: файл существует и путь нормализован.</div>
+          </li><li id="client.test_gui.TestValidateFilePath.test_negative_empty_path">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Validate<wbr></wbr>File<wbr></wbr>Path<wbr></wbr>.test<wbr></wbr>_negative<wbr></wbr>_empty<wbr></wbr>_path</div>
+            <div class="url">client.test_gui.TestValidateFilePath.html#test_negative_empty_path</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Отрицательный сценарий: передана пустая строка или None.</div>
+          </li><li id="client.test_gui.TestValidateFilePath.test_negative_nonexistent_file">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Validate<wbr></wbr>File<wbr></wbr>Path<wbr></wbr>.test<wbr></wbr>_negative<wbr></wbr>_nonexistent<wbr></wbr>_file</div>
+            <div class="url">client.test_gui.TestValidateFilePath.html#test_negative_nonexistent_file</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Отрицательный сценарий: файл по указанному пути не существует.</div>
+          </li><li id="client.test_gui.TestValidateIpAddress">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Validate<wbr></wbr>Ip<wbr></wbr>Address</div>
+            <div class="url">client.test_gui.TestValidateIpAddress.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Class</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Тесты для функции <tt class="rst-docutils rst-literal">validate_ip_address</tt>.</div>
+          </li><li id="client.test_gui.TestValidateIpAddress.test_positive_valid_ip_with_spaces">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Validate<wbr></wbr>Ip<wbr></wbr>Address<wbr></wbr>.test<wbr></wbr>_positive<wbr></wbr>_valid<wbr></wbr>_ip<wbr></wbr>_with<wbr></wbr>_spaces</div>
+            <div class="url">client.test_gui.TestValidateIpAddress.html#test_positive_valid_ip_with_spaces</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Положительный сценарий: корректный IPv4-адрес с пробелами.</div>
+          </li><li id="client.test_gui.TestValidateIpAddress.test_negative_empty_ip">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Validate<wbr></wbr>Ip<wbr></wbr>Address<wbr></wbr>.test<wbr></wbr>_negative<wbr></wbr>_empty<wbr></wbr>_ip</div>
+            <div class="url">client.test_gui.TestValidateIpAddress.html#test_negative_empty_ip</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Отрицательный сценарий: пустая строка вместо IP-адреса.</div>
+          </li><li id="client.test_gui.TestValidateIpAddress.test_negative_invalid_ip_format">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Validate<wbr></wbr>Ip<wbr></wbr>Address<wbr></wbr>.test<wbr></wbr>_negative<wbr></wbr>_invalid<wbr></wbr>_ip<wbr></wbr>_format</div>
+            <div class="url">client.test_gui.TestValidateIpAddress.html#test_negative_invalid_ip_format</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Отрицательный сценарий: некорректный формат IP-адреса.</div>
+          </li><li id="client.test_gui.TestClampProgress">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Clamp<wbr></wbr>Progress</div>
+            <div class="url">client.test_gui.TestClampProgress.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Class</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Тесты для функции <tt class="rst-docutils rst-literal">clamp_progress</tt>.</div>
+          </li><li id="client.test_gui.TestClampProgress.test_positive_within_bounds">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Clamp<wbr></wbr>Progress<wbr></wbr>.test<wbr></wbr>_positive<wbr></wbr>_within<wbr></wbr>_bounds</div>
+            <div class="url">client.test_gui.TestClampProgress.html#test_positive_within_bounds</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Положительный сценарий: значения внутри диапазона [0, 100].</div>
+          </li><li id="client.test_gui.TestClampProgress.test_negative_out_of_bounds">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Clamp<wbr></wbr>Progress<wbr></wbr>.test<wbr></wbr>_negative<wbr></wbr>_out<wbr></wbr>_of<wbr></wbr>_bounds</div>
+            <div class="url">client.test_gui.TestClampProgress.html#test_negative_out_of_bounds</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Отрицательный сценарий: значения меньше 0 и больше 100.</div>
+          </li><li id="client.test_gui.TestParseCliArgs">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Parse<wbr></wbr>Cli<wbr></wbr>Args</div>
+            <div class="url">client.test_gui.TestParseCliArgs.html</div>
+            <div class="type">Class</div>
+            <div class="kind">Class</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Тесты для функции <tt class="rst-docutils rst-literal">parse_cli_args</tt>.</div>
+          </li><li id="client.test_gui.TestParseCliArgs.test_positive_custom_arguments">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Parse<wbr></wbr>Cli<wbr></wbr>Args<wbr></wbr>.test<wbr></wbr>_positive<wbr></wbr>_custom<wbr></wbr>_arguments</div>
+            <div class="url">client.test_gui.TestParseCliArgs.html#test_positive_custom_arguments</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Положительный сценарий: передача пользовательских путей.</div>
+          </li><li id="client.test_gui.TestParseCliArgs.test_positive_default_arguments">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Parse<wbr></wbr>Cli<wbr></wbr>Args<wbr></wbr>.test<wbr></wbr>_positive<wbr></wbr>_default<wbr></wbr>_arguments</div>
+            <div class="url">client.test_gui.TestParseCliArgs.html#test_positive_default_arguments</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Положительный сценарий: значения аргументов по умолчанию.</div>
+          </li><li id="client.test_gui.TestParseCliArgs.test_negative_unknown_argument">
+            
+            <div class="fullName">client<wbr></wbr>.test<wbr></wbr>_gui<wbr></wbr>.<wbr></wbr>Test<wbr></wbr>Parse<wbr></wbr>Cli<wbr></wbr>Args<wbr></wbr>.test<wbr></wbr>_negative<wbr></wbr>_unknown<wbr></wbr>_argument</div>
+            <div class="url">client.test_gui.TestParseCliArgs.html#test_negative_unknown_argument</div>
+            <div class="type">Function</div>
+            <div class="kind">Method</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Отрицательный сценарий: передача неизвестного флага CLI.</div>
           </li><li id="server.relay.BUFFER_SIZE">
             
             <div class="fullName">server<wbr></wbr>.relay<wbr></wbr>.BUFFER<wbr></wbr>_SIZE</div>
@@ -515,7 +1611,7 @@
             <div class="type">Attribute</div>
             <div class="kind">Instance Variable</div>
             <div class="privacy">PUBLIC</div>
-            <div class="summary">Для каждого сокета хранит IP-адрес и порт клиента.</div>
+            <div class="summary">Адрес и порт клиента для каждого сокета.</div>
           </li><li id="server.relay.Server.sock">
             
             <div class="fullName">server<wbr></wbr>.relay<wbr></wbr>.<wbr></wbr>Server<wbr></wbr>.sock</div>
@@ -604,6 +1700,14 @@
             <div class="kind">Method</div>
             <div class="privacy">PUBLIC</div>
             <div class="summary">Закрыть клиентские и слушающий сокеты.</div>
+          </li><li id="server.relay.main">
+            
+            <div class="fullName">server<wbr></wbr>.relay<wbr></wbr>.main</div>
+            <div class="url">server.relay.html#main</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Запустить ретранслятор и закрыть сокеты при остановке.</div>
           </li><li id="server.relay_test.connected_pair">
             
             <div class="fullName">server<wbr></wbr>.relay<wbr></wbr>_test<wbr></wbr>.connected<wbr></wbr>_pair</div>
@@ -624,6 +1728,198 @@
             
             <div class="fullName">server<wbr></wbr>.relay<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_relay<wbr></wbr>_data<wbr></wbr>_after<wbr></wbr>_disconnect</div>
             <div class="url">server.relay_test.html#test_relay_data_after_disconnect</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_dh_key_exchange">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_dh<wbr></wbr>_key<wbr></wbr>_exchange</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_dh_key_exchange</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_generate_diffie_hellman_params">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_generate<wbr></wbr>_diffie<wbr></wbr>_hellman<wbr></wbr>_params</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_generate_diffie_hellman_params</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_generate_public_key">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_generate<wbr></wbr>_public<wbr></wbr>_key</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_generate_public_key</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_generate_shared_key">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_generate<wbr></wbr>_shared<wbr></wbr>_key</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_generate_shared_key</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_negative_generate_diffie_hellman_params">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_negative<wbr></wbr>_generate<wbr></wbr>_diffie<wbr></wbr>_hellman<wbr></wbr>_params</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_negative_generate_diffie_hellman_params</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_negative_generate_shared_key_out_of_range">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_negative<wbr></wbr>_generate<wbr></wbr>_shared<wbr></wbr>_key<wbr></wbr>_out<wbr></wbr>_of<wbr></wbr>_range</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_negative_generate_shared_key_out_of_range</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_inverse_mod_standard">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_inverse<wbr></wbr>_mod<wbr></wbr>_standard</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_inverse_mod_standard</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_inverse_mod_negative_input">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_inverse<wbr></wbr>_mod<wbr></wbr>_negative<wbr></wbr>_input</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_inverse_mod_negative_input</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_inverse_mod_zero_raises">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_inverse<wbr></wbr>_mod<wbr></wbr>_zero<wbr></wbr>_raises</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_inverse_mod_zero_raises</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_point_add_with_infinite_o">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_point<wbr></wbr>_add<wbr></wbr>_with<wbr></wbr>_infinite<wbr></wbr>_o</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_point_add_with_infinite_o</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_point_add_with_opposite_points">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_point<wbr></wbr>_add<wbr></wbr>_with<wbr></wbr>_opposite<wbr></wbr>_points</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_point_add_with_opposite_points</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_point_add_commutative">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_point<wbr></wbr>_add<wbr></wbr>_commutative</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_point_add_commutative</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_point_mult_matches_repeated_addition">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_point<wbr></wbr>_mult<wbr></wbr>_matches<wbr></wbr>_repeated<wbr></wbr>_addition</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_point_mult_matches_repeated_addition</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_point_mult_edge_cases">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_point<wbr></wbr>_mult<wbr></wbr>_edge<wbr></wbr>_cases</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_point_mult_edge_cases</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_is_on_curve_invalid_point">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_is<wbr></wbr>_on<wbr></wbr>_curve<wbr></wbr>_invalid<wbr></wbr>_point</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_is_on_curve_invalid_point</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_is_on_curve_point_at_infinity">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_is<wbr></wbr>_on<wbr></wbr>_curve<wbr></wbr>_point<wbr></wbr>_at<wbr></wbr>_infinity</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_is_on_curve_point_at_infinity</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_is_on_curve_malformed_input_returns_false">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_is<wbr></wbr>_on<wbr></wbr>_curve<wbr></wbr>_malformed<wbr></wbr>_input<wbr></wbr>_returns<wbr></wbr>_false</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_is_on_curve_malformed_input_returns_false</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary">Безопасный предикат: любые «кривые» входы -&gt; False, без исключений.</div>
+          </li><li id="crypto.diffie_hellman_test.test_point_mult_ecdh_commutativity_and_order">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_point<wbr></wbr>_mult<wbr></wbr>_ecdh<wbr></wbr>_commutativity<wbr></wbr>_and<wbr></wbr>_order</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_point_mult_ecdh_commutativity_and_order</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_is_on_curve_secp256k1_generator">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_is<wbr></wbr>_on<wbr></wbr>_curve<wbr></wbr>_secp256k1<wbr></wbr>_generator</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_is_on_curve_secp256k1_generator</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_generate_curve_parameters_bits_too_large_raises">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_generate<wbr></wbr>_curve<wbr></wbr>_parameters<wbr></wbr>_bits<wbr></wbr>_too<wbr></wbr>_large<wbr></wbr>_raises</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_generate_curve_parameters_bits_too_large_raises</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_generate_curve_parameters_bits_too_small_raises">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_generate<wbr></wbr>_curve<wbr></wbr>_parameters<wbr></wbr>_bits<wbr></wbr>_too<wbr></wbr>_small<wbr></wbr>_raises</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_generate_curve_parameters_bits_too_small_raises</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_ecdh_key_exchange">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_ecdh<wbr></wbr>_key<wbr></wbr>_exchange</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_ecdh_key_exchange</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_generate_shared_secret_invalid_point_raises">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_generate<wbr></wbr>_shared<wbr></wbr>_secret<wbr></wbr>_invalid<wbr></wbr>_point<wbr></wbr>_raises</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_generate_shared_secret_invalid_point_raises</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PUBLIC</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="crypto.diffie_hellman_test.test_generate_shared_secret_point_at_infinity_raises">
+            
+            <div class="fullName">crypto<wbr></wbr>.diffie<wbr></wbr>_hellman<wbr></wbr>_test<wbr></wbr>.test<wbr></wbr>_generate<wbr></wbr>_shared<wbr></wbr>_secret<wbr></wbr>_point<wbr></wbr>_at<wbr></wbr>_infinity<wbr></wbr>_raises</div>
+            <div class="url">crypto.diffie_hellman_test.html#test_generate_shared_secret_point_at_infinity_raises</div>
             <div class="type">Function</div>
             <div class="kind">Function</div>
             <div class="privacy">PUBLIC</div>
