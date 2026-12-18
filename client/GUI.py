@@ -315,13 +315,15 @@ class SendWorker(QThread):
     :vartype port: int
     :ivar file_path: путь к отправляемому файлу
     :vartype file_path: str
+    :ivar algorithm: ключ алгоритма обмена ключами
+    :vartype algorithm: str
     """
 
     progress_changed = pyqtSignal(int)
     finished_success = pyqtSignal(int)
     error_occurred = pyqtSignal(str)
 
-    def __init__(self, server_ip: str, port: int, file_path: str):
+    def __init__(self, server_ip: str, port: int, file_path: str, algorithm="CLASSIC"):
         """
         Инициализирует поток отправки файла.
 
@@ -331,11 +333,14 @@ class SendWorker(QThread):
         :type port: int
         :param file_path: путь к локальному файлу
         :type file_path: str
+        :param algorithm: ключ алгоритма шифрования
+        :type algorithm: str
         """
         super().__init__()
         self.server_ip = server_ip
         self.port = port
         self.file_path = file_path
+        self.algorithm = algorithm
 
     def _emit_progress(self, sent: int, total: int):
         """Переводит байты в проценты и отправляет сигнал обновления шкалы."""
@@ -348,7 +353,7 @@ class SendWorker(QThread):
         try:
             with network.sock:
                 network.connect()
-                app = Application(network)
+                app = Application(network, algorithm=self.algorithm, is_initiator=True)
                 sent_bytes = app.send_file(
                     self.file_path, progress=self._emit_progress
                 )
@@ -367,13 +372,15 @@ class ReceiveWorker(QThread):
     :vartype port: int
     :ivar save_dir: директория для сохранения входящих файлов
     :vartype save_dir: str
+    :ivar algorithm: ключ алгоритма обмена ключами
+    :vartype algorithm: str
     """
 
     progress_changed = pyqtSignal(int)
     file_received = pyqtSignal(str, str)
     error_occurred = pyqtSignal(str)
 
-    def __init__(self, server_ip: str, port: int, save_dir: str):
+    def __init__(self, server_ip: str, port: int, save_dir: str, algorithm: str = "CLASSIC"):
         """
         Инициализирует поток приёма файла.
 
@@ -383,11 +390,14 @@ class ReceiveWorker(QThread):
         :type port: int
         :param save_dir: папка для сохранения файлов
         :type save_dir: str
+        :param algorithm: ключ алгоритма шифрования
+        :type algorithm: str
         """
         super().__init__()
         self.server_ip = server_ip
         self.port = port
         self.save_dir = save_dir
+        self.algorithm = algorithm
 
     def _emit_progress(self, received: int, total: int):
         """Переводит принятые байты в проценты для шкалы прогресса."""
@@ -404,7 +414,8 @@ class ReceiveWorker(QThread):
         try:
             with network.sock:
                 network.connect()
-                app = Application(network)
+                app = Application(network, algorithm=self.algorithm,
+                          is_initiator=True)
                 saved_path = app.receive_file(
                     choose_path=self._choose_path,
                     progress=self._emit_progress,
@@ -544,10 +555,10 @@ class MainWindow(QMainWindow):
         """
         Возвращает выбранный пользователем алгоритм шифрования.
 
-        :return: название выбранного алгоритма
+        :return: название выбранного алгоритма ("CLASSIC" или "ECDH")
         :rtype: str
         """
-        return self.encryption_combo.currentText()
+        return self.encryption_combo.currentData()
 
     def on_confirm(self):
         """Валидирует параметры и запускает фоновую отправку файла."""
@@ -560,7 +571,8 @@ class MainWindow(QMainWindow):
 
         self.confirm_button.setEnabled(False)
         self.set_progress(0)
-        self.send_worker = SendWorker(server_ip, 5001, file_path)
+        algorithm = self.get_selected_algorithm()
+        self.send_worker = SendWorker(server_ip, 5001, file_path, algorithm=algorithm)
         self.send_worker.progress_changed.connect(self.set_progress)
         self.send_worker.finished_success.connect(self.on_send_finished)
         self.send_worker.error_occurred.connect(self.on_transfer_error)
@@ -576,10 +588,12 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "Ошибка", str(exc))
             return
 
+        algorithm = self.get_selected_algorithm()
+
         self.receive_page.listen_button.setEnabled(False)
         self.receive_page.set_waiting_state()
         self.set_progress(0)
-        self.receive_worker = ReceiveWorker(server_ip, 5001, self.save_dir)
+        self.receive_worker = ReceiveWorker(server_ip, 5001, self.save_dir, algorithm=algorithm)
         self.receive_worker.progress_changed.connect(self.set_progress)
         self.receive_worker.file_received.connect(self.on_receive_finished)
         self.receive_worker.error_occurred.connect(self.on_transfer_error)
