@@ -32,7 +32,7 @@
       
       <div class="navlinks">
         <span class="navbar-brand">
-          crypto/client/protocol/server <a href="index.html">API Documentation</a>
+          server/crypto/protocol/client <a href="index.html">API Documentation</a>
         </span>
 
         <a href="moduleIndex.html">
@@ -200,6 +200,26 @@
         
 
         
+            <div class="itemName"><code><a href="#algorithm" class="internal-link" title="client.application.Application.algorithm">algorithm</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#is_initiator" class="internal-link" title="client.application.Application.is_initiator">is<wbr></wbr>_initiator</a></code>
+            </div>
+        
+
+    </li><li class="">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#network" class="internal-link" title="client.application.Application.network">network</a></code>
             </div>
         
@@ -273,6 +293,16 @@
             </div>
         
 
+    </li><li class="">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="client.application.html#read_console_path" class="internal-link" title="client.application.read_console_path">read<wbr></wbr>_console<wbr></wbr>_path</a></code>
+            </div>
+        
+
     </li>
 </ul> 
 
@@ -328,11 +358,11 @@
         </div>
 
         <div class="extrasDocstring">
-          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">Application</span>:</code></p><p>Constructor: <code><a href="#__init__" class="internal-link" title="client.application.Application.__init__">Application(network)</a></code></p><p><a href="classIndex.html#client.application.Application">View In Hierarchy</a></p>
+          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">Application</span>:</code></p><p>Constructor: <code><a href="#__init__" class="internal-link" title="client.application.Application.__init__">Application(network, algorithm, is_initiator)</a></code></p><p><a href="classIndex.html#client.application.Application">View In Hierarchy</a></p>
         </div>
 
         <div class="moduleDocstring">
-          <div><p>Отправляет и принимает файлы. Умеет обмениваться открытыми ключами.</p></div>
+          <div><p>Управляет отправкой и приёмом файлов.</p></div>
         </div>
 
         <div id="split-tables">
@@ -348,7 +378,7 @@
     
     <td>Method</td>
     <td><code><a href="#exchange_key" class="internal-link" title="client.application.Application.exchange_key">exchange<wbr></wbr>_key</a></code></td>
-    <td>Обменяться открытыми ключами. Оба клиента вызывают этот метод.</td>
+    <td>Обменяться открытыми ключами и получить общий AES-ключ.</td>
   </tr><tr class="method">
     
     <td>Method</td>
@@ -368,12 +398,22 @@
     
     <td>Method</td>
     <td><code><a href="#write_chunks" class="internal-link" title="client.application.Application.write_chunks">write<wbr></wbr>_chunks</a></code></td>
-    <td>Записать части файла и проверить его итоговый размер.</td>
+    <td>Расшифровать и записать части файла, проверяя размер.</td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#algorithm" class="internal-link" title="client.application.Application.algorithm">algorithm</a></code></td>
+    <td>Название алгоритма обмена ключами.</td>
+  </tr><tr class="instancevariable">
+    
+    <td>Instance Variable</td>
+    <td><code><a href="#is_initiator" class="internal-link" title="client.application.Application.is_initiator">is<wbr></wbr>_initiator</a></code></td>
+    <td>True у инициатора обмена, False у ответчика.</td>
   </tr><tr class="instancevariable">
     
     <td>Instance Variable</td>
     <td><code><a href="#network" class="internal-link" title="client.application.Application.network">network</a></code></td>
-    <td>Клиент, через который приложение общается с собеседником.</td>
+    <td>Клиент для обмена сообщениями с собеседником.</td>
   </tr>
 </table>
           
@@ -394,7 +434,7 @@
   <div class="functionHeader">
     
     
-    <span class="py-keyword">def</span>&#160;<span class="py-defname">__init__</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">network</span>):</span>
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">__init__</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">network, </span><span class="rst-sig-param">algorithm: <code>str</code> = <span class="rst-variable-quote">'</span><span class="rst-variable-string">CLASSIC</span><span class="rst-variable-quote">'</span>, </span><span class="rst-sig-param">is_initiator: <code>bool</code> = False</span>):</span>
     
     <a class="headerLink" href="#__init__" title="client.application.Application.__init__">
       
@@ -404,7 +444,10 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Привязать приложение к сетевому клиенту.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">network</span></td><td class="fieldArgDesc">Клиент с методами send_packet и receive_packet.</td></tr></table></div>
+    <div><p>Привязать приложение к сетевому клиенту.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">network:</span>client.network.Client</td><td class="fieldArgDesc">Сетевой клиент с методами <tt class="rst-docutils rst-literal">send_packet</tt> и
+<tt class="rst-docutils rst-literal">receive_packet</tt>.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">algorithm:</span>str</td><td class="fieldArgDesc">Алгоритм обмена ключами. Сейчас поддерживается
+<tt class="rst-docutils rst-literal">"CLASSIC"</tt>.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">is<wbr></wbr>_initiator:</span>bool</td><td class="fieldArgDesc">Роль стороны в обмене ключами: <tt class="rst-docutils rst-literal">True</tt> —
+инициатор, <tt class="rst-docutils rst-literal">False</tt> — ответчик.</td></tr></table></div>
   </div>
 </div><div class="basemethod">
   
@@ -418,7 +461,7 @@
   <div class="functionHeader">
     
     
-    <span class="py-keyword">def</span>&#160;<span class="py-defname">exchange_key</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">dh</span>):</span>
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">exchange_key</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">algorithm: <code>str | None</code> = None</span>):</span>
     
     <a class="headerLink" href="#exchange_key" title="client.application.Application.exchange_key">
       
@@ -428,7 +471,21 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Обменяться открытыми ключами. Оба клиента вызывают этот метод.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">dh</span></td><td class="fieldArgDesc">Модуль команды crypto.diffie_hellman с классическим DH.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Общий ключ для AES. Каждый клиент вычисляет его у себя.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Собеседник прислал неверный открытый ключ.</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Соединение прервано.</td></tr></table></div>
+    <div><p>Обменяться открытыми ключами и получить общий AES-ключ.</p>
+<p>Обе стороны вызывают метод одновременно. Инициатор
+(<code><a href="#is_initiator" class="internal-link" title="client.application.Application.is_initiator">is_initiator</a></code> = <tt class="rst-docutils rst-literal">True</tt>) первым отправляет параметры
+Диффи-Хеллмана (простое число, генератор и свой открытый ключ) в
+сообщении <tt class="rst-docutils rst-literal">recipients_data</tt>. Ответчик ждёт <tt class="rst-docutils rst-literal">recipients_data</tt>,
+вычисляет свой открытый ключ и отправляет его обратно в
+<tt class="rst-docutils rst-literal">senders_data</tt>. Затем каждая сторона вычисляет общий секрет и
+выводит из него 32-байтовый AES-ключ с помощью
+<code><a href="crypto.diffie_hellman.html#derive_aes_key" class="internal-link">crypto.diffie_hellman.derive_aes_key</a></code>.</p>
+<table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">algorithm:</span>str | None</td><td class="fieldArgDesc">Алгоритм обмена ключами. Сейчас поддерживается
+<tt class="rst-docutils rst-literal">"CLASSIC"</tt>. Если <tt class="rst-docutils rst-literal">None</tt>, используется значение
+<code><a href="#algorithm" class="internal-link" title="client.application.Application.algorithm">algorithm</a></code>, заданное при создании экземпляра.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td class="fieldArgContainer">bytes</td><td class="fieldArgDesc">Общий ключ для AES в виде 32 байтов.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Алгоритм не поддерживается, получены
+некорректные параметры или открытый ключ собеседника, либо не
+удалось согласовать общий секрет
+(<code><a href="crypto.diffie_hellman.DHKeyExchangeError.html" class="internal-link">crypto.diffie_hellman.DHKeyExchangeError</a></code>).</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Соединение прервано во время обмена.</td></tr></table></div>
   </div>
 </div><div class="basemethod">
   
@@ -452,8 +509,9 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Предложить выбор места и сохранить файл под выбранным именем.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">choose<wbr></wbr>_path</span></td><td class="fieldArgDesc">Функция (имя, размер), возвращающая новый путь.
-Пустая строка или None означает отказ. Занятый путь даёт ошибку.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">progress</span></td><td class="fieldArgDesc">Функция progress(записано байт, размер) или None.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Путь, который вернула функция выбора места сохранения.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="client.application.TransferDeclined.html" class="internal-link" title="client.application.TransferDeclined">TransferDeclined</a></code></td><td>Пользователь отменил выбор пути.</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Ошибка записи или соединения.</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Неверные метаданные, тип или объём данных.</td></tr></table></div>
+    <div><p>Предложить выбор места и сохранить файл под выбранным именем.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">choose<wbr></wbr>_path</span></td><td class="fieldArgDesc">Выбирает путь по имени и размеру файла.
+Если путь занят, запрашивается другой. Пустой путь — отказ.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">progress</span></td><td class="fieldArgDesc">Обработчик прогресса или None. Получает число
+записанных байтов и общий размер файла.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Путь, который вернула функция выбора места сохранения.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="client.application.TransferDeclined.html" class="internal-link" title="client.application.TransferDeclined">TransferDeclined</a></code></td><td>Пользователь отменил выбор пути.</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Ошибка записи или соединения.</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Ошибка заголовка или данных передачи.</td></tr></table></div>
   </div>
 </div><div class="basemethod">
   
@@ -477,7 +535,8 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Предложить файл, передать его частями и дождаться записи.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">path</span></td><td class="fieldArgDesc">Выбранный отправителем путь к исходному файлу.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">progress</span></td><td class="fieldArgDesc">Функция progress(отправлено байт, размер) или None.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Количество байтов в сохранённом файле.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="client.application.TransferDeclined.html" class="internal-link" title="client.application.TransferDeclined">TransferDeclined</a></code></td><td>Пользователь отменил получение.</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Ошибка файла или соединения.</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Ошибка в ответе собеседника.</td></tr></table></div>
+    <div><p>Предложить файл, передать его частями и дождаться записи.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">path</span></td><td class="fieldArgDesc">Выбранный отправителем путь к исходному файлу.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">progress</span></td><td class="fieldArgDesc">Обработчик прогресса или None. Получает число
+отправленных байтов и общий размер файла.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Количество байтов в сохранённом файле.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="client.application.TransferDeclined.html" class="internal-link" title="client.application.TransferDeclined">TransferDeclined</a></code></td><td>Пользователь отменил получение.</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Ошибка файла или соединения.</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Ошибка в ответе собеседника.</td></tr></table></div>
   </div>
 </div><div class="basemethod">
   
@@ -515,7 +574,7 @@
   <div class="functionHeader">
     
     
-    <span class="py-keyword">def</span>&#160;<span class="py-defname">write_chunks</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">target, </span><span class="rst-sig-param">size, </span><span class="rst-sig-param">progress</span>):</span>
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">write_chunks</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">target, </span><span class="rst-sig-param">size, </span><span class="rst-sig-param">key, </span><span class="rst-sig-param">progress</span>):</span>
     
     <a class="headerLink" href="#write_chunks" title="client.application.Application.write_chunks">
       
@@ -525,7 +584,56 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Записать части файла и проверить его итоговый размер.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">target</span></td><td class="fieldArgDesc">Открытый двоичный файл для записи.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">size</span></td><td class="fieldArgDesc">Объявленный отправителем размер в байтах.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">progress</span></td><td class="fieldArgDesc">Функция progress(записано байт, размер) или None.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Части файла расходятся с предложением.</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Ошибка записи или соединения.</td></tr></table></div>
+    <div><p>Расшифровать и записать части файла, проверяя размер.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">target</span></td><td class="fieldArgDesc">Открытый двоичный файл для записи.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">size</span></td><td class="fieldArgDesc">Объявленный отправителем размер в байтах.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">key</span></td><td class="fieldArgDesc">Общий ключ в строковом формате текущего модуля AES.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">progress</span></td><td class="fieldArgDesc">Обработчик прогресса или None. Получает число
+записанных байтов и общий размер файла.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Части файла расходятся с предложением.</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Ошибка записи или соединения.</td></tr></table></div>
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="client.application.Application.algorithm">
+    
+  </a>
+  <a name="algorithm">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">algorithm</span> =
+    
+    <a class="headerLink" href="#algorithm" title="client.application.Application.algorithm">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p>Название алгоритма обмена ключами.</p></div>
+    
+  </div>
+</div><div class="baseinstancevariable">
+  
+  
+  <a name="client.application.Application.is_initiator">
+    
+  </a>
+  <a name="is_initiator">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">is_initiator</span>: <code>bool</code> =
+    
+    <a class="headerLink" href="#is_initiator" title="client.application.Application.is_initiator">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p>True у инициатора обмена, False у ответчика.</p></div>
+    
   </div>
 </div><div class="baseinstancevariable">
   
@@ -548,7 +656,7 @@
   </div>
   <div class="functionBody">
     
-    <div><p>Клиент, через который приложение общается с собеседником.</p></div>
+    <div><p>Клиент для обмена сообщениями с собеседником.</p></div>
     
   </div>
 </div>
@@ -561,9 +669,9 @@
 
   
   <div class="container-fluid">
-    <a href="index.html">API Documentation</a> for crypto/client/protocol/server,
+    <a href="index.html">API Documentation</a> for server/crypto/protocol/client,
   generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
-    25.10.1 at 2026-12-06 17:20:18.
+    25.10.1 at 2026-12-18 20:15:04.
   </div>
 
   <!-- Search related scripts needs to be loaded at the end of HTML 

@@ -32,7 +32,7 @@
       
       <div class="navlinks">
         <span class="navbar-brand">
-          crypto/client/protocol/server <a href="index.html">API Documentation</a>
+          server/crypto/protocol/client <a href="index.html">API Documentation</a>
         </span>
 
         <a href="moduleIndex.html">
@@ -273,7 +273,7 @@
     
     <td>Function</td>
     <td><code><a href="#read_exact" class="internal-link" title="protocol.read_exact">read<wbr></wbr>_exact</a></code></td>
-    <td>Прочитать заданное число байтов, при необходимости за несколько recv.</td>
+    <td>Прочитать заданное число байтов за один или несколько вызовов.</td>
   </tr><tr class="function">
     
     <td>Function</td>
@@ -319,7 +319,7 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Проверить обязательные поля заголовка.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">header</span></td><td class="fieldArgDesc">Словарь с типом сообщения и длиной его данных в байтах.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Тип сообщения или длина данных некорректны.</td></tr></table></div>
+    <div><p>Проверить обязательные поля заголовка.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">header</span></td><td class="fieldArgDesc">Словарь с типом сообщения и размером данных в байтах.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">None.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Тип сообщения или длина данных некорректны.</td></tr></table></div>
   </div>
 </div><div class="basefunction">
   
@@ -343,7 +343,7 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Собрать сообщение для отправки через sendall.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">header</span></td><td class="fieldArgDesc">Словарь с полем type и сведениями о сообщении.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">data</span></td><td class="fieldArgDesc">Байты для передачи. Можно отправить только заголовок.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Готовое сообщение в виде bytes.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Заголовок или данные не подходят для отправки.</td></tr></table></div>
+    <div><p>Собрать сообщение для отправки через sendall.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">header</span></td><td class="fieldArgDesc">Словарь с полем type и сведениями о сообщении.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">data</span></td><td class="fieldArgDesc">Байты для передачи. Можно отправить только заголовок.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Готовое сообщение в виде bytes.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code><a href="protocol.ProtocolError.html" class="internal-link" title="protocol.ProtocolError">ProtocolError</a></code></td><td>Некорректный заголовок или данные.</td></tr></table></div>
   </div>
 </div><div class="basefunction">
   
@@ -367,7 +367,7 @@
   </div>
   <div class="docstring functionBody">
     
-    <div><p>Прочитать заданное число байтов, при необходимости за несколько recv.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">sock</span></td><td class="fieldArgDesc">Подключённый сокет.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">size</span></td><td class="fieldArgDesc">Сколько байтов нужно прочитать.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Прочитанные байты. При размере 0 вернутся пустые байты.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code>ValueError</code></td><td>Задан отрицательный размер.</td></tr><tr><td class="fieldArgContainer"><code>ConnectionError</code></td><td>Соединение закрыто до окончания чтения.</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Ошибка чтения из сокета.</td></tr></table></div>
+    <div><p>Прочитать заданное число байтов за один или несколько вызовов.</p><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Parameters</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">sock</span></td><td class="fieldArgDesc">Подключённый сокет.</td></tr><tr><td class="fieldArgContainer"><span class="fieldArg">size</span></td><td class="fieldArgDesc">Сколько байтов нужно прочитать.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Returns</td></tr><tr><td colspan="2">Прочитанные байты. При размере 0 вернутся пустые байты.</td></tr></table><table class="fieldTable"><tr class="fieldStart"><td class="fieldName" colspan="2">Raises</td></tr><tr><td class="fieldArgContainer"><code>ValueError</code></td><td>Задан отрицательный размер.</td></tr><tr><td class="fieldArgContainer"><code>ConnectionError</code></td><td>Соединение закрыто до окончания чтения.</td></tr><tr><td class="fieldArgContainer"><code>OSError</code></td><td>Ошибка чтения из сокета.</td></tr></table></div>
   </div>
 </div><div class="basefunction">
   
@@ -451,9 +451,9 @@
 
   
   <div class="container-fluid">
-    <a href="index.html">API Documentation</a> for crypto/client/protocol/server,
+    <a href="index.html">API Documentation</a> for server/crypto/protocol/client,
   generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
-    25.10.1 at 2026-12-06 17:20:18.
+    25.10.1 at 2026-12-18 20:15:04.
   </div>
 
   <!-- Search related scripts needs to be loaded at the end of HTML 
