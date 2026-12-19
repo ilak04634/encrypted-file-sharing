@@ -4,6 +4,7 @@ def MDS_get() -> list[list[int]]:
     Функция выводит стандартную матрицу MDS-константу 4*4
 
     :return: MDS матрица, представляющая собой двумерный список
+    :rtype: list
     '''
     return [ [0x02, 0x03, 0x01, 0x01], [0x01, 0x02, 0x03, 0x01], [0x01, 0x01, 0x02, 0x03], [0x03, 0x01, 0x01, 0x02] ]
 
@@ -12,6 +13,7 @@ def inv_MDS_get() -> list[list[int]]:
     Функция выводит стандартную обратную матрицу MDS-константу 4*4
 
     :return: MDS матрица(обратная), представляющая собой двумерный список
+    :rtype: list
     '''
     return [ [0x0E, 0x0B, 0x0D, 0x09], [0x09, 0x0E, 0x0B, 0x0D], [0x0D, 0x09, 0x0E, 0x0B], [0x0B, 0x0D, 0x09, 0x0E] ]
 
@@ -21,7 +23,9 @@ def affine_transformation(b: int) -> int: # Функция афинного пр
     Функция выполняет аффинное преобразование байта в поле Галуа GF(2^8)
 
     :param b: Входной байт(целое число от 0 до 255)
+    :type b: int
     :return: Преобразованный байт (целое число от 0 до 255)
+    :rtype: int
     '''
     c = 0x63
     n_b = 0
@@ -35,8 +39,11 @@ def GF_multiply(a: int, b: int) -> int:
     Выполняет умножение двух байтов в поле Галуа GF(2^8)
 
     :param a: Первый множитель (целое число от 0 до 255)
+    :type a: int
     :param b: Второй множитель (целое число от 0 до 255)
+    :type b: int
     :return: Байт, получившийся после умножения (целое число от 0 до 255)
+    :rtype: int
     '''
     p = 0
     for u in range(8):
@@ -54,7 +61,9 @@ def GF2_inverse(x: int) -> int:
     Находит обратный элемент для байта в поле Галуа GF(2^8)
 
     :param x: Исходный байт (целое число от 0 до 255)
+    :type x: int
     :return: Обратный байт (целое число от 0 до 255)
+    :rtype: int
     '''
     if x == 0:
         return 0
@@ -73,6 +82,7 @@ def Box_get() -> list[int]:
     Генерация таблицы-константы S-Box (список из 256 байт)
 
     :return: Список из 256 целых чисел
+    :rtype: list
     '''
     S_Box = [0] * 256
     for i in range(256):
@@ -84,7 +94,9 @@ def inv_S_Box_get(S_Box: list[int]) -> list[int]:
     Генерация обратной таблицы-константы S-Box (список из 256 байт)
 
     :param S_Box: Изначальная таблица S-Box
+    :type S_Box: list
     :return: Список из 256 целых чисел
+    :rtype: list
     '''
     ans = [0] * 256
     for i in range(len(S_Box)):
@@ -96,7 +108,9 @@ def Rcon_get(i: int) -> list[int]:
     Вычисляет раундовую константу Rcon для заданного шага расширения ключа
 
     :param i: Номер раунда при расширении ключа
+    :type i: int
     :return: Слово из четырех байтов формата [rc, 0, 0, 0]
+    :rtype: list
     '''
     if not isinstance(i, int):
         raise TypeError('В функцию получения Rcon константы пришел параметр i неверного типа (передайте int)')
@@ -118,7 +132,9 @@ def Rot_Word(word: list[int]) -> list[int]:
     Выполняет циклический сдвиг байтов слова влево
 
     :param word: Список из четырех байтов
+    :type word: list
     :return: Сдвинутый список из четырех байтов
+    :rtype: list
     '''
     return [word[1], word[2], word[3], word[0]]
 
@@ -127,8 +143,11 @@ def Sub_Word(word: list[int], S_Box: list[int]) -> list[int]:
     Заменяет каждый из четырех байтов слова на соответсвутющее значение из таблицы S-Box
 
     :param word: Список из четырех байтов (слово), байты которого и будут заменяться
+    :type word: list
     :param S_Box: Таблица подстановок S_Box
+    :type S_Box: list
     :return: Список из четырех преобразованных байт
+    :rtype: list
     '''
     return [S_Box[word[0]], S_Box[word[1]], S_Box[word[2]], S_Box[word[3]]]
 
@@ -137,9 +156,13 @@ def XoR_words(w1: list[int], w2: list[int], w3: list[int] | None = None) -> list
     Выполняет побайтовую операцию XOR над двумя или тремя четырехбайтовыми словами
 
     :param w1: Первое 4-байтовое слово
+    :type w1: list
     :param w2: Второе 4-байтовое слово
+    :type w2: list
     :param w3: Третье, опциональное 4-байтовое слово
+    :type w3: list
     :return: Результат побайтового XOR
+    :rtype: list
     '''
     if w3 is None:
         return [b1 ^ b2 for b1, b2 in zip(w1, w2)]
@@ -150,8 +173,11 @@ def Key_Expansion(key: list[int], S_Box: list[int]) -> list[list[int]]:
     Расширяет 32-байтовый ключ до 60 раундовых слов
 
     :param key: Список из 32 целых чисел
+    :type key: list
     :param S_Box: Таблица подстановок S_Box
+    :type S_Box: list
     :return: Список из 60 слов (кажое слово - список из четырех байтов)
+    :rtype: list
     '''
     W = [0]*60
     for i in range(8):
@@ -173,8 +199,11 @@ def Add_Round_Key(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
     Функция накладывает раундовый ключ на матрицу состояния с помощью операции XOR
 
     :param a: Матрица состояния 4x4
+    :type a: list
     :param b: Фрагмент расширенного ключа (4 слова)
+    :type b: list
     :return: Обновленная матрица состояния 4x4
+    :rtype: list
     '''
     for i in range(4):
         for j in range(4):
@@ -186,8 +215,11 @@ def Sub_Bytes(a: list[list[int]], S_Box: list[int]) -> list[list[int]]:
     Выполняет замену каждого байта матрицы состояния по таблице подстановок S_Box
 
     :param a: Матрица состояния
+    :type a: list
     :param S_Box: Прямая (при шифровании) и обратная (при расшифровке) константа S_Box
+    :type S_Box: list
     :return: Обновленная матрица состояния
+    :rtype: list
     '''
     for i in range(4):
         for j in range(4):
@@ -199,8 +231,11 @@ def Shift_Rows(a: list[list[int]], mode: str | None = None) -> list[list[int]]:
     Выполняет циклический сдвиг матрицы состояния
 
     :param a: Матрица состояния
+    :type a: list
     :param mode: Параметр, отвечающий за режим работы функции (значение mode = 'inv' при расшифровке - сдвиг вправо)
+    :type mode: str
     :return: Новая матрица состояния
+    :rtype: list
     '''
     res = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
     for i in range(4):
@@ -218,8 +253,11 @@ def Mix_Columns(a: list[list[int]], MDS: list[list[int]]) -> list[list[int]]:
     Перемешивает данные внутри столбцов матрицы путем умножения (в поле Галуа) на матрицу MDS
 
     :param a: Матрица состояния
+    :type a: list
     :param MDS: Прямая или обратная матрица MDS
+    :type MDS: list
     :return: Новая матрица состояния
+    :rtype: list
     '''
     res = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
     for c in range(4):
@@ -235,8 +273,11 @@ def encrypt_AES(message: bytes, key: str) -> bytes:
     Основная функция шифрования AES-256. Выполняет раунды шифрования над 128-битными блоками данных
 
     :param message: Исходные данные для шифрования в виде объекта bytes
+    :type message: bytes
     :param key: Строковый ключ шифрования длинной 32 символа
+    :type key: str
     :return: Зашифрованное сообщение в формате Hex-строки, закодированной в bytes
+    :rtype: bytes
     '''
     # Проверка на тип входных данных
     if not isinstance(message, bytes):
@@ -294,8 +335,11 @@ def decode_AES(cipther_hex: bytes, key: str) -> bytes:
     Основная функция расшифровки AES-256
 
     :param cipther_hex: Зашифрованное сообщение в формате Hex-строки, закодированной в тип bytes
+    :type cipther_hex: bytes
     :param key: Изначальный, нерасширенный ключ - строка длинной 32 символа
+    :type key: str
     :return: Расшифрованное сообщение и выводит в виде bytes
+    :rtype: bytes
     '''
     # Проверка на тип входных данных
     if not isinstance(cipther_hex, bytes):
