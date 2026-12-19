@@ -1,7 +1,7 @@
 """Запуск клиента. START_MODE задаёт режим gui или application."""
 
 # "gui" OR "application"
-START_MODE = "gui"
+START_MODE = "application"
 
 
 if __name__ == "__main__":

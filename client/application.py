@@ -421,11 +421,14 @@ def main():
     """
     address = input("IP сервера [127.0.0.1]: ") or "127.0.0.1"
     action = input("1 — отправить, 2 — получить, 3 — проверить DH: ")
+    type_algorithm = input("1 — CLASSIC, 2 — ECDH: ")
+    dict_algorithm = {'1': 'CLASSIC', '2': 'ECDH'}
+
     if action not in ("1", "2", "3"):
         raise ValueError("Выберите 1, 2 или 3")
     network = Client(address, 5001)
     with network.sock:
-        app = Application(network)
+        app = Application(network, dict_algorithm[type_algorithm])
         network.connect()
         if action == "3":
             role = input("Роль (1 — инициатор, 2 — ответчик): ")
